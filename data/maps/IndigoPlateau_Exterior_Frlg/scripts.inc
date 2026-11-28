@@ -17,7 +17,7 @@ IndigoPlateau_Exterior_EventScript_PortalToSpearPillar::
 	playmoncry SPECIES_HOOPA, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
-	warp MAP_SPEAR_PILLAR, 15, 13
+	warp MAP_SPEAR_PILLAR, 14, 44
 	waitstate
 	release
 	end

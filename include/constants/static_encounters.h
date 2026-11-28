@@ -67,8 +67,11 @@
 #define STATIC_ENC_HEATRAN       42
 #define STATIC_ENC_THUNDURUS     43
 #define STATIC_ENC_TORNADUS      44
+#define STATIC_ENC_DIALGA        45
+#define STATIC_ENC_PALKIA        46
+#define STATIC_ENC_GIRATINA      47
 
-#define STATIC_ENC_COUNT         45
+#define STATIC_ENC_COUNT         48
 
 // Capacity reserved in the save: the one constant to raise if the encounters ever
 // outgrow it (in steps of 4 IDs = 1 byte). 128 IDs = 32 bytes of SaveBlock3; the plan
