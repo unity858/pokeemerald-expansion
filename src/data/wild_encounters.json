@@ -3197,7 +3197,7 @@
               {
                 "min_level": 14,
                 "max_level": 14,
-                "species": "SPECIES_MOLTRES"
+                "species": "SPECIES_FLETCHINDER"
               },
               {
                 "min_level": 16,
@@ -4439,7 +4439,7 @@
               {
                 "min_level": 26,
                 "max_level": 26,
-                "species": "SPECIES_MAGEARNA_ORIGINAL"
+                "species": "SPECIES_KLANG"
               },
               {
                 "min_level": 26,
@@ -4613,12 +4613,12 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_TORNADUS"
+                "species": "SPECIES_CORVISQUIRE"
               },
               {
                 "min_level": 40,
                 "max_level": 45,
-                "species": "SPECIES_TORNADUS_THERIAN"
+                "species": "SPECIES_CORVISQUIRE"
               }
             ]
           }
@@ -5894,12 +5894,12 @@
               {
                 "min_level": 35,
                 "max_level": 40,
-                "species": "SPECIES_THUNDURUS"
+                "species": "SPECIES_WATTREL"
               },
               {
                 "min_level": 40,
                 "max_level": 45,
-                "species": "SPECIES_THUNDURUS_THERIAN"
+                "species": "SPECIES_WATTREL"
               }
             ]
           }
