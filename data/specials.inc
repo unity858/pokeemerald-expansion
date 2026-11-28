@@ -645,6 +645,8 @@ gSpecials::
 	def_special GetScaledStaticLevel
 	def_special AreOtherRegisCaught
 	def_special CheckArceusEncounterConditions
+	def_special TypeItemTrader_PushOwnedItems
+	def_special TypeItemTrader_GetTrade
 	def_special IsTimeOfDayNight
 	def_special IsForcesOfNatureInParty
 	def_special IsPlayerPartyAndPokemonStorageFull

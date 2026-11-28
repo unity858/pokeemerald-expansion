@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_MOVE_RELEARNER",
+      "local_id": "LOCALID_FALLARBOR_ITEM_TRADER",
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "x": 4,
       "y": 4,
@@ -26,7 +26,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner",
+      "script": "FallarborTown_MoveRelearnersHouse_EventScript_ItemTrader",
       "flag": "0"
     }
   ],

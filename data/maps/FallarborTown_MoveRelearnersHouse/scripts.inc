@@ -1,138 +1,116 @@
 FallarborTown_MoveRelearnersHouse_MapScripts::
 	.byte 0
 
-FallarborTown_MoveRelearnersHouse_EventScript_MoveRelearner::
-	lockall
-	applymovement LOCALID_MOVE_RELEARNER, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_set FLAG_TEMP_1, FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
-	msgbox FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor, MSGBOX_DEFAULT
-	setflag FLAG_TEMP_1
-	goto FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove
-	end
-
-FallarborTown_MoveRelearnersHouse_EventScript_AskTeachMove::
-	checkitem ITEM_HEART_SCALE
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	msgbox FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove, MSGBOX_YESNO
-	switch VAR_RESULT
-	case NO, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMoveType
-	end
-
-@ Level-up, Egg, TM and Tutor moves (Egg/Tutor only while their relearner flags are set)
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMoveType::
-	message FallarborTown_MoveRelearnersHouse_Text_WhichKindOfMove
+@ Trades a type-boosting item for that type's Plate or Z-Crystal (repeatable, 1 for 1).
+@ The item table and the specials are in src/field_specials.c / src/data/type_item_trades.h.
+FallarborTown_MoveRelearnersHouse_EventScript_ItemTrader::
+	lock
+	faceplayer
+	msgbox FallarborTown_MoveRelearnersHouse_Text_IntroduceTrade, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, TypeItemTrader_PushOwnedItems
+	goto_if_eq VAR_RESULT, 0, FallarborTown_MoveRelearnersHouse_EventScript_NoTypeItems
+	message FallarborTown_MoveRelearnersHouse_Text_WhichItem
 	waitmessage
-	dynmultipush MoveRelearner_Text_LevelUpMoves, 0
-	call_if_set FLAG_EGG_MOVES_RELEARNER, MoveRelearner_EventScript_PushEggMoves
-	call MoveRelearner_EventScript_PushTMMoves
-	call_if_set FLAG_TUTOR_MOVES_RELEARNER, MoveRelearner_EventScript_PushTutorMoves
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	copyvar VAR_0x8004, VAR_RESULT
+	specialvar VAR_RESULT, TypeItemTrader_GetTrade
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_Cancel
+	bufferitemname STR_VAR_1, VAR_0x8004
+	@ No Normal Plate, so a Silk Scarf always gets Normalium Z
+	goto_if_eq VAR_0x8005, ITEM_NONE, FallarborTown_MoveRelearnersHouse_EventScript_Confirm
+	bufferitemname STR_VAR_2, VAR_0x8005
+	bufferitemname STR_VAR_3, VAR_0x8006
+	message FallarborTown_MoveRelearnersHouse_Text_PlateOrZCrystal
+	waitmessage
+	dynmultipush FallarborTown_MoveRelearnersHouse_Text_StrVar2, 0
+	dynmultipush FallarborTown_MoveRelearnersHouse_Text_StrVar3, 1
+	dynmultipush gText_Cancel, 2
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	closemessage
 	switch VAR_RESULT
-	case 0, FallarborTown_MoveRelearnersHouse_EventScript_LevelUpMoves
-	case 1, FallarborTown_MoveRelearnersHouse_EventScript_EggMoves
-	case 2, FallarborTown_MoveRelearnersHouse_EventScript_TMMoves
-	case 3, FallarborTown_MoveRelearnersHouse_EventScript_TutorMoves
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+	case 0, FallarborTown_MoveRelearnersHouse_EventScript_ChosePlate
+	case 1, FallarborTown_MoveRelearnersHouse_EventScript_Confirm
+	goto FallarborTown_MoveRelearnersHouse_EventScript_Cancel
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_LevelUpMoves::
-	setmoverelearnerstate MOVE_RELEARNER_LEVEL_UP_MOVES
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+FallarborTown_MoveRelearnersHouse_EventScript_ChosePlate::
+	copyvar VAR_0x8006, VAR_0x8005
+	goto FallarborTown_MoveRelearnersHouse_EventScript_Confirm
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_EggMoves::
-	setmoverelearnerstate MOVE_RELEARNER_EGG_MOVES
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+@ VAR_0x8004 = type item, VAR_0x8006 = reward
+FallarborTown_MoveRelearnersHouse_EventScript_Confirm::
+	bufferitemname STR_VAR_2, VAR_0x8006
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ConfirmTrade, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FallarborTown_MoveRelearnersHouse_EventScript_Cancel
+	removeitem VAR_0x8004
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_Cancel
+	msgbox FallarborTown_MoveRelearnersHouse_Text_HandedOverItem, MSGBOX_DEFAULT
+	giveitem VAR_0x8006
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_BagFull
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ThanksForTrading, MSGBOX_DEFAULT
+	release
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_TMMoves::
-	setmoverelearnerstate MOVE_RELEARNER_TM_MOVES
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+FallarborTown_MoveRelearnersHouse_EventScript_BagFull::
+	additem VAR_0x8004
+	bufferitemname STR_VAR_1, VAR_0x8004
+	msgbox FallarborTown_MoveRelearnersHouse_Text_GiveItemBack, MSGBOX_DEFAULT
+	release
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_TutorMoves::
-	setmoverelearnerstate MOVE_RELEARNER_TUTOR_MOVES
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
+FallarborTown_MoveRelearnersHouse_EventScript_NoTypeItems::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_NoTypeItems, MSGBOX_DEFAULT
+	release
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon, MSGBOX_DEFAULT
-	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
-	waitstate
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	special IsSelectedMonEgg
-	goto_if_eq VAR_RESULT, TRUE, FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg
-	special Special_HasMoveToRelearn
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove
+FallarborTown_MoveRelearnersHouse_EventScript_Cancel::
+	msgbox FallarborTown_MoveRelearnersHouse_Text_ComeBackAnytime, MSGBOX_DEFAULT
+	release
 	end
 
-FallarborTown_MoveRelearnersHouse_EventScript_ChooseMove::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove, MSGBOX_DEFAULT
-	special TeachMoveRelearnerMove
-	goto_if_eq VAR_RESULT, FALSE, FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	msgbox FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale, MSGBOX_DEFAULT
-	removeitem ITEM_HEART_SCALE
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
-	end
+FallarborTown_MoveRelearnersHouse_Text_IntroduceTrade:
+	.string "I collect items that power up moves\n"
+	.string "of one type, like Charcoal or\l"
+	.string "Mystic Water.\p"
+	.string "Give me one, and I'll trade you that\n"
+	.string "type's Plate or Z-Crystal for it.$"
 
-FallarborTown_MoveRelearnersHouse_EventScript_NoMoveToTeachMon::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon, MSGBOX_DEFAULT
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	end
+FallarborTown_MoveRelearnersHouse_Text_NoTypeItems:
+	.string "Hm… You don't have any items like\n"
+	.string "that on you.\p"
+	.string "Come back when you find one.$"
 
-FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg, MSGBOX_DEFAULT
-	goto FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon
-	end
+FallarborTown_MoveRelearnersHouse_Text_WhichItem:
+	.string "Which item will you trade?$"
 
-FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale::
-	msgbox FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale, MSGBOX_DEFAULT
-	releaseall
-	end
+FallarborTown_MoveRelearnersHouse_Text_PlateOrZCrystal:
+	.string "A {STR_VAR_1}! For that, I can give\n"
+	.string "you a {STR_VAR_2} or a {STR_VAR_3}.$"
 
-FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor:
-	.string "I'm the MOVE TUTOR.\p"
-	.string "I know all the moves that POKéMON\n"
-	.string "learn--every one of them--and I can\l"
-	.string "teach POKéMON those moves.\p"
-	.string "I can teach a move to a POKéMON\n"
-	.string "of yours if you'd like.\p"
-	.string "I'll do it for a HEART SCALE.\n"
-	.string "I'm collecting those now.$"
+FallarborTown_MoveRelearnersHouse_Text_StrVar2:
+	.string "{STR_VAR_2}$"
 
-FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove:
-	.string "Oh! That's it! That's an honest to\n"
-	.string "goodness HEART SCALE!\p"
-	.string "Let me guess, you want me to teach\n"
-	.string "a move?$"
+FallarborTown_MoveRelearnersHouse_Text_StrVar3:
+	.string "{STR_VAR_3}$"
 
-FallarborTown_MoveRelearnersHouse_Text_WhichKindOfMove:
-	.string "Which kind of move should I teach?$"
+FallarborTown_MoveRelearnersHouse_Text_ConfirmTrade:
+	.string "So you'll trade your {STR_VAR_1}\n"
+	.string "for a {STR_VAR_2}?$"
 
-FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon:
-	.string "Which POKéMON needs tutoring?$"
+FallarborTown_MoveRelearnersHouse_Text_HandedOverItem:
+	.string "{PLAYER} handed over the\n"
+	.string "{STR_VAR_1}.$"
 
-FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove:
-	.string "Which move should I teach?$"
+FallarborTown_MoveRelearnersHouse_Text_ThanksForTrading:
+	.string "A fine trade! Bring me more\n"
+	.string "of those anytime.$"
 
-FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon:
-	.string "Sorry…\p"
-	.string "It doesn't appear as if I have any move\n"
-	.string "I can teach that POKéMON.$"
+FallarborTown_MoveRelearnersHouse_Text_GiveItemBack:
+	.string "No room for it, huh? Here, take\n"
+	.string "your {STR_VAR_1} back.$"
 
-FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale:
-	.string "{PLAYER} handed over one HEART SCALE\n"
-	.string "in exchange.$"
-
-FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale:
-	.string "If your POKéMON need to learn a move,\n"
-	.string "come back with a HEART SCALE.$"
-
-FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg:
-	.string "Hunh? There isn't a single move that\n"
-	.string "I can teach an EGG.$"
-
+FallarborTown_MoveRelearnersHouse_Text_ComeBackAnytime:
+	.string "Changed your mind? Come back\n"
+	.string "anytime.$"

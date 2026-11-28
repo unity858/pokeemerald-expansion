@@ -5827,6 +5827,51 @@ bool8 CheckArceusEncounterConditions(void)
     return TRUE;
 }
 
+#include "data/type_item_trades.h"
+
+// Fallarbor type item trader. Pushes one dynamic multichoice entry per type item in the bag
+// (id = index into sTypeItemTrades), plus CANCEL if any were pushed. Returns how many were
+// pushed; follow with dynmultistack when it's nonzero.
+u16 TypeItemTrader_PushOwnedItems(void)
+{
+    u32 count = 0;
+    struct ListMenuItem item;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sTypeItemTrades); i++)
+    {
+        if (!CheckBagHasItem(sTypeItemTrades[i].typeItem, 1))
+            continue;
+        item.name = Alloc(ITEM_NAME_LENGTH + 1);
+        CopyItemName(sTypeItemTrades[i].typeItem, (u8 *)item.name);
+        item.id = i;
+        MultichoiceDynamic_PushElement(item);
+        count++;
+    }
+    if (count != 0)
+    {
+        item.name = Alloc(ITEM_NAME_LENGTH + 1);
+        StringCopy((u8 *)item.name, gText_Cancel);
+        item.id = ARRAY_COUNT(sTypeItemTrades);
+        MultichoiceDynamic_PushElement(item);
+    }
+    return count;
+}
+
+// In: VAR_0x8004 = the menu choice from TypeItemTrader_PushOwnedItems.
+// Out: VAR_0x8004 = type item, VAR_0x8005 = Plate (ITEM_NONE for Normal), VAR_0x8006 = Z-Crystal.
+// Returns FALSE on cancel, or if the player no longer has the item.
+bool8 TypeItemTrader_GetTrade(void)
+{
+    u32 index = gSpecialVar_0x8004;
+
+    if (index >= ARRAY_COUNT(sTypeItemTrades) || !CheckBagHasItem(sTypeItemTrades[index].typeItem, 1))
+        return FALSE;
+    gSpecialVar_0x8004 = sTypeItemTrades[index].typeItem;
+    gSpecialVar_0x8005 = sTypeItemTrades[index].plate;
+    gSpecialVar_0x8006 = sTypeItemTrades[index].zCrystal;
+    return TRUE;
+}
+
 // Cresselia on Bond Bridge only appears at night (checked on map load).
 bool8 IsTimeOfDayNight(void)
 {
