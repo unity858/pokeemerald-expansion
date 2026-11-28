@@ -9395,10 +9395,10 @@
     {
       "id": "LAYOUT_SPEAR_PILLAR",
       "name": "SpearPillar_Layout",
-      "width": 32,
-      "height": 32,
+      "width": 29,
+      "height": 58,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Sootopolis",
+      "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/SpearPillar/border.bin",
       "blockdata_filepath": "data/layouts/SpearPillar/map.bin",
       "layout_version": "emerald"
