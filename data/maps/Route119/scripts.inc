@@ -5,6 +5,7 @@ Route119_MapScripts::
 
 Route119_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route119_EventScript_TryRemoveKecleon
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
 	end
 
 Route119_EventScript_TryRemoveKecleon::
@@ -18,7 +19,21 @@ Route119_OnTransition:
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 1, Route119_EventScript_MoveInstituteWorkersDownstairs
 	special SetRoute119Weather
+	call Route119_EventScript_SetupForcesOfNature
 	end
+
+@ Thundurus (5,4, grass pocket at the north-west corner) and Tornadus (38,65)
+@ are hack statics, after the 8th badge (FLAG_BADGE08_GET).
+Route119_EventScript_SetupForcesOfNature::
+	setupstaticenc STATIC_ENC_THUNDURUS, FLAG_TEMP_HIDE_STATIC_MON, FLAG_BADGE08_GET
+	setupstaticenc STATIC_ENC_TORNADUS, FLAG_TEMP_HIDE_STATIC_MON_2, FLAG_BADGE08_GET
+	return
+
+Route119_EventScript_Thundurus::
+	staticencounter STATIC_ENC_THUNDURUS, SPECIES_THUNDURUS, HackStatic_EventScript_LegendaryBattle
+
+Route119_EventScript_Tornadus::
+	staticencounter STATIC_ENC_TORNADUS, SPECIES_TORNADUS, HackStatic_EventScript_LegendaryBattle
 
 Route119_EventScript_MoveInstituteWorkersDownstairs::
 	setflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
