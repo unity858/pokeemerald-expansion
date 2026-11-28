@@ -29,7 +29,7 @@
     },
     {
       "local_id": "LOCALID_SPEAR_PILLAR_DIALGA",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DIALGA)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(DIALGA_ORIGIN)",
       "x": 12,
       "y": 21,
       "elevation": 3,
@@ -43,7 +43,7 @@
     },
     {
       "local_id": "LOCALID_SPEAR_PILLAR_PALKIA",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PALKIA)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PALKIA_ORIGIN)",
       "x": 16,
       "y": 21,
       "elevation": 3,
@@ -57,7 +57,7 @@
     },
     {
       "local_id": "LOCALID_SPEAR_PILLAR_GIRATINA",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GIRATINA)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GIRATINA_ORIGIN)",
       "x": 14,
       "y": 18,
       "elevation": 3,

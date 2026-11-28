@@ -21,13 +21,13 @@ SpearPillar_EventScript_SetupLegendaries::
 	return
 
 SpearPillar_EventScript_Dialga::
-	staticencounter STATIC_ENC_DIALGA, SPECIES_DIALGA, HackStatic_EventScript_LegendaryBattle, ITEM_ADAMANT_CRYSTAL
+	staticencounter STATIC_ENC_DIALGA, SPECIES_DIALGA_ORIGIN, HackStatic_EventScript_LegendaryBattle, ITEM_ADAMANT_CRYSTAL
 
 SpearPillar_EventScript_Palkia::
-	staticencounter STATIC_ENC_PALKIA, SPECIES_PALKIA, HackStatic_EventScript_LegendaryBattle, ITEM_LUSTROUS_GLOBE
+	staticencounter STATIC_ENC_PALKIA, SPECIES_PALKIA_ORIGIN, HackStatic_EventScript_LegendaryBattle, ITEM_LUSTROUS_GLOBE
 
 SpearPillar_EventScript_Giratina::
-	staticencounter STATIC_ENC_GIRATINA, SPECIES_GIRATINA, HackStatic_EventScript_LegendaryBattle, ITEM_GRISEOUS_CORE
+	staticencounter STATIC_ENC_GIRATINA, SPECIES_GIRATINA_ORIGIN, HackStatic_EventScript_LegendaryBattle, ITEM_GRISEOUS_CORE
 
 @ Portal ported from R.O.W.E. (NewMauville_EventScript_WarptoPowerPlant): talk to it,
 @ Hoopa cries, then a normal warp (SE_EXIT + fade) to the paired portal.
