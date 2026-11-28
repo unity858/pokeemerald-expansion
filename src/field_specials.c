@@ -5801,6 +5801,32 @@ bool8 AreOtherRegisCaught(void)
     return TRUE;
 }
 
+// Arceus appears at Spear Pillar (postgame, gated in the map script) once Dialga, Palkia and
+// Giratina are registered as caught (any forme) and every type plate is in the bag.
+// There is no Blank Plate in the game, so that's the 17 type plates (Normal has none).
+STATIC_ASSERT(ITEM_PIXIE_PLATE - ITEM_FLAME_PLATE + 1 == 17, ArceusPlatesAreContiguous);
+bool8 CheckArceusEncounterConditions(void)
+{
+    static const u16 sCreationTrio[] =
+    {
+        SPECIES_DIALGA,
+        SPECIES_PALKIA,
+        SPECIES_GIRATINA,
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(sCreationTrio); i++)
+    {
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(sCreationTrio[i]), FLAG_GET_CAUGHT))
+            return FALSE;
+    }
+    for (u32 item = ITEM_FLAME_PLATE; item <= ITEM_PIXIE_PLATE; item++)
+    {
+        if (!CheckBagHasItem(item, 1))
+            return FALSE;
+    }
+    return TRUE;
+}
+
 // Cresselia on Bond Bridge only appears at night (checked on map load).
 bool8 IsTimeOfDayNight(void)
 {

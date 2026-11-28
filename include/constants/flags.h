@@ -21,7 +21,7 @@
 #define FLAG_TEMP_8      (TEMP_FLAGS_START + 0x8)  // Unused Flag
 #define FLAG_TEMP_9      (TEMP_FLAGS_START + 0x9)  // Unused Flag
 #define FLAG_TEMP_A      (TEMP_FLAGS_START + 0xA)  // Unused Flag
-#define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)  // Unused Flag
+#define FLAG_TEMP_B      (TEMP_FLAGS_START + 0xB)
 #define FLAG_TEMP_C      (TEMP_FLAGS_START + 0xC)  // Unused Flag
 #define FLAG_TEMP_D      (TEMP_FLAGS_START + 0xD)  // Unused Flag
 #define FLAG_TEMP_E      (TEMP_FLAGS_START + 0xE)  // When set, follower Pokémon won't be spawned
@@ -1664,6 +1664,7 @@
 #define FLAG_TEMP_HIDE_STATIC_MON               FLAG_TEMP_8  // Object flag of the hack's static legendaries, set up on map load
 #define FLAG_TEMP_HIDE_STATIC_MON_2             FLAG_TEMP_9  // Same, for a second static on the same map
 #define FLAG_TEMP_HIDE_STATIC_MON_3             FLAG_TEMP_A  // Same, for a third static on the same map
+#define FLAG_TEMP_HIDE_STATIC_MON_4             FLAG_TEMP_B  // Same, for a fourth static on the same map
 
 // FRLG flags
 
