@@ -19,7 +19,7 @@ CaveOfOrigin_B1F_EventScript_SetupDiancie::
 	return
 
 CaveOfOrigin_B1F_EventScript_Diancie::
-	staticencounter STATIC_ENC_DIANCIE, SPECIES_DIANCIE, HackStatic_EventScript_LegendaryBattle
+	staticencounter STATIC_ENC_DIANCIE, SPECIES_DIANCIE, HackStatic_EventScript_LegendaryBattle, ITEM_DIANCITE
 
 CaveOfOrigin_B1F_EventScript_Wallace::
 	lock
