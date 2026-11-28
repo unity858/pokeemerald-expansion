@@ -9387,7 +9387,7 @@
       "width": 60,
       "height": 44,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
+      "secondary_tileset": "gTileset_Lilycove",
       "border_filepath": "data/layouts/PetalburgWoods_East/border.bin",
       "blockdata_filepath": "data/layouts/PetalburgWoods_East/map.bin",
       "layout_version": "emerald"
@@ -9398,7 +9398,7 @@
       "width": 32,
       "height": 32,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Pacifidlog",
+      "secondary_tileset": "gTileset_Sootopolis",
       "border_filepath": "data/layouts/SpearPillar/border.bin",
       "blockdata_filepath": "data/layouts/SpearPillar/map.bin",
       "layout_version": "emerald"
