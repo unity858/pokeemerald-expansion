@@ -9424,6 +9424,17 @@
       "border_filepath": "data/layouts/ScorchedSlab_B2F/border.bin",
       "blockdata_filepath": "data/layouts/ScorchedSlab_B2F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SCORCHED_SLAB_B3F",
+      "name": "ScorchedSlab_B3F_Layout",
+      "width": 21,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/ScorchedSlab_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/ScorchedSlab_B3F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

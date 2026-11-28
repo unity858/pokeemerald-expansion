@@ -1778,3 +1778,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
 	.include "data/scripts/favorite_region.inc"
+
+	.include "data/maps/ScorchedSlab_B3F/scripts.inc"

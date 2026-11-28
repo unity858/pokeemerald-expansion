@@ -478,7 +478,8 @@
     "PetalburgWoods_East",
     "SpearPillar",
     "ScorchedSlab_B1F",
-    "ScorchedSlab_B2F"
+    "ScorchedSlab_B2F",
+    "ScorchedSlab_B3F"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",
