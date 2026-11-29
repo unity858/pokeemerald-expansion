@@ -106,4 +106,4 @@ FiveIsland_MemorialPillar_EventScript_SetupTapuLele::
 	return
 
 FiveIsland_MemorialPillar_EventScript_TapuLele::
-	staticencounter STATIC_ENC_TAPU_LELE, SPECIES_TAPU_LELE, ITEM_TERRAIN_EXTENDER
+	staticencounter STATIC_ENC_TAPU_LELE, SPECIES_TAPU_LELE, HackStatic_EventScript_LegendaryBattle, ITEM_TERRAIN_EXTENDER

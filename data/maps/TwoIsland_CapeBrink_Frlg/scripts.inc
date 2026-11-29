@@ -19,4 +19,4 @@ TwoIsland_CapeBrink_EventScript_SetupTapuKoko::
 	return
 
 TwoIsland_CapeBrink_EventScript_TapuKoko::
-	staticencounter STATIC_ENC_TAPU_KOKO, SPECIES_TAPU_KOKO, ITEM_TERRAIN_EXTENDER
+	staticencounter STATIC_ENC_TAPU_KOKO, SPECIES_TAPU_KOKO, HackStatic_EventScript_LegendaryBattle, ITEM_TERRAIN_EXTENDER
