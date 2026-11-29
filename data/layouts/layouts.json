@@ -9435,6 +9435,18 @@
       "border_filepath": "data/layouts/ScorchedSlab_B3F/border.bin",
       "blockdata_filepath": "data/layouts/ScorchedSlab_B3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BERRY_FOREST_WEST_FRLG",
+      "name": "BerryForest_West_Frlg_Layout",
+      "width": 20,
+      "height": 20,
+      "border_width": 7,
+      "border_height": 5,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_BerryForest",
+      "border_filepath": "data/layouts/BerryForest_West_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/BerryForest_West_Frlg/map.bin"
     }
   ]
 }
