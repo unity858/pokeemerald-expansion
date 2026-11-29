@@ -38,4 +38,4 @@ ThreeIsland_BerryForest_EventScript_SetupTapuBulu::
 	return
 
 ThreeIsland_BerryForest_EventScript_TapuBulu::
-	staticencounter STATIC_ENC_TAPU_BULU, SPECIES_TAPU_BULU
+	staticencounter STATIC_ENC_TAPU_BULU, SPECIES_TAPU_BULU, ITEM_TERRAIN_EXTENDER

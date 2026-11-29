@@ -48,4 +48,4 @@ OneIsland_TreasureBeach_EventScript_SetupTapuFini::
 	return
 
 OneIsland_TreasureBeach_EventScript_TapuFini::
-	staticencounter STATIC_ENC_TAPU_FINI, SPECIES_TAPU_FINI
+	staticencounter STATIC_ENC_TAPU_FINI, SPECIES_TAPU_FINI, ITEM_TERRAIN_EXTENDER
