@@ -11,6 +11,7 @@ Route114_OnResume:
 
 Route114_OnTransition:
 	call Route114_EventScript_SetupFezandipiti
+	call Route114_EventScript_SetupVirizion
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_114_NORTH, AbnormalWeather_StartGroudonWeather
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_114_SOUTH, AbnormalWeather_StartGroudonWeather
@@ -210,3 +211,11 @@ Route114_EventScript_SetupFezandipiti::
 
 Route114_EventScript_Fezandipiti::
 	staticencounter STATIC_ENC_FEZANDIPITI, SPECIES_FEZANDIPITI
+
+@ Virizion: on the wide wooden bridge north of Lanette's house (21,29), leaving 3 of its 4 columns free. After the 8th badge.
+Route114_EventScript_SetupVirizion::
+	setupstaticenc STATIC_ENC_VIRIZION, FLAG_TEMP_HIDE_STATIC_MON_2, FLAG_BADGE08_GET
+	return
+
+Route114_EventScript_Virizion::
+	staticencounter STATIC_ENC_VIRIZION, SPECIES_VIRIZION
