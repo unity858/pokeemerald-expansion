@@ -2,7 +2,20 @@
 @ Story events, trainers and items were removed; FRLG flags/vars are not referenced.
 
 Route6_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route6_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, Route6_OnResume
 	.byte 0
+
+Route6_OnTransition:
+	setupstaticenc STATIC_ENC_SPECTRIER, FLAG_TEMP_HIDE_STATIC_MON
+	end
+
+Route6_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
+	end
+
+Route6_EventScript_Spectrier::
+	staticencounter STATIC_ENC_SPECTRIER, SPECIES_SPECTRIER
 
 Route6_EventScript_UndergroundPathSign::
 	msgbox Route6_Text_UndergroundPathSign, MSGBOX_SIGN
