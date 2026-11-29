@@ -648,4 +648,5 @@ gSpecials::
 	def_special TypeItemTrader_GetTrade
 	def_special IsTimeOfDayNight
 	def_special IsForcesOfNatureInParty
+	def_special IsSwordsOfJusticeInParty
 	def_special IsPlayerPartyAndPokemonStorageFull

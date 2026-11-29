@@ -76,8 +76,9 @@
 #define STATIC_ENC_VIRIZION      51
 #define STATIC_ENC_SHAYMIN       52
 #define STATIC_ENC_MELOETTA      53
+#define STATIC_ENC_KELDEO        54
 
-#define STATIC_ENC_COUNT         54
+#define STATIC_ENC_COUNT         55
 
 // Capacity reserved in the save: the one constant to raise if the encounters ever
 // outgrow it (in steps of 4 IDs = 1 byte). 128 IDs = 32 bytes of SaveBlock3; the plan

@@ -5897,3 +5897,29 @@ bool8 IsForcesOfNatureInParty(void)
     }
     return FALSE;
 }
+
+// Oath Woods: Keldeo only appears to a player travelling with all three Swords of Justice
+// (Cobalion, Terrakion and Virizion) in the party. Eggs don't count.
+bool8 IsSwordsOfJusticeInParty(void)
+{
+    bool32 cobalion = FALSE, terrakion = FALSE, virizion = FALSE;
+
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        switch (GET_BASE_SPECIES_ID(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG)))
+        {
+        case SPECIES_COBALION:
+            cobalion = TRUE;
+            break;
+        case SPECIES_TERRAKION:
+            terrakion = TRUE;
+            break;
+        case SPECIES_VIRIZION:
+            virizion = TRUE;
+            break;
+        default:
+            break;
+        }
+    }
+    return cobalion && terrakion && virizion;
+}
