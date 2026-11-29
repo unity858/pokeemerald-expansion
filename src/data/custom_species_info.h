@@ -394,6 +394,7 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_MESPRIT] = { .abilities[0] = ABILITY_TELEPATHY, .abilities[1] = ABILITY_LEVITATE }, // Slot 1: Levitate->Telepathy, Slot 2: None->Levitate
     [SPECIES_AZELF] = { .abilities[0] = ABILITY_TELEPATHY, .abilities[1] = ABILITY_LEVITATE }, // Slot 1: Levitate->Telepathy, Slot 2: None->Levitate
     [SPECIES_GIRATINA_ORIGIN] = { .abilities[2] = ABILITY_TELEPATHY }, // Hidden: None->Telepathy
+    [SPECIES_DARKRAI_MEGA] = { .baseAttack = 80, .baseSpeed = 125 }, // Atk 120->80, Spe 85->125 (this hack's own edit, not from R.O.W.E.)
     [SPECIES_SNIVY] = { .abilities[1] = ABILITY_CONTRARY }, // Slot 2: None->Contrary
     [SPECIES_SERVINE] = { .abilities[1] = ABILITY_CONTRARY }, // Slot 2: None->Contrary
     [SPECIES_SERPERIOR] = { .baseAttack = 65, .baseSpAttack = 85, .abilities[1] = ABILITY_CONTRARY, .types[1] = TYPE_DRAGON }, // Atk 75->65, SpA 75->85, Slot 2: None->Contrary, Type2 Grass→Dragon
