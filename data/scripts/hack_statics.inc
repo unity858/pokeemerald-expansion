@@ -15,7 +15,7 @@
 @   ON_RESUME:      call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
 @   its object:     staticencounter STATIC_ENC_X, SPECIES_X[, battle script[, held item]]
 @                   (held item goes in VAR_0x8006; legendaries with a Mega Stone / orb hold it)
-@ A gift: goto_if_staticenc GIFT_X, RECEIVED, <already given> ... givegiftmon GIFT_X, SPECIES_X
+@ A gift: goto_if_staticenc GIFT_X, RECEIVED, <already given> ... givegiftmon GIFT_X, SPECIES_X[, held item]
 
 @ Static legendary battles. Set VAR_0x8004 = species and VAR_0x8006 = held item first.
 @ Each plays the cry, creates the Pokémon at the scaled level and starts the battle.
@@ -105,12 +105,12 @@ HackStatic_EventScript_TryRemoveCaughtMon::
 	removeobject VAR_LAST_TALKED
 	return
 
-@ Gift Pokémon at the scaled level. Set VAR_0x8008 = species first.
+@ Gift Pokémon at the scaled level. Set VAR_0x8008 = species and VAR_0x8009 = held item first.
 @ Party full -> sent to the PC. Returns VAR_RESULT = TRUE if it was given,
 @ FALSE if there was no room anywhere (the "no more room" message has been shown).
 HackGift_EventScript_GiveMon::
 	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8008
-	givemon VAR_0x8008, 50 @ Replaced by the scaled level in givemon.
+	givemon VAR_0x8008, 50, VAR_0x8009 @ Level replaced by the scaled level in givemon.
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, HackGift_EventScript_GiveParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, HackGift_EventScript_GivePC
 	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT

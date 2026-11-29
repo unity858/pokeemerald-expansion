@@ -1,6 +1,19 @@
 MeteorFalls_1F_1R_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, MeteorFalls_1F_1R_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, MeteorFalls_1F_1R_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, MeteorFalls_1F_1R_OnResume
 	.byte 0
+
+MeteorFalls_1F_1R_OnTransition:
+	setupstaticenc STATIC_ENC_NECROZMA, FLAG_TEMP_HIDE_STATIC_MON
+	end
+
+MeteorFalls_1F_1R_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
+	end
+
+MeteorFalls_1F_1R_EventScript_Necrozma::
+	staticencounter STATIC_ENC_NECROZMA, SPECIES_NECROZMA
 
 MeteorFalls_1F_1R_OnLoad:
 	call_if_set FLAG_SYS_GAME_CLEAR, MeteorFalls_1F_1R_EventScript_OpenStevensCave

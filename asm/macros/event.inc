@@ -3099,9 +3099,10 @@
 
 	@ Gives a gift Pokémon at the scaled level (party full -> PC) and marks the gift
 	@ RECEIVED if it was given. VAR_RESULT = TRUE if given, FALSE if there was no room
-	@ (the "no more room" message has been shown).
-	.macro givegiftmon id:req, species:req
+	@ (the "no more room" message has been shown). 'item' is the held item.
+	.macro givegiftmon id:req, species:req, item=ITEM_NONE
 	setvar VAR_0x8008, \species
+	setvar VAR_0x8009, \item
 	call HackGift_EventScript_GiveMon
 	goto_if_eq VAR_RESULT, FALSE, .Lgivegiftmon_done_\@
 	setstaticenc \id, RECEIVED

@@ -171,12 +171,34 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	end
 
 RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
+	goto_if_staticenc GIFT_MAGEARNA, RECEIVED, RustboroCity_DevonCorp_3F_EventScript_MrStoneTrends
+	goto_if_set FLAG_BADGE08_GET, RustboroCity_DevonCorp_3F_EventScript_OfferMagearna
+RustboroCity_DevonCorp_3F_EventScript_MrStoneTrends::
 	msgbox RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	end
+
+@ Magearna gift (holding Magearnite): once the EXP. SHARE has been given and the
+@ player has the 8th Gym Badge. Until then, and after it, his usual line.
+RustboroCity_DevonCorp_3F_EventScript_OfferMagearna::
+	msgbox RustboroCity_DevonCorp_3F_Text_OfferMagearna, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_DevonCorp_3F_EventScript_DeclineMagearna
+	givegiftmon GIFT_MAGEARNA, SPECIES_MAGEARNA, ITEM_MAGEARNITE
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_DevonCorp_3F_EventScript_MagearnaEnd
+	msgbox RustboroCity_DevonCorp_3F_Text_GaveMagearna, MSGBOX_DEFAULT
+RustboroCity_DevonCorp_3F_EventScript_MagearnaEnd::
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_DeclineMagearna::
+	msgbox RustboroCity_DevonCorp_3F_Text_DeclinedMagearna, MSGBOX_DEFAULT
+	goto RustboroCity_DevonCorp_3F_EventScript_MagearnaEnd
 
 RustboroCity_DevonCorp_3F_EventScript_Employee::
 	lock
@@ -264,6 +286,31 @@ RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "trends and that sort of thing.\p"
 	.string "But do young people all want to be\n"
 	.string "TRAINERS in the POKéMON LEAGUE?$"
+
+RustboroCity_DevonCorp_3F_Text_OfferMagearna:
+	.string "MR. STONE: {PLAYER}{KUN}! I hear you've\n"
+	.string "collected all eight GYM BADGES.\p"
+	.string "Splendid! Then I have something\n"
+	.string "worthy of a TRAINER like you.\p"
+	.string "Our engineers have restored an\n"
+	.string "artificial POKéMON built some\l"
+	.string "five hundred years ago.\p"
+	.string "It's called MAGEARNA.\p"
+	.string "A marvel like that shouldn't sit\n"
+	.string "in a laboratory. Will you take it?$"
+
+RustboroCity_DevonCorp_3F_Text_GaveMagearna:
+	.string "MR. STONE: It came to us with that\n"
+	.string "MAGEARNITE, so it's holding it.\p"
+	.string "I'm told the stone draws out the\n"
+	.string "true power of its SOUL-HEART.\p"
+	.string "Show MAGEARNA the world for me,\n"
+	.string "{PLAYER}{KUN}!$"
+
+RustboroCity_DevonCorp_3F_Text_DeclinedMagearna:
+	.string "MR. STONE: No? Well, a great\n"
+	.string "PRESIDENT knows how to be patient.\p"
+	.string "Come back if you change your mind.$"
 
 RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere:
 	.string "This is the DEVON CORPORATION's\n"

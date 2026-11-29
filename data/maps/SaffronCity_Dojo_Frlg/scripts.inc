@@ -2,7 +2,35 @@
 @ Story events, trainers and items were removed; FRLG flags/vars are not referenced.
 
 SaffronCity_Dojo_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SaffronCity_Dojo_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, SaffronCity_Dojo_OnResume
 	.byte 0
+
+SaffronCity_Dojo_OnTransition:
+	call SaffronCity_Dojo_EventScript_SetupMarshadow
+	end
+
+SaffronCity_Dojo_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
+	end
+
+@ Marshadow only appears once the dojo is cleared: all four Black Belts and
+@ Master Koichi defeated (checked on map load).
+SaffronCity_Dojo_EventScript_SetupMarshadow::
+	setupstaticenc STATIC_ENC_MARSHADOW, FLAG_TEMP_HIDE_STATIC_MON
+	goto_if_not_defeated TRAINER_KANTO_BLACK_BELT_HITOSHI, SaffronCity_Dojo_EventScript_HideMarshadow
+	goto_if_not_defeated TRAINER_KANTO_BLACK_BELT_HIDEKI, SaffronCity_Dojo_EventScript_HideMarshadow
+	goto_if_not_defeated TRAINER_KANTO_BLACK_BELT_AARON, SaffronCity_Dojo_EventScript_HideMarshadow
+	goto_if_not_defeated TRAINER_KANTO_BLACK_BELT_MIKE, SaffronCity_Dojo_EventScript_HideMarshadow
+	goto_if_not_defeated TRAINER_KANTO_BLACK_BELT_KOICHI, SaffronCity_Dojo_EventScript_HideMarshadow
+	return
+
+SaffronCity_Dojo_EventScript_HideMarshadow:
+	setflag FLAG_TEMP_HIDE_STATIC_MON
+	return
+
+SaffronCity_Dojo_EventScript_Marshadow::
+	staticencounter STATIC_ENC_MARSHADOW, SPECIES_MARSHADOW
 
 SaffronCity_Dojo_EventScript_Statue::
 	msgbox SaffronCity_Dojo_Text_FightingDojo, MSGBOX_SIGN
