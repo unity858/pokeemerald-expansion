@@ -41,7 +41,8 @@ LilycoveCity_ContestLobby_OnFrame:
 @ closed by then). On arrival, with the 8th badge and Meloetta neither caught nor knocked
 @ out (knocked out clears at the Hall of Fame), Meloetta comes out of the contest hall
 @ door at (9,1): it appears at (9,2), walks down to (9,5), then right along row 5 to the
-@ tile south of the player, and the battle starts. It runs after the contest artist
+@ tile south of the player, and the battle starts. If it isn't caught, it runs back the
+@ same way and out through the door ("MELOETTA fled!"). It runs after the contest artist
 @ (frame table order), who is removed before releasing. The object stays hidden
 @ (FLAG_TEMP_HIDE_STATIC_MON) whenever no contest just ended.
 LilycoveCity_ContestLobby_EventScript_TrySetupMeloetta::
@@ -96,10 +97,33 @@ LilycoveCity_ContestLobby_EventScript_MeloettaBattle::
 	setvar VAR_0x8004, SPECIES_MELOETTA
 	setvar VAR_0x8006, ITEM_NONE
 	call HackStatic_EventScript_LegendaryBattle
-	setvar VAR_0x8004, SPECIES_MELOETTA
 	setvar VAR_0x8005, STATIC_ENC_MELOETTA
-	goto HackStatic_EventScript_SetOutcome
+	@ Caught: the shared outcome script (the object was already removed on resume).
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HackStatic_EventScript_SetOutcome
+	@ Knocked out: recorded like the other statics (back after the next Hall of Fame).
+	@ Ran away (or anything else): nothing recorded. Either way, Meloetta runs back the
+	@ way it came and out through the contest hall door instead of the shared fade.
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, LilycoveCity_ContestLobby_EventScript_MeloettaSetDefeated
+	@ The follower comes back on the player's own tile after the battle, so it is never
+	@ on Meloetta's path (row 5 and column 9); scripted walking ignores it anyway.
+	getplayerxy VAR_0x8004, VAR_0x8006
+	goto_if_eq VAR_0x8004, 15, LilycoveCity_ContestLobby_EventScript_MeloettaRunAway15
+	applymovement LOCALID_CONTEST_LOBBY_MELOETTA, LilycoveCity_ContestLobby_Movement_MeloettaRunAway14
+	goto LilycoveCity_ContestLobby_EventScript_MeloettaFled
+
+LilycoveCity_ContestLobby_EventScript_MeloettaRunAway15::
+	applymovement LOCALID_CONTEST_LOBBY_MELOETTA, LilycoveCity_ContestLobby_Movement_MeloettaRunAway15
+LilycoveCity_ContestLobby_EventScript_MeloettaFled::
+	waitmovement LOCALID_CONTEST_LOBBY_MELOETTA
+	@ Like the contest artist, who appears on the door tile: step onto it and vanish.
+	removeobject LOCALID_CONTEST_LOBBY_MELOETTA
+	msgbox LilycoveCity_ContestLobby_Text_MeloettaFled, MSGBOX_DEFAULT
+	releaseall
 	end
+
+LilycoveCity_ContestLobby_EventScript_MeloettaSetDefeated::
+	setstaticenc VAR_0x8005, DEFEATED
+	return
 
 @ (9,2) -> (9,5) -> (14,5), then face the player at (14,4).
 LilycoveCity_ContestLobby_Movement_MeloettaApproach14:
@@ -126,6 +150,33 @@ LilycoveCity_ContestLobby_Movement_MeloettaApproach15:
 	walk_right
 	walk_right
 	face_up
+	step_end
+
+@ Run back: (14,5) -> (9,5) -> (9,2) -> onto the door tile (9,1).
+LilycoveCity_ContestLobby_Movement_MeloettaRunAway14:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+@ Run back: (15,5) -> (9,5) -> (9,2) -> onto the door tile (9,1).
+LilycoveCity_ContestLobby_Movement_MeloettaRunAway15:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
 	step_end
 
 LilycoveCity_ContestLobby_EventScript_TryDoContestArtist::
@@ -1174,3 +1225,5 @@ LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily:
 	.string "I bet you can make smoother, better\n"
 	.string "{POKEBLOCK}S if you have more people.$"
 
+LilycoveCity_ContestLobby_Text_MeloettaFled:
+	.string "MELOETTA fled!$"
