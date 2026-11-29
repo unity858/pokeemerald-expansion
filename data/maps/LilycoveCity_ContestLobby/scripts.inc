@@ -1,6 +1,7 @@
 LilycoveCity_ContestLobby_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_ContestLobby_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LilycoveCity_ContestLobby_OnFrame
+	map_script MAP_SCRIPT_ON_RESUME, LilycoveCity_ContestLobby_OnResume
 	.byte 0
 
 @ Some scripts for this room are split into data/scripts/contest_hall and data/scripts/berry_blender
@@ -8,6 +9,11 @@ LilycoveCity_ContestLobby_MapScripts::
 LilycoveCity_ContestLobby_OnTransition:
 	call LilycoveCity_ContestLobby_EventScript_TryShowContestReporter
 	call LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster
+	call LilycoveCity_ContestLobby_EventScript_TrySetupMeloetta
+	end
+
+LilycoveCity_ContestLobby_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
 	end
 
 LilycoveCity_ContestLobby_EventScript_TryShowBlendMaster::
@@ -25,7 +31,102 @@ LilycoveCity_ContestLobby_EventScript_ShowBlendMaster::
 LilycoveCity_ContestLobby_OnFrame:
 	map_script_2 VAR_LILYCOVE_CONTEST_LOBBY_STATE, 1, LilycoveCity_ContestLobby_EventScript_TryDoContestArtist
 	map_script_2 VAR_LILYCOVE_CONTEST_LOBBY_STATE, 2, LilycoveCity_ContestLobby_EventScript_TryDoLinkContestArtist
+	map_script_2 VAR_TEMP_4, 1, LilycoveCity_ContestLobby_EventScript_Meloetta
 	.2byte 0
+
+@ Meloetta (Aria Forme), a hack static (STATIC_ENC_MELOETTA, data/scripts/hack_statics.inc).
+@ Every contest, of any rank and category, NPC or link, ends in
+@ ContestHall_EventScript_SetExitWarp, which sets FLAG_MELOETTA_CONTEST_PENDING and warps
+@ the player here to (14,4) (NPC contests) or (15,4) (link contests; the link is already
+@ closed by then). On arrival, with the 8th badge and Meloetta neither caught nor knocked
+@ out (knocked out clears at the Hall of Fame), Meloetta comes out of the contest hall
+@ door at (9,1): it appears at (9,2), walks down to (9,5), then right along row 5 to the
+@ tile south of the player, and the battle starts. It runs after the contest artist
+@ (frame table order), who is removed before releasing. The object stays hidden
+@ (FLAG_TEMP_HIDE_STATIC_MON) whenever no contest just ended.
+LilycoveCity_ContestLobby_EventScript_TrySetupMeloetta::
+	setflag FLAG_TEMP_HIDE_STATIC_MON
+	goto_if_unset FLAG_MELOETTA_CONTEST_PENDING, Common_EventScript_NopReturn
+	clearflag FLAG_MELOETTA_CONTEST_PENDING
+	setupstaticenc STATIC_ENC_MELOETTA, FLAG_TEMP_HIDE_STATIC_MON, FLAG_BADGE08_GET
+	goto_if_set FLAG_TEMP_HIDE_STATIC_MON, Common_EventScript_NopReturn
+	@ Eligible: keep the object hidden until it walks in, and run the event on the first frame.
+	setflag FLAG_TEMP_HIDE_STATIC_MON
+	setvar VAR_TEMP_4, 1
+	return
+
+@ The player can only be at (14,4) or (15,4) here, so each has a fixed path along the
+@ open row 5 (rows 2-5 of columns 9-15 are open floor; the player's row 4 is never crossed).
+LilycoveCity_ContestLobby_EventScript_Meloetta::
+	lockall
+	setvar VAR_TEMP_4, 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8005, 4, LilycoveCity_ContestLobby_EventScript_MeloettaCancel
+	goto_if_eq VAR_0x8004, 14, LilycoveCity_ContestLobby_EventScript_MeloettaApproach14
+	goto_if_eq VAR_0x8004, 15, LilycoveCity_ContestLobby_EventScript_MeloettaApproach15
+LilycoveCity_ContestLobby_EventScript_MeloettaCancel::
+	releaseall
+	end
+
+LilycoveCity_ContestLobby_EventScript_MeloettaApproach14::
+	call LilycoveCity_ContestLobby_EventScript_MeloettaAppear
+	applymovement LOCALID_CONTEST_LOBBY_MELOETTA, LilycoveCity_ContestLobby_Movement_MeloettaApproach14
+	goto LilycoveCity_ContestLobby_EventScript_MeloettaBattle
+
+LilycoveCity_ContestLobby_EventScript_MeloettaApproach15::
+	call LilycoveCity_ContestLobby_EventScript_MeloettaAppear
+	applymovement LOCALID_CONTEST_LOBBY_MELOETTA, LilycoveCity_ContestLobby_Movement_MeloettaApproach15
+	goto LilycoveCity_ContestLobby_EventScript_MeloettaBattle
+
+LilycoveCity_ContestLobby_EventScript_MeloettaAppear::
+	hidefollower
+	addobject LOCALID_CONTEST_LOBBY_MELOETTA
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	return
+
+LilycoveCity_ContestLobby_EventScript_MeloettaBattle::
+	waitmovement LOCALID_CONTEST_LOBBY_MELOETTA
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	@ What the staticencounter macro does, without lock/faceplayer (Meloetta already faces
+	@ the player). VAR_LAST_TALKED lets the shared outcome scripts remove the object.
+	setvar VAR_LAST_TALKED, LOCALID_CONTEST_LOBBY_MELOETTA
+	setvar VAR_0x8004, SPECIES_MELOETTA
+	setvar VAR_0x8006, ITEM_NONE
+	call HackStatic_EventScript_LegendaryBattle
+	setvar VAR_0x8004, SPECIES_MELOETTA
+	setvar VAR_0x8005, STATIC_ENC_MELOETTA
+	goto HackStatic_EventScript_SetOutcome
+	end
+
+@ (9,2) -> (9,5) -> (14,5), then face the player at (14,4).
+LilycoveCity_ContestLobby_Movement_MeloettaApproach14:
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_up
+	step_end
+
+@ (9,2) -> (9,5) -> (15,5), then face the player at (15,4).
+LilycoveCity_ContestLobby_Movement_MeloettaApproach15:
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	face_up
+	step_end
 
 LilycoveCity_ContestLobby_EventScript_TryDoContestArtist::
 	goto_if_set FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR, LilycoveCity_ContestLobby_EventScript_ContestArtist

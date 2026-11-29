@@ -65,7 +65,7 @@
 #define FLAG_HIDE_SILPH_CO_ROCKETS 0x2B // Silph Co. Giovanni (11F) beaten: hides the Rocket trainers on 2F-11F (Giovanni stays)
 #define FLAG_GOT_ROCKET_HIDEOUT_LIFT_KEY 0x2C // Lift Key picked up on Rocket Hideout B4F: the hideout elevator works
 #define FLAG_IS_NEW_GAME_PLUS 0x2D // Set by NewGameInitData when the game was started with NEW GAME+ (src/new_game_plus.c); cleared with the other flags by a normal new game
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
+#define FLAG_MELOETTA_CONTEST_PENDING 0x2E // Set when a contest ends (ContestHall_EventScript_SetExitWarp), read and cleared on arriving in the Lilycove Contest Lobby: Meloetta may appear
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag

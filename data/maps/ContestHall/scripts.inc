@@ -401,6 +401,8 @@ ContestHall_EventScript_CreateWirelessContestAudience::
 
 ContestHall_EventScript_SetExitWarp::
 	special ClearLinkContestFlags
+	@ Every contest (any rank or category, NPC or link) ends here: let the lobby try Meloetta.
+	setflag FLAG_MELOETTA_CONTEST_PENDING
 	switch VAR_CONTEST_TYPE
 	case CONTEST_TYPE_NPC_NORMAL, ContestHall_EventScript_SetExitWarpNormalContest
 	case CONTEST_TYPE_NPC_SUPER, ContestHall_EventScript_SetExitWarpSuperContest
