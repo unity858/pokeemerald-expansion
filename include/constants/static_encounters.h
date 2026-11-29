@@ -80,7 +80,7 @@
 #define STATIC_ENC_DARKRAI       55
 #define STATIC_ENC_NECROZMA      56
 #define GIFT_MAGEARNA            57 // gift: only the RECEIVED bit is used
-#define STATIC_ENC_MARSHADOW     58
+#define GIFT_MARSHADOW           58 // gift: only the RECEIVED bit is used
 #define STATIC_ENC_RAIKOU        59
 #define STATIC_ENC_ENTEI         60
 #define STATIC_ENC_SUICUNE       61
