@@ -90,7 +90,6 @@ static const u8 sTutorMoveBadgeRequirements[MOVES_COUNT] =
     [MOVE_STRENGTH]          = 1, // Custom only
     [MOVE_SUBSTITUTE]        = 1, // both
     [MOVE_SUPERPOWER]        = 1, // Custom only
-    [MOVE_SWAGGER]           = 1, // both
     [MOVE_SWIFT]             = 1, // both
     [MOVE_SWORDS_DANCE]      = 1, // both
     [MOVE_TAILWIND]          = 1, // Custom only

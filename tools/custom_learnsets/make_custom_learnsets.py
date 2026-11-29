@@ -61,10 +61,15 @@ data is used (NULL entry = official learnset).
     evolved species moved to the family's base species.
  Teachable moves R.O.W.E. had no TM/tutor for (e.g. TM122 Tera Blast, the
  universal move) use expansion's normal rule, i.e. the official compatibility.
+ 6. Banned moves (bannedMoves in src/data/pokemon/special_movesets.json) are
+    dropped from all R.O.W.E. data on read (level-up, TM, tutor, egg and the
+    tutor list), so they never appear in Custom learnsets. Official data
+    already lacks them (make_teachables.py and the hand-edited learnsets).
 """
 
 import argparse
 import collections
+import json
 import os
 import re
 import subprocess
@@ -431,6 +436,16 @@ class Rowe:
                 continue
             sp = "SPECIES_" + m.group(1)
             self.eggs.setdefault(sp, []).extend(self.move(x) for x in re.findall(r"MOVE_\w+", m.group(2)))
+
+        # rule 6: drop banned moves from everything read from R.O.W.E.
+        with open("src/data/pokemon/special_movesets.json") as f:
+            banned = set(json.load(f).get("bannedMoves", []))
+        self.lvl_arrays = {k: [(lv, m) for lv, m in v if m not in banned] for k, v in self.lvl_arrays.items()}
+        self.tm_moves = {n: m for n, m in self.tm_moves.items() if m not in banned}
+        self.tm_arrays = {k: [m for m in v if m not in banned] for k, v in self.tm_arrays.items()}
+        self.tutor_moves = [m for m in self.tutor_moves if m not in banned]
+        self.tutor_arrays = {k: [m for m in v if m not in banned] for k, v in self.tutor_arrays.items()}
+        self.eggs = collections.OrderedDict((k, [m for m in v if m not in banned]) for k, v in self.eggs.items())
 
         # base (expansion 10f4b48215) HM08 Dive bits
         r = subprocess.run(["git", "show", f"{BASE_COMMIT}:src/data/pokemon/tmhm_learnsets.h"],

@@ -1933,7 +1933,6 @@ Grimer
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -1981,7 +1980,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Grimer
 Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Pound
@@ -2007,7 +2005,6 @@ Grimer
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -2032,7 +2029,6 @@ Grimer
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -2149,7 +2145,6 @@ Muk
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -2231,7 +2226,6 @@ Grimer
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -2256,7 +2250,6 @@ Grimer
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -2264,7 +2257,6 @@ Grimer
 Level: 28
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -2297,7 +2289,6 @@ Muk
 Level: 29
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -4677,7 +4668,6 @@ Grimer
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -5241,7 +5231,6 @@ AI: Check Bad Move
 Grimer
 Level: 20
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Harden
@@ -5297,7 +5286,6 @@ AI: Check Bad Move
 Grimer
 Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Harden
@@ -6043,7 +6031,6 @@ AI: Check Bad Move / Try To Faint / Check Viability
 Kingler
 Level: 41
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
 - Stomp
 - Mud Shot
 - Bubble
@@ -6109,7 +6096,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Kingler
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
 - Stomp
 - Mud Shot
 - Bubble
@@ -6227,7 +6213,6 @@ Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Horn Attack
 - Scary Face
-- Swagger
 - Tail Whip
 
 === TRAINER_COOLTRAINER_OWEN ===
@@ -6309,7 +6294,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Kingler
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
 - Stomp
 - Mud Shot
 - Bubble
@@ -6567,7 +6551,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 Dewgong
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Sheer Cold
 - Take Down
 - Rest
 - Aurora Beam
@@ -6578,7 +6561,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Sing
 - Egg Bomb
 - Soft Boiled
-- Minimize
 
 === TRAINER_COOLTRAINER_SHANNON ===
 Name: SHANNON
@@ -6743,7 +6725,6 @@ AI: Check Bad Move / Try To Faint / Check Viability
 Rhyhorn
 Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Horn Drill
 - Rock Blast
 - Scary Face
 - Stomp
@@ -6819,7 +6800,6 @@ Level: 42
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thunderbolt
 - Thunder Wave
-- Double Team
 - Quick Attack
 
 Raichu
@@ -6828,7 +6808,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thunder
 - Thunder Wave
 - Slam
-- Double Team
 
 === TRAINER_ELITE_FOUR_LORELEI ===
 Name: LORELEI
@@ -6949,7 +6928,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Punch
 - Confuse Ray
 - Toxic
-- Double Team
 
 Golbat
 Level: 54
@@ -7105,7 +7083,6 @@ Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Thunder Wave
-- Double Team
 - Shock Wave
 
 Raichu
@@ -7113,7 +7090,6 @@ Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Thunder Wave
-- Double Team
 - Shock Wave
 
 === TRAINER_LEADER_ERIKA ===
@@ -7171,7 +7147,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Muk
 Level: 39
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Acid Armor
 - Toxic
@@ -7623,7 +7598,6 @@ Rhyhorn
 Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Take Down
-- Horn Drill
 - Rock Blast
 - Fury Attack
 
@@ -7680,7 +7654,6 @@ Rhyhorn
 Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Take Down
-- Horn Drill
 - Rock Blast
 - Fury Attack
 
@@ -7737,7 +7710,6 @@ Rhyhorn
 Level: 45
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Take Down
-- Horn Drill
 - Rock Blast
 - Fury Attack
 
@@ -9207,7 +9179,6 @@ Level: 37
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Acid Armor
 - Screech
-- Minimize
 - Sludge
 
 === TRAINER_BIKER_GOON_2 ===
@@ -9344,7 +9315,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Grimer
 Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Pound
@@ -9503,7 +9473,6 @@ Level: 52
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Sludge Bomb
 - Screech
-- Minimize
 - Rock Tomb
 
 Arbok
@@ -10632,7 +10601,6 @@ Level: 52
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Egg Bomb
 - Defense Curl
-- Minimize
 - Soft Boiled
 
 === TRAINER_COOLTRAINER_LEROY ===
@@ -10649,7 +10617,6 @@ Rhydon
 Level: 47
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Take Down
-- Horn Drill
 - Rock Blast
 - Scary Face
 
@@ -10759,7 +10726,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thrash
 - Horn Attack
 - Pursuit
-- Swagger
 
 === TRAINER_RUIN_MANIAC_BRANDON ===
 Name: BRANDON
@@ -13147,7 +13113,6 @@ Level: 56
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Egg Bomb
 - Defense Curl
-- Minimize
 - Soft Boiled
 
 === TRAINER_COOLTRAINER_LEROY_2 ===
@@ -13164,7 +13129,6 @@ Rhydon
 Level: 52
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Earthquake
-- Horn Drill
 - Rock Blast
 - Scary Face
 
@@ -13224,7 +13188,6 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Ice Beam
 - Take Down
 - Icy Wind
-- Sheer Cold
 
 Ninetales
 Level: 54
@@ -13274,7 +13237,6 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Take Down
 - Scary Face
 - Pursuit
-- Swagger
 
 === TRAINER_BUG_CATCHER_COLTON_2 ===
 Name: COLTON
@@ -13407,7 +13369,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Surf
 - Signal Beam
-- Double Team
 
 Cloyster
 Level: 63
@@ -13533,7 +13494,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Sludge Bomb
 - Earthquake
 - Giga Drain
-- Double Team
 
 Gengar @ Chesto Berry
 Level: 70

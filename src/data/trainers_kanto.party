@@ -938,7 +938,6 @@ Muk
 Level: 39
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Acid Armor
 - Toxic
@@ -1529,7 +1528,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Punch
 - Confuse Ray
 - Toxic
-- Double Team
 
 Golbat
 Level: 54
@@ -3243,7 +3241,6 @@ Level: 29
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -3318,7 +3315,6 @@ Level: 28
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -3327,7 +3323,6 @@ Level: 28
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -3363,7 +3358,6 @@ Level: 29
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -3452,7 +3446,6 @@ Level: 26
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -3646,7 +3639,6 @@ Level: 28
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -3708,7 +3700,6 @@ Grimer
 Level: 25
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Pound
@@ -3798,7 +3789,6 @@ Level: 29
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -4196,7 +4186,6 @@ Level: 29
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 
@@ -5808,7 +5797,6 @@ Grimer
 Level: 23
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Pound
@@ -6869,7 +6857,6 @@ Tera Type: Normal
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Egg Bomb
 - Defense Curl
-- Minimize
 - Soft Boiled
 
 === TRAINER_KANTO_COOLTRAINER_LEROY ===
@@ -6887,7 +6874,6 @@ Level: 47
 Tera Type: Ground
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Take Down
-- Horn Drill
 - Rock Blast
 - Scary Face
 
@@ -7008,7 +6994,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Thrash
 - Horn Attack
 - Pursuit
-- Swagger
 
 === TRAINER_KANTO_RUIN_MANIAC_BRANDON ===
 Name: BRANDON
@@ -7890,7 +7875,6 @@ Tera Type: Electric
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Thunder Wave
-- Double Team
 - Shock Wave
 
 Raichu
@@ -7899,7 +7883,6 @@ Tera Type: Electric
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Thunder Wave
-- Double Team
 - Shock Wave
 
 === TRAINER_KANTO_ENGINEER_BAILY ===
@@ -8274,7 +8257,6 @@ Dewgong
 Level: 42
 Tera Type: Water
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Sheer Cold
 - Take Down
 - Rest
 - Aurora Beam
@@ -8286,7 +8268,6 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Sing
 - Egg Bomb
 - Soft Boiled
-- Minimize
 
 === TRAINER_KANTO_COOLTRAINER_COLBY ===
 Name: COLBY
@@ -8302,7 +8283,6 @@ Kingler
 Level: 41
 Tera Type: Water
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Guillotine
 - Stomp
 - Mud Shot
 - Bubble
@@ -8910,7 +8890,6 @@ Grimer
 Level: 20
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Harden
@@ -8973,7 +8952,6 @@ Grimer
 Level: 22
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Minimize
 - Sludge
 - Disable
 - Harden
@@ -9659,7 +9637,6 @@ Level: 26
 Tera Type: Poison
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Screech
-- Minimize
 - Sludge
 - Disable
 

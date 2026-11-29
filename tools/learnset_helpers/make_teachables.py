@@ -22,6 +22,10 @@ For a given species, a move is considered teachable to that species if:
     1. The species can learn the move via *any* method within any Expansion-
        supported game.
     2. The species rule defined by their teachingType in the species_info folder
+
+Moves listed in bannedMoves in src/data/pokemon/special_movesets.json are
+never teachable and never offered as tutor moves (they're also kept out of
+TMs, tutors and level-up/egg learnsets by hand).
 """
 
 from itertools import chain
@@ -199,7 +203,8 @@ def make_move_tutors(build_dir, special_movesets):
     with open(SOURCE_TUTORS_JSON, "r") as fp:
         repo_tutors = json.load(fp)
 
-    repo_tutors = sorted(list(set(repo_tutors + special_movesets["extraTutors"])))
+    banned = set(special_movesets.get("bannedMoves", []))
+    repo_tutors = sorted(m for m in set(repo_tutors + special_movesets["extraTutors"]) if m not in banned)
     create_tutor_moves_array(repo_tutors)
 
     return repo_tutors
@@ -238,7 +243,9 @@ def main():
     assert SOURCE_TEACHING_TYPES_JSON.exists(), f"{SOURCE_TEACHING_TYPES_JSON=} does not exist"
     assert SOURCE_TEACHING_TYPES_JSON.is_file(), f"{SOURCE_TEACHING_TYPES_JSON=} is not a file"
 
-    repo_tms = list(extract_repo_tms())
+    banned = set(special_movesets.get("bannedMoves", []))
+    repo_tms = [m for m in extract_repo_tms() if m not in banned]
+    special_movesets["universalMoves"] = [m for m in special_movesets["universalMoves"] if m not in banned]
 
     with open("./include/config/pokedex_plus_hgss.h", "r") as cfg_pokemon_fp:
         cfg_pokemon = cfg_pokemon_fp.read()
@@ -256,7 +263,7 @@ def main():
         repo_teaching_types = json.load(source_fp)
 
     # Former HM moves are teachable like tutor moves (duplicates are dropped).
-    teach_tutors = repo_tutors + [m for m in HM_FIELD_MOVES if m not in repo_tutors]
+    teach_tutors = repo_tutors + [m for m in HM_FIELD_MOVES if m not in repo_tutors and m not in banned]
     content = prepare_output(all_learnables, repo_tms, teach_tutors, special_movesets, repo_teaching_types, header)
     with open("./src/data/pokemon/teachable_learnsets.h", "w") as teachables_fp:
         teachables_fp.write(content)

@@ -35,7 +35,7 @@
     F(PSYCHIC) \
     F(SHADOW_BALL) \
     F(BRICK_BREAK) \
-    F(DOUBLE_TEAM) \
+    F(SCORCHING_SANDS) \
     F(REFLECT) \
     F(SHOCK_WAVE) \
     F(FLAMETHROWER) \
@@ -90,7 +90,7 @@
     F(POISON_JAB) \
     F(DREAM_EATER) \
     F(GRASS_KNOT) \
-    F(SWAGGER) \
+    F(DRAINING_KISS) \
     F(SLEEP_TALK) \
     F(U_TURN) \
     F(SUBSTITUTE) \
@@ -125,7 +125,10 @@
     F(DRAIN_PUNCH) \
     F(MYSTICAL_FIRE) \
     F(DIVE) \
-    F(TERA_BLAST)
+    F(TERA_BLAST) \
+    F(ROCK_CLIMB) \
+    F(PSYCHIC_NOISE) \
+    F(ALLURING_VOICE)
 
 // HMs are removed; field moves are usable based on learnsets (see field_move.c).
 #define FOREACH_HM(F)

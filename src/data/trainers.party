@@ -1501,8 +1501,6 @@ Tera Type: Grass
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Giga Drain
 - Feint Attack
-- Double Team
-- Swagger
 
 === TRAINER_VINCENT ===
 Name: VINCENT
@@ -5078,8 +5076,6 @@ Level: 48
 Tera Type: Grass
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Torment
-- Double Team
-- Swagger
 - Extrasensory
 
 Cacturne
@@ -5143,7 +5139,6 @@ Level: 50
 Tera Type: Dark
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Ball
-- Double Team
 - Night Shade
 - Feint Attack
 
@@ -5219,7 +5214,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Body Slam
 - Ice Beam
-- Sheer Cold
 
 === TRAINER_DRAKE ===
 Name: DRAKE
@@ -5641,7 +5635,6 @@ Level: 46
 Tera Type: Water
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Water Pulse
-- Double Team
 - Ice Beam
 - Rest
 
@@ -6908,7 +6901,6 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Giga Drain
 - Surf
 - Leech Seed
-- Double Team
 
 Whiscash
 Level: 56
@@ -10477,7 +10469,6 @@ Gardevoir
 Level: 45
 Tera Type: Psychic
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
 - Calm Mind
 - Psychic
 - Future Sight
@@ -13246,7 +13237,6 @@ Level: 28
 Tera Type: Bug
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sand Attack
-- Double Team
 - Fury Cutter
 - Swords Dance
 
@@ -13384,7 +13374,6 @@ Gardevoir
 Level: 48
 Tera Type: Psychic
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
 - Calm Mind
 - Psychic
 - Future Sight
@@ -13439,7 +13428,6 @@ Gardevoir
 Level: 51
 Tera Type: Psychic
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
 - Calm Mind
 - Psychic
 - Future Sight
@@ -13494,7 +13482,6 @@ Gardevoir
 Level: 54
 Tera Type: Psychic
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
 - Calm Mind
 - Psychic
 - Future Sight
@@ -13549,7 +13536,6 @@ Gardevoir
 Level: 57
 Tera Type: Psychic
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
 - Calm Mind
 - Psychic
 - Future Sight
@@ -15717,7 +15703,6 @@ Nosepass @ Sitrus Berry
 Level: 37
 Tera Type: Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
 - Explosion
 - Protect
 - Rock Slide
@@ -15772,7 +15757,6 @@ Nosepass @ Sitrus Berry
 Level: 42
 Tera Type: Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
 - Explosion
 - Protect
 - Rock Slide
@@ -15827,7 +15811,6 @@ Nosepass @ Sitrus Berry
 Level: 47
 Tera Type: Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
 - Explosion
 - Protect
 - Rock Slide
@@ -15891,7 +15874,6 @@ Nosepass @ Sitrus Berry
 Level: 52
 Tera Type: Rock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
 - Explosion
 - Protect
 - Rock Slide
@@ -17295,8 +17277,6 @@ Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rain Dance
 - Water Pulse
-- Double Team
-- Fissure
 
 Walrein
 Level: 48
@@ -17314,14 +17294,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
 - Crabhammer
 - Taunt
-- Double Team
 
 Kingdra @ Chesto Berry
 Level: 51
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
-- Double Team
 - Ice Beam
 - Rest
 
@@ -17350,8 +17328,6 @@ Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rain Dance
 - Water Pulse
-- Double Team
-- Fissure
 
 Walrein
 Level: 53
@@ -17367,16 +17343,13 @@ Level: 53
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
-- Guillotine
 - Taunt
-- Double Team
 
 Kingdra @ Chesto Berry
 Level: 56
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
-- Double Team
 - Ice Beam
 - Rest
 
@@ -17405,8 +17378,6 @@ Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rain Dance
 - Water Pulse
-- Double Team
-- Fissure
 
 Poliwhirl
 Level: 56
@@ -17431,16 +17402,13 @@ Level: 58
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
-- Guillotine
 - Taunt
-- Double Team
 
 Kingdra @ Chesto Berry
 Level: 61
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
-- Double Team
 - Ice Beam
 - Rest
 
@@ -17469,8 +17437,6 @@ Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rain Dance
 - Water Pulse
-- Double Team
-- Fissure
 
 Politoed
 Level: 61
@@ -17488,23 +17454,19 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
 - Body Slam
 - Protect
-- Sheer Cold
 
 Crawdaunt @ Chesto Berry
 Level: 63
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rest
-- Guillotine
 - Taunt
-- Double Team
 
 Kingdra @ Chesto Berry
 Level: 66
 Tera Type: Water
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Water Pulse
-- Double Team
 - Ice Beam
 - Rest
 

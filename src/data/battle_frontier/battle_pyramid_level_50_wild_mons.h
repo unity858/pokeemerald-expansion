@@ -74,7 +74,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round2[] =
         .species = SPECIES_SEVIPER,
         .lvl = 38,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_POISON_FANG, MOVE_SWAGGER, MOVE_CRUNCH, MOVE_POISON_TAIL}
+        .moves = {MOVE_POISON_FANG, MOVE_CRUNCH, MOVE_POISON_TAIL, MOVE_NONE}
     },
     {
         .species = SPECIES_SKARMORY,
@@ -762,7 +762,7 @@ static const struct PyramidWildMon sLevel50WildMons_Round15[] =
         .species = SPECIES_SLOWKING,
         .lvl = 48,
         .abilityNum = ABILITY_RANDOM,
-        .moves = {MOVE_PSYCHIC, MOVE_HEADBUTT, MOVE_SWAGGER, MOVE_NONE}
+        .moves = {MOVE_PSYCHIC, MOVE_HEADBUTT, MOVE_NONE, MOVE_NONE}
     },
     {
         .species = SPECIES_STARMIE,
