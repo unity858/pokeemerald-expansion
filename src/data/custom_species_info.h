@@ -148,6 +148,7 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_PICHU_SPIKY_EARED] = { .genderRatio = CUSTOM_GENDER_RATIO(MON_FEMALE) }, // Gender 50% female→always female
     [SPECIES_CLEFFA] = { .itemCommon = ITEM_LEPPA_BERRY }, // Common None→Leppa Berry
     [SPECIES_IGGLYBUFF] = { .itemCommon = ITEM_ORAN_BERRY }, // Common None→Oran Berry
+    [SPECIES_TOGETIC] = { .itemCommon = ITEM_FAIRY_FEATHER }, // Common None→Fairy Feather
     [SPECIES_XATU] = { .baseSpeed = 105, .baseSpAttack = 105 }, // Spe 95->105, SpA 95->105
     [SPECIES_MAREEP] = { .abilities[1] = ABILITY_FLUFFY }, // Slot 2: None->Fluffy
     [SPECIES_FLAAFFY] = { .abilities[1] = ABILITY_ILLUMINATE }, // Slot 2: None->Illuminate
@@ -375,6 +376,7 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_TANGROWTH] = { .itemCommon = ITEM_BIG_ROOT, .itemRare = ITEM_BIG_ROOT }, // Common None→Big Root, Rare None→Big Root (always held)
     [SPECIES_ELECTIVIRE] = { .types[1] = TYPE_FIGHTING }, // Type2 Electric→Fighting
     [SPECIES_MAGMORTAR] = { .abilities[1] = ABILITY_MEGA_LAUNCHER }, // Slot 2: None->Mega Launcher
+    [SPECIES_TOGEKISS] = { .itemCommon = ITEM_FAIRY_FEATHER }, // Common None→Fairy Feather
     [SPECIES_GLISCOR] = { .abilities[1] = ABILITY_POISON_HEAL, .abilities[2] = ABILITY_SAND_VEIL }, // Slot 2: Sand Veil->Poison Heal, Hidden: Poison Heal->Sand Veil
     [SPECIES_MAMOSWINE] = { .abilities[1] = ABILITY_THICK_FAT, .abilities[2] = ABILITY_SNOW_CLOAK }, // Slot 2: Snow Cloak->Thick Fat, Hidden: Thick Fat->Snow Cloak
     [SPECIES_PORYGON_Z] = { .itemCommon = ITEM_NORMAL_GEM, .itemRare = ITEM_NORMAL_GEM }, // Common None→Normal Gem, Rare None→Normal Gem (always held)
