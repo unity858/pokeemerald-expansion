@@ -14,7 +14,13 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": [
+    {
+      "map": "MAP_BERRY_FOREST_WEST_FRLG",
+      "offset": 41,
+      "direction": "left"
+    }
+  ],
   "object_events": [
     {
       "type": "object",
@@ -192,13 +198,6 @@
       "elevation": 3,
       "dest_map": "MAP_THREE_ISLAND_BOND_BRIDGE",
       "dest_warp_id": "1"
-    },
-    {
-      "x": 3,
-      "y": 43,
-      "elevation": 0,
-      "dest_map": "MAP_THREE_ISLAND_BERRY_FOREST",
-      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

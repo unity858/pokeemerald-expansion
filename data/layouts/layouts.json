@@ -9441,12 +9441,13 @@
       "name": "BerryForest_West_Frlg_Layout",
       "width": 20,
       "height": 20,
-      "border_width": 7,
-      "border_height": 5,
-      "primary_tileset": "gTileset_General",
+      "border_width": 3,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
       "secondary_tileset": "gTileset_BerryForest",
       "border_filepath": "data/layouts/BerryForest_West_Frlg/border.bin",
-      "blockdata_filepath": "data/layouts/BerryForest_West_Frlg/map.bin"
+      "blockdata_filepath": "data/layouts/BerryForest_West_Frlg/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }
