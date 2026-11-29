@@ -5999,8 +5999,8 @@
     {
       "id": "LAYOUT_VICTORY_ROAD_3F",
       "name": "VictoryRoad_3F_Layout",
-      "width": 45,
-      "height": 22,
+      "width": 46,
+      "height": 24,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
@@ -9459,6 +9459,19 @@
       "border_filepath": "data/layouts/OathWoods/border.bin",
       "blockdata_filepath": "data/layouts/OathWoods/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VICTORY_ROAD_3F_NORTH_FRLG",
+      "name": "VictoryRoad_3F_North_Frlg_Layout",
+      "width": 19,
+      "height": 20,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_Cave_Frlg",
+      "border_filepath": "data/layouts/VictoryRoad_3F_North_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/VictoryRoad_3F_North_Frlg/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

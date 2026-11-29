@@ -1786,3 +1786,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/OathWoods/scripts.inc"
 	.include "data/maps/OathWoods/text.inc"
+
+	.include "data/maps/VictoryRoad_3F_North_Frlg/scripts.inc"
+	.include "data/maps/VictoryRoad_3F_North_Frlg/text.inc"
