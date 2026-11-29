@@ -9,6 +9,7 @@
 #include "event_data.h"
 #include "international_string_util.h"
 #include "item.h"
+#include "level_scaling.h"
 #include "link.h"
 #include "link_rfu.h"
 #include "main.h"
@@ -467,7 +468,12 @@ void ScrCmd_createmon(struct ScriptContext *ctx)
         monTemplate.origin = STATIC_WILDMON_ORIGIN;
     }
 
-    monTemplate.ignoreTotalEvCheck = flags >> 26;
+    monTemplate.ignoreTotalEvCheck = (flags >> 26) & 1;
+
+    // Gifts and scripted wild mons use the scaled static level, except eggs and
+    // scripts that ask for fixedLevel=TRUE (debug, the starter-for-shard trades).
+    if (!monTemplate.isEgg && !(flags & (1 << 27)))
+        monTemplate.level = GetStaticMonLevel(monTemplate.level);
 
     gSpecialVar_Result = ScriptGiveMonParameterized(side, slot, &monTemplate);
 }

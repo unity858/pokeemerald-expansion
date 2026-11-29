@@ -7,6 +7,7 @@
 #include "event_data.h"
 #include "level_scaling.h"
 #include "random.h"
+#include "trainer_hill.h"
 #include "constants/battle_pyramid.h"
 #include "constants/flags.h"
 #include "constants/opponents.h"
@@ -123,14 +124,35 @@ u32 GetScaledWildMonLevel(void)
     return ClampScaledLevel(GetLevelScalingWildMinLevel() + RollLevelScalingBoost());
 }
 
-// Level of the hack's added static legendaries and gift Pokémon (not the vanilla statics, which
-// keep their fixed levels): the wild level for the current badge stage and difficulty, rolled
-// the same way as a wild encounter at the moment of the battle or gift.
-// This is the one place to change that policy. Scripts read it with
-//   specialvar VAR_0x8005, GetScaledStaticLevel
-u16 GetScaledStaticLevel(void)
+// Level of every static encounter and gift Pokémon: the wild level for the current badge stage
+// and difficulty, rolled the same way as a wild encounter at the moment of the battle or gift.
+// This is the one place to change that policy.
+u32 GetScaledStaticLevel(void)
 {
     return GetScaledWildMonLevel();
+}
+
+// Statics and gifts follow the wild rules (off in tests and inside the Battle Pike / Pyramid),
+// and are never scaled inside a Trainer Hill challenge.
+bool32 ShouldScaleStaticMonLevels(void)
+{
+    if (!ShouldScaleWildMonLevels())
+        return FALSE;
+    if (InTrainerHillChallenge())
+        return FALSE;
+    return TRUE;
+}
+
+// Level for a static encounter or gift whose script asked for scriptLevel. Called by the
+// central hooks: setwildbattle (ScrCmd_setwildbattle), seteventmon / CreateEnemyEventMon,
+// and givemon / createmon (ScrCmd_createmon, except eggs and fixedLevel=TRUE).
+// The starter pick (ScriptGiveMon), Wally's Ralts tutorial and the first battle's Zigzagoon
+// do not go through these and keep their levels.
+u32 GetStaticMonLevel(u32 scriptLevel)
+{
+    if (ShouldScaleStaticMonLevels())
+        return GetScaledStaticLevel();
+    return ClampScaledLevel(scriptLevel);
 }
 
 // R.O.W.E. DexNav: the scaled wild level plus chain / 5, with a 2% chance of +10,

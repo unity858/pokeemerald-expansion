@@ -47,7 +47,7 @@ SouthernIsland_Interior_EventScript_Latias::
 	staticencounter STATIC_ENC_LATIAS, SPECIES_LATIAS, SouthernIsland_Interior_EventScript_LatiBattle, ITEM_LATIASITE
 
 @ VAR_0x8004 = species, VAR_0x8006 = held item (Latiasite / Latiosite, set by staticencounter).
-@ Vanilla level. Returns the outcome in VAR_RESULT.
+@ Level 50 is replaced by the scaled level in CreateEnemyEventMon. Returns the outcome in VAR_RESULT.
 SouthernIsland_Interior_EventScript_LatiBattle::
 	waitse
 	playmoncry VAR_0x8004, CRY_MODE_ENCOUNTER

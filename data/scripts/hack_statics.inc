@@ -1,6 +1,7 @@
 @ Shared scripts for the hack's added static legendaries and gift Pokémon.
-@ Their level comes from GetScaledStaticLevel (src/level_scaling.c): the scaled wild level
-@ for the current badge stage and difficulty. Vanilla statics keep their fixed levels.
+@ Their level, like every static and gift (vanilla ones too), comes from GetStaticMonLevel
+@ (src/level_scaling.c), applied centrally by CreateEnemyEventMon, setwildbattle and givemon:
+@ the scaled wild level for the current badge stage and difficulty.
 @
 @ Their state is a STATIC_ENC_* / GIFT_* ID (include/constants/static_encounters.h) with
 @ 2 bits in SaveBlock3 (src/static_encounters.c), not event flags:
@@ -65,7 +66,7 @@ HackStatic_EventScript_RegiBattle::
 HackStatic_EventScript_CryAndCreateMon::
 	call HackStatic_EventScript_Cry
 HackStatic_EventScript_CreateMon::
-	specialvar VAR_0x8005, GetScaledStaticLevel
+	setvar VAR_0x8005, 50 @ Replaced by the scaled level in CreateEnemyEventMon.
 	special CreateEnemyEventMon
 	return
 
@@ -109,8 +110,7 @@ HackStatic_EventScript_TryRemoveCaughtMon::
 @ FALSE if there was no room anywhere (the "no more room" message has been shown).
 HackGift_EventScript_GiveMon::
 	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8008
-	specialvar VAR_0x8005, GetScaledStaticLevel
-	givemon VAR_0x8008, VAR_0x8005
+	givemon VAR_0x8008, 50 @ Replaced by the scaled level in givemon.
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, HackGift_EventScript_GiveParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, HackGift_EventScript_GivePC
 	msgbox gText_NoMoreRoomForPokemon, MSGBOX_DEFAULT

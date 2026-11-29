@@ -31,6 +31,7 @@
 #include "follower_npc.h"
 #include "gpu_regs.h"
 #include "item.h"
+#include "level_scaling.h"
 #include "lilycove_lady.h"
 #include "main.h"
 #include "map_preview_screen.h"
@@ -2477,6 +2478,11 @@ bool8 ScrCmd_setwildbattle(struct ScriptContext *ctx)
     enum Item item2 = ScriptReadHalfword(ctx);
 
     Script_RequestEffects(SCREFF_V1);
+
+    // Static encounters ignore the script's level and use the scaled static level.
+    level = GetStaticMonLevel(level);
+    if (species2 != SPECIES_NONE)
+        level2 = GetStaticMonLevel(level2);
 
     if (species2 == SPECIES_NONE)
     {

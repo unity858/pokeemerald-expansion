@@ -26,7 +26,9 @@ u32 ClampScaledLevel(s32 level);
 bool32 ShouldScaleWildMonLevels(void);
 u32 GetScaledWildMonLevel(void);
 u32 GetScaledDexNavMonLevel(u32 chain);
-u16 GetScaledStaticLevel(void);
+u32 GetScaledStaticLevel(void);
+bool32 ShouldScaleStaticMonLevels(void);
+u32 GetStaticMonLevel(u32 scriptLevel);
 
 struct Trainer;
 bool32 IsLevelScalingBoss(u16 trainerId, const struct Trainer *trainer);

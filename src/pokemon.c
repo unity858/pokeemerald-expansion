@@ -26,6 +26,7 @@
 #include "frontier_util.h"
 #include "graphics.h"
 #include "item.h"
+#include "level_scaling.h"
 #include "link.h"
 #include "m4a.h"
 #include "main.h"
@@ -1324,7 +1325,8 @@ enum TrainerClassID GetUnionRoomTrainerClass(void)
 void CreateEnemyEventMon(void)
 {
     s32 species = gSpecialVar_0x8004;
-    s32 level = gSpecialVar_0x8005;
+    // Static encounters (seteventmon, the hack's statics) use the scaled static level.
+    s32 level = GetStaticMonLevel(gSpecialVar_0x8005);
     s32 itemId = gSpecialVar_0x8006;
 
     ZeroEnemyPartyMons();

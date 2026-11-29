@@ -1,6 +1,6 @@
 @ Starter-for-shard trades (Lavaridge: fire / Red Shard, Lilycove: water / Blue Shard,
 @ Fortree: grass / Green Shard). Each NPC script shows its own species list, then sets:
-@   VAR_0x8008 = species (given at level 10, default level-up moves)
+@   VAR_0x8008 = species (given at level 10, default level-up moves; a trade, so not scaled)
 @   VAR_0x8009 = held item (Mega Stone of the line, or ITEM_NONE)
 @   VAR_0x800A = shard item taken in exchange
 @ and does `goto StarterShardTrade_EventScript_Give`. The shard is only removed once the
@@ -8,7 +8,7 @@
 
 StarterShardTrade_EventScript_Give::
 	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8008
-	givemon VAR_0x8008, 10, VAR_0x8009
+	givemon VAR_0x8008, 10, VAR_0x8009, fixedLevel = TRUE
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, StarterShardTrade_EventScript_GiveParty
 	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, StarterShardTrade_EventScript_GivePC
 	goto Common_EventScript_NoMoreRoomForPokemon
