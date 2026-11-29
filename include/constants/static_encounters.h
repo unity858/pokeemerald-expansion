@@ -50,7 +50,7 @@
 
 // Static legendaries, continued
 #define STATIC_ENC_GOUGING_FIRE  27
-#define STATIC_ENC_ZYGARDE       28
+#define STATIC_ENC_TERAPAGOS     28
 #define STATIC_ENC_MEWTWO        29
 #define STATIC_ENC_LANDORUS      30
 #define STATIC_ENC_ENAMORUS      31

@@ -7,17 +7,17 @@ SixIsland_DottedHole_SapphireRoom_Frlg_MapScripts::
 	.byte 0
 
 SixIsland_DottedHole_SapphireRoom_Frlg_OnTransition:
-	call SixIsland_DottedHole_SapphireRoom_Frlg_EventScript_SetupZygarde
+	call SixIsland_DottedHole_SapphireRoom_Frlg_EventScript_SetupTerapagos
 	end
 
 SixIsland_DottedHole_SapphireRoom_Frlg_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
 	end
 
-@ Postgame only.
-SixIsland_DottedHole_SapphireRoom_Frlg_EventScript_SetupZygarde::
-	setupstaticenc STATIC_ENC_ZYGARDE, FLAG_TEMP_HIDE_STATIC_MON, FLAG_SYS_GAME_CLEAR
+@ Terapagos: postgame-only hack static (FLAG_SYS_GAME_CLEAR), no held item.
+SixIsland_DottedHole_SapphireRoom_Frlg_EventScript_SetupTerapagos::
+	setupstaticenc STATIC_ENC_TERAPAGOS, FLAG_TEMP_HIDE_STATIC_MON, FLAG_SYS_GAME_CLEAR
 	return
 
-SixIsland_DottedHole_SapphireRoom_Frlg_EventScript_Zygarde::
-	staticencounter STATIC_ENC_ZYGARDE, SPECIES_ZYGARDE_50_POWER_CONSTRUCT, HackStatic_EventScript_LegendaryBattle, ITEM_ZYGARDITE
+SixIsland_DottedHole_SapphireRoom_Frlg_EventScript_Terapagos::
+	staticencounter STATIC_ENC_TERAPAGOS, SPECIES_TERAPAGOS
