@@ -72,7 +72,7 @@
 #define STATIC_ENC_GIRATINA      47
 #define STATIC_ENC_ARCEUS        48
 #define STATIC_ENC_CELEBI        49
-#define STATIC_ENC_ZARUDE        50
+#define STATIC_ENC_OGERPON       50
 #define STATIC_ENC_VIRIZION      51
 
 #define STATIC_ENC_COUNT         52

@@ -1,4 +1,4 @@
-@ Zarude is a hack static on the raised ground (24,20, elevation 5) in the middle of the
+@ Ogerpon (Teal Mask forme) is a hack static on the raised ground (24,20, elevation 5) in the middle of the
 @ pond, after the 8th badge (FLAG_BADGE08_GET).
 
 PetalburgWoods_East_MapScripts::
@@ -11,12 +11,12 @@ PetalburgWoods_East_OnResume::
 	end
 
 PetalburgWoods_East_OnTransition::
-	call PetalburgWoods_East_EventScript_SetupZarude
+	call PetalburgWoods_East_EventScript_SetupOgerpon
 	end
 
-PetalburgWoods_East_EventScript_SetupZarude::
-	setupstaticenc STATIC_ENC_ZARUDE, FLAG_TEMP_HIDE_STATIC_MON, FLAG_BADGE08_GET
+PetalburgWoods_East_EventScript_SetupOgerpon::
+	setupstaticenc STATIC_ENC_OGERPON, FLAG_TEMP_HIDE_STATIC_MON, FLAG_BADGE08_GET
 	return
 
-PetalburgWoods_East_EventScript_Zarude::
-	staticencounter STATIC_ENC_ZARUDE, SPECIES_ZARUDE
+PetalburgWoods_East_EventScript_Ogerpon::
+	staticencounter STATIC_ENC_OGERPON, SPECIES_OGERPON_TEAL
