@@ -9439,8 +9439,8 @@
     {
       "id": "LAYOUT_THREE_ISLAND_BERRY_FOREST_WEST",
       "name": "ThreeIsland_BerryForest_West_Layout",
-      "width": 20,
-      "height": 20,
+      "width": 21,
+      "height": 23,
       "border_width": 3,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
