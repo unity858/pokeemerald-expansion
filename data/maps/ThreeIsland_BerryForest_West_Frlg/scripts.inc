@@ -1,5 +1,5 @@
 @ Shaymin (Land Forme) is a hack static on the raised ground (10,10, elevation 5) in the
-@ middle of the forest, after the 8th badge (FLAG_BADGE08_GET), like the other Sevii statics.
+@ middle of the forest, postgame only (FLAG_SYS_GAME_CLEAR): Shaymin is too strong for the 8-badge Sevii tier.
 
 ThreeIsland_BerryForest_West_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, ThreeIsland_BerryForest_West_OnTransition
@@ -15,7 +15,7 @@ ThreeIsland_BerryForest_West_OnTransition::
 	end
 
 ThreeIsland_BerryForest_West_EventScript_SetupShaymin::
-	setupstaticenc STATIC_ENC_SHAYMIN, FLAG_TEMP_HIDE_STATIC_MON, FLAG_BADGE08_GET
+	setupstaticenc STATIC_ENC_SHAYMIN, FLAG_TEMP_HIDE_STATIC_MON, FLAG_SYS_GAME_CLEAR
 	return
 
 ThreeIsland_BerryForest_West_EventScript_Shaymin::
