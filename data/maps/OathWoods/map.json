@@ -29,6 +29,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OathWoods_EventScript_Keldeo",
       "flag": "FLAG_TEMP_HIDE_STATIC_MON"
+    },
+    {
+      "local_id": "LOCALID_OATH_WOODS_OLD_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 15,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OathWoods_EventScript_OldMan",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_OATH_WOODS_TUTOR_KELDEO",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 13,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_5"
     }
   ],
   "warp_events": [

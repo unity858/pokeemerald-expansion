@@ -44,5 +44,9 @@ bool8 AreOtherRegisCaught(void);
 bool8 IsTimeOfDayNight(void);
 bool8 IsForcesOfNatureInParty(void);
 bool8 IsSwordsOfJusticeInParty(void);
+u16 OathWoods_FindKeldeoForSecretSword(void);
+void OathWoods_ChooseMoveToForget(void);
+void OathWoods_BufferMoveToForget(void);
+bool8 OathWoods_TeachSecretSword(void);
 
 #endif // GUARD_FIELD_SPECIALS_H

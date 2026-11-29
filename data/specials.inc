@@ -649,4 +649,8 @@ gSpecials::
 	def_special IsTimeOfDayNight
 	def_special IsForcesOfNatureInParty
 	def_special IsSwordsOfJusticeInParty
+	def_special OathWoods_FindKeldeoForSecretSword
+	def_special OathWoods_ChooseMoveToForget
+	def_special OathWoods_BufferMoveToForget
+	def_special OathWoods_TeachSecretSword
 	def_special IsPlayerPartyAndPokemonStorageFull

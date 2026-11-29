@@ -5923,3 +5923,87 @@ bool8 IsSwordsOfJusticeInParty(void)
     }
     return cobalion && terrakion && virizion;
 }
+
+// Oath Woods old man: teaches Secret Sword to the first Keldeo in the party (not an egg)
+// that doesn't know it yet.
+// Out: VAR_0x8004 = its party slot, STR_VAR_1 = its nickname, STR_VAR_2 = "Secret Sword",
+//      VAR_OBJ_GFX_ID_0 = its overworld sprite (shiny too), for the Keldeo that runs
+//      during the lesson.
+// Returns 0 = no Keldeo in the party, 1 = every Keldeo already knows it,
+// 2 = found one with a free move slot, 3 = found one that knows four moves.
+u16 OathWoods_FindKeldeoForSecretSword(void)
+{
+    bool32 foundKeldeo = FALSE;
+
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        bool32 knowsMove = FALSE, hasFreeSlot = FALSE;
+
+        if (GET_BASE_SPECIES_ID(species) != SPECIES_KELDEO)
+            continue;
+        foundKeldeo = TRUE;
+        for (u32 j = 0; j < MAX_MON_MOVES; j++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + j);
+            if (move == MOVE_SECRET_SWORD)
+                knowsMove = TRUE;
+            else if (move == MOVE_NONE)
+                hasFreeSlot = TRUE;
+        }
+        if (knowsMove)
+            continue;
+
+        gSpecialVar_0x8004 = i;
+        GetMonNickname(mon, gStringVar1);
+        StringCopy(gStringVar2, GetMoveName(MOVE_SECRET_SWORD));
+        VarSet(VAR_OBJ_GFX_ID_0, GetGraphicsIdForMon(species, GetMonData(mon, MON_DATA_IS_SHINY), FALSE));
+        return hasFreeSlot ? 2 : 3;
+    }
+    return foundKeldeo ? 1 : 0;
+}
+
+// Opens the summary screen to pick the move Keldeo forgets for Secret Sword, like the
+// usual move-learning prompt. In: VAR_0x8004 = party slot.
+// Out: VAR_0x8005 = move slot, MAX_MON_MOVES if cancelled (or Secret Sword itself picked).
+void OathWoods_ChooseMoveToForget(void)
+{
+    ShowSelectMovePokemonSummaryScreen(gParties[B_TRAINER_PLAYER], gSpecialVar_0x8004, CB2_ReturnToField, MOVE_SECRET_SWORD);
+    gFieldCallback = FieldCB_ContinueScriptHandleMusic;
+}
+
+// In: VAR_0x8004 = party slot, VAR_0x8005 = move slot. Out: STR_VAR_3 = that move's name.
+void OathWoods_BufferMoveToForget(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+
+    StringCopy(gStringVar3, GetMoveName(GetMonData(mon, MON_DATA_MOVE1 + gSpecialVar_0x8005)));
+}
+
+// Teaches Secret Sword to the Keldeo in party slot VAR_0x8004, replacing move slot
+// VAR_0x8005 (MAX_MON_MOVES = it has a free slot). The expansion's FORM_CHANGE_MOVE is not
+// implemented yet, so Ordinary Form Keldeo is switched to Resolute Form here.
+// Returns TRUE if it changed form.
+bool8 OathWoods_TeachSecretSword(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    enum Species species;
+
+    if (gSpecialVar_0x8005 >= MAX_MON_MOVES)
+    {
+        GiveMoveToMon(mon, MOVE_SECRET_SWORD);
+    }
+    else
+    {
+        RemoveMonPPBonus(mon, gSpecialVar_0x8005);
+        SetMonMoveSlot(mon, MOVE_SECRET_SWORD, gSpecialVar_0x8005);
+    }
+
+    if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_KELDEO_ORDINARY)
+        return FALSE;
+    species = SPECIES_KELDEO_RESOLUTE;
+    SetMonData(mon, MON_DATA_SPECIES, &species);
+    CalculateMonStats(mon);
+    return TRUE;
+}
