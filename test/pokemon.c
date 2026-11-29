@@ -752,7 +752,7 @@ TEST("BoxPokemon encryption works")
 }
 
 #ifdef FLAG_CUSTOM_DATA_MODE
-TEST("Phione evolves into Manaphy at Lv. 50 with friendship 220 and Mystic Water only in Custom data mode")
+TEST("Phione evolves into Manaphy at Lv. 50 with friendship 220 and Mystic Water in both data modes")
 {
     bool32 custom = FALSE, expectEvo = FALSE;
     u32 level = 50, friendship = 220;
@@ -760,8 +760,9 @@ TEST("Phione evolves into Manaphy at Lv. 50 with friendship 220 and Mystic Water
     struct Pokemon mon;
 
     PARAMETRIZE { custom = TRUE;  expectEvo = TRUE; }
-    PARAMETRIZE { custom = FALSE; expectEvo = FALSE; }
+    PARAMETRIZE { custom = FALSE; expectEvo = TRUE; }
     PARAMETRIZE { custom = TRUE;  level = 49; }
+    PARAMETRIZE { custom = FALSE; level = 49; }
     PARAMETRIZE { custom = TRUE;  friendship = 219; }
     PARAMETRIZE { custom = TRUE;  item = ITEM_NONE; }
     PARAMETRIZE { custom = TRUE;  item = ITEM_EVERSTONE; }

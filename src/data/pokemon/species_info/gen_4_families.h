@@ -7418,6 +7418,8 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
         .levelUpLearnset = sPhioneLevelUpLearnset,
         .teachableLearnset = sPhioneTeachableLearnset,
+        // Hack: Lv. 50 with friendship >= 220 while holding Mystic Water (kept). Both data modes.
+        .evolutions = EVOLUTION({EVO_LEVEL, 50, SPECIES_MANAPHY, CONDITIONS({IF_MIN_FRIENDSHIP, 220}, {IF_HOLD_ITEM, ITEM_MYSTIC_WATER, EVO_KEEP_HELD_ITEM})}),
     },
 
     [SPECIES_MANAPHY] =
