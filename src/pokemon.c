@@ -4934,6 +4934,19 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             if (GetCurrentRegion() != params[i].arg1)
                 currentCondition = TRUE;
             break;
+        // Custom (this hack)
+        case IF_MIN_SPECIES_IN_PARTY:
+        {
+            u32 count = 0;
+            for (j = 0; j < PARTY_SIZE; j++)
+            {
+                if (GetMonData(&gParties[B_TRAINER_PLAYER][j], MON_DATA_SPECIES_OR_EGG) == params[i].arg1)
+                    count++;
+            }
+            if (count >= params[i].arg2)
+                currentCondition = TRUE;
+            break;
+        }
         case CONDITIONS_END:
             break;
         }

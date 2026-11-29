@@ -8119,6 +8119,8 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
         .levelUpLearnset = sMeltanLevelUpLearnset,
         .teachableLearnset = sMeltanTeachableLearnset,
+        // Hack (R.O.W.E.'s EVO_MELMETAL): Lv. 53 with a full party of six Meltan. Both data modes.
+        .evolutions = EVOLUTION({EVO_LEVEL, 53, SPECIES_MELMETAL, CONDITIONS({IF_MIN_SPECIES_IN_PARTY, SPECIES_MELTAN, PARTY_SIZE})}),
     },
 
     [SPECIES_MELMETAL] =

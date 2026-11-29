@@ -319,6 +319,8 @@ enum EvolutionConditions {
     IF_BAG_ITEM_COUNT,                  // The Player has the specific amount of an item in the bag. It then removes those items.
     IF_REGION,                          // The Player is in the specific region.
     IF_NOT_REGION,                      // The Player is NOT in the specific region.
+    // Custom (this hack)
+    IF_MIN_SPECIES_IN_PARTY,            // The party contains at least arg2 non-egg Pokémon of species arg1, the evolving one included (R.O.W.E.'s Meltan -> Melmetal).
     CONDITIONS_END
 };
 

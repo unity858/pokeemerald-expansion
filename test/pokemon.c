@@ -779,3 +779,38 @@ TEST("Phione evolves into Manaphy at Lv. 50 with friendship 220 and Mystic Water
     FlagClear(FLAG_CUSTOM_DATA_MODE);
 }
 #endif
+
+TEST("Meltan evolves into Melmetal at Lv. 53 only with a full party of six Meltan, in both data modes")
+{
+    bool32 custom = FALSE, expectEvo = FALSE;
+    u32 level = 53, meltanCount = PARTY_SIZE, i;
+    enum Species other = SPECIES_NONE;
+
+    PARAMETRIZE { custom = FALSE; expectEvo = TRUE; }
+    PARAMETRIZE { custom = TRUE;  expectEvo = TRUE; }
+    PARAMETRIZE { level = 52; }
+    PARAMETRIZE { meltanCount = PARTY_SIZE - 1; }
+    PARAMETRIZE { meltanCount = PARTY_SIZE - 1; other = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { custom = TRUE; meltanCount = PARTY_SIZE - 1; other = SPECIES_WOBBUFFET; }
+
+#ifdef FLAG_CUSTOM_DATA_MODE
+    if (custom)
+        FlagSet(FLAG_CUSTOM_DATA_MODE);
+    else
+        FlagClear(FLAG_CUSTOM_DATA_MODE);
+#endif
+    ZeroPlayerPartyMons();
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (i < meltanCount)
+            CreateMon(&gPlayerParty[i], SPECIES_MELTAN, level, 0, OTID_STRUCT_PLAYER_ID);
+        else if (other != SPECIES_NONE)
+            CreateMon(&gPlayerParty[i], other, level, 0, OTID_STRUCT_PLAYER_ID);
+    }
+    EXPECT_EQ(GetEvolutionTargetSpecies(&gPlayerParty[0], EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO),
+              expectEvo ? SPECIES_MELMETAL : SPECIES_NONE);
+    ZeroPlayerPartyMons();
+#ifdef FLAG_CUSTOM_DATA_MODE
+    FlagClear(FLAG_CUSTOM_DATA_MODE);
+#endif
+}
