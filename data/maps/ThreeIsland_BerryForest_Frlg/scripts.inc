@@ -11,7 +11,7 @@ ThreeIsland_BerryForest_OnResume:
 	end
 
 ThreeIsland_BerryForest_OnTransition::
-	call ThreeIsland_BerryForest_EventScript_SetupTapuBulu
+	call ThreeIsland_BerryForest_EventScript_SetupCalyrex
 	setescapewarp MAP_THREE_ISLAND_BOND_BRIDGE, 12, 6
 	end
 
@@ -33,9 +33,9 @@ ThreeIsland_BerryForest_Text_BewareWildBerryLovingMons::
 	.string "Beware of wild, BERRY-loving\n"
 	.string "POKéMON!$"
 
-ThreeIsland_BerryForest_EventScript_SetupTapuBulu::
-	setupstaticenc STATIC_ENC_TAPU_BULU, FLAG_TEMP_HIDE_STATIC_MON
+ThreeIsland_BerryForest_EventScript_SetupCalyrex::
+	setupstaticenc STATIC_ENC_CALYREX, FLAG_TEMP_HIDE_STATIC_MON
 	return
 
-ThreeIsland_BerryForest_EventScript_TapuBulu::
-	staticencounter STATIC_ENC_TAPU_BULU, SPECIES_TAPU_BULU, HackStatic_EventScript_LegendaryBattle, ITEM_TERRAIN_EXTENDER
+ThreeIsland_BerryForest_EventScript_Calyrex::
+	staticencounter STATIC_ENC_CALYREX, SPECIES_CALYREX
