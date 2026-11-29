@@ -479,7 +479,8 @@
     "SpearPillar",
     "ScorchedSlab_B1F",
     "ScorchedSlab_B2F",
-    "ScorchedSlab_B3F"
+    "ScorchedSlab_B3F",
+    "OathWoods"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",

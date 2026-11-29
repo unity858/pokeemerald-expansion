@@ -9341,7 +9341,7 @@
       "width": 54,
       "height": 29,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/Route136/border.bin",
       "blockdata_filepath": "data/layouts/Route136/map.bin",
       "layout_version": "emerald"
@@ -9448,6 +9448,17 @@
       "border_filepath": "data/layouts/ThreeIsland_BerryForest_West_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/ThreeIsland_BerryForest_West_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_OATH_WOODS",
+      "name": "OathWoods_Layout",
+      "width": 18,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/OathWoods/border.bin",
+      "blockdata_filepath": "data/layouts/OathWoods/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
