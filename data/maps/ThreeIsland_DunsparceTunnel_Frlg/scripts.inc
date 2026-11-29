@@ -5,10 +5,11 @@ ThreeIsland_DunsparceTunnel_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, ThreeIsland_DunsparceTunnel_OnTransition
 	.byte 0
 
+@ FRLG dug the tunnel out once the National Dex was enabled; the converter dropped that
+@ check and left a stale VAR_RESULT here. Always use the post-game (dug out) layout, so
+@ the east ledge of Three Island Port is reachable.
 ThreeIsland_DunsparceTunnel_OnTransition::
-	copyvar VAR_0x8008, VAR_RESULT
-	call_if_eq VAR_0x8008, TRUE, ThreeIsland_DunsparceTunnel_EventScript_SetLayoutDugOut
-	call_if_eq VAR_0x8008, FALSE, ThreeIsland_DunsparceTunnel_EventScript_MoveProspectorToWall
+	call ThreeIsland_DunsparceTunnel_EventScript_SetLayoutDugOut
 	end
 
 ThreeIsland_DunsparceTunnel_EventScript_SetLayoutDugOut::
