@@ -15,7 +15,47 @@
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAIKOU)",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Roof_EventScript_Raikou",
+      "flag": "FLAG_TEMP_HIDE_STATIC_MON"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ENTEI)",
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Roof_EventScript_Entei",
+      "flag": "FLAG_TEMP_HIDE_STATIC_MON_2"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SUICUNE)",
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "TrainerTower_Roof_EventScript_Suicune",
+      "flag": "FLAG_TEMP_HIDE_STATIC_MON_3"
+    }
+  ],
   "warp_events": [
     {
       "x": 13,
