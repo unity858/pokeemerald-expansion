@@ -173,9 +173,9 @@ ThreeIsland_BondBridge_EventScript_Cresselia::
 	staticencounter STATIC_ENC_CRESSELIA, SPECIES_CRESSELIA
 
 @ Darkrai shares Cresselia's tile. It only appears once Cresselia has been caught, while a
-@ Cresselia is in the party, at night (checked on map load).
+@ Cresselia is in the party, at night (checked on map load). Postgame only.
 ThreeIsland_BondBridge_EventScript_SetupDarkrai::
-	setupstaticenc STATIC_ENC_DARKRAI, FLAG_TEMP_HIDE_STATIC_MON_2
+	setupstaticenc STATIC_ENC_DARKRAI, FLAG_TEMP_HIDE_STATIC_MON_2, FLAG_SYS_GAME_CLEAR
 	goto_if_not_staticenc STATIC_ENC_CRESSELIA, CAUGHT, ThreeIsland_BondBridge_EventScript_HideDarkrai
 	checkspecies SPECIES_CRESSELIA
 	goto_if_eq VAR_RESULT, FALSE, ThreeIsland_BondBridge_EventScript_HideDarkrai
