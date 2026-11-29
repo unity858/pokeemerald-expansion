@@ -84,8 +84,9 @@
 #define STATIC_ENC_RAIKOU        59
 #define STATIC_ENC_ENTEI         60
 #define STATIC_ENC_SUICUNE       61
+#define STATIC_ENC_ZYGARDE       62
 
-#define STATIC_ENC_COUNT         62
+#define STATIC_ENC_COUNT         63
 
 // Capacity reserved in the save: the one constant to raise if the encounters ever
 // outgrow it (in steps of 4 IDs = 1 byte). 128 IDs = 32 bytes of SaveBlock3; the plan

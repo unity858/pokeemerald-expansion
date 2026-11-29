@@ -1,2 +1,15 @@
 VictoryRoad_3F_North_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, VictoryRoad_3F_North_Frlg_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, VictoryRoad_3F_North_Frlg_OnResume
 	.byte 0
+
+VictoryRoad_3F_North_Frlg_OnTransition:
+	setupstaticenc STATIC_ENC_ZYGARDE, FLAG_TEMP_HIDE_STATIC_MON
+	end
+
+VictoryRoad_3F_North_Frlg_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
+	end
+
+VictoryRoad_3F_North_Frlg_EventScript_Zygarde::
+	staticencounter STATIC_ENC_ZYGARDE, SPECIES_ZYGARDE_50_POWER_CONSTRUCT, HackStatic_EventScript_LegendaryBattle, ITEM_ZYGARDITE
