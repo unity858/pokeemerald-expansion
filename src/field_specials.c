@@ -5872,7 +5872,7 @@ bool8 TypeItemTrader_GetTrade(void)
     return TRUE;
 }
 
-// Cresselia on Bond Bridge only appears at night (checked on map load).
+// Cresselia (and Darkrai) on Bond Bridge only appear at night (checked on map load).
 bool8 IsTimeOfDayNight(void)
 {
     return GetTimeOfDay() == TIME_NIGHT;
