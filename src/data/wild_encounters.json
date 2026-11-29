@@ -21738,8 +21738,8 @@
           }
         },
         {
-          "map": "MAP_BERRY_FOREST_WEST_FRLG",
-          "base_label": "sBerryForestWest_FireRed",
+          "map": "MAP_THREE_ISLAND_BERRY_FOREST_WEST",
+          "base_label": "sThreeIslandBerryForestWest_FireRed",
           "land_mons": {
             "encounter_rate": 21,
             "mons": [

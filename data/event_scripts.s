@@ -1781,5 +1781,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/ScorchedSlab_B3F/scripts.inc"
 
-	.include "data/maps/BerryForest_West_Frlg/scripts.inc"
-	.include "data/maps/BerryForest_West_Frlg/text.inc"
+	.include "data/maps/ThreeIsland_BerryForest_West_Frlg/scripts.inc"
+	.include "data/maps/ThreeIsland_BerryForest_West_Frlg/text.inc"
