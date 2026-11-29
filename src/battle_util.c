@@ -10090,6 +10090,11 @@ bool32 IsSleepClauseEnabled(void)
         return TRUE;
     if (FlagGet(B_FLAG_SLEEP_CLAUSE))
         return TRUE;
+#if !TESTING
+    // Tests run at Normal difficulty; only the config/flag control the clause there.
+    if (GetCurrentDifficultyLevel() >= B_SLEEP_CLAUSE_DIFFICULTY)
+        return TRUE;
+#endif
     return FALSE;
 }
 
