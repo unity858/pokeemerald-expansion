@@ -3,16 +3,30 @@
 
 SilphCo_11F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SilphCo_11F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, SilphCo_11F_OnResume
 	.byte 0
+
+SilphCo_11F_OnResume::
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
+	end
 
 @ VAR_TEMP_2 is 1 once Giovanni is beaten, which turns off the triggers in front of the boardroom door.
 SilphCo_11F_OnTransition::
+	call SilphCo_11F_EventScript_SetupGenesect
 	call_if_defeated TRAINER_KANTO_BOSS_GIOVANNI_2, SilphCo_11F_EventScript_SetGiovanniBeaten
 	end
 
 SilphCo_11F_EventScript_SetGiovanniBeaten::
 	setvar VAR_TEMP_2, 1
 	return
+
+@ Genesect: boardroom floor (10,14), just below the boardroom table. After the 8th badge.
+SilphCo_11F_EventScript_SetupGenesect::
+	setupstaticenc STATIC_ENC_GENESECT, FLAG_TEMP_HIDE_STATIC_MON
+	return
+
+SilphCo_11F_EventScript_Genesect::
+	staticencounter STATIC_ENC_GENESECT, SPECIES_GENESECT
 
 SilphCo_11F_EventScript_President::
 	lock
