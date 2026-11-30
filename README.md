@@ -2,9 +2,32 @@
 
 This hack ports features from **Pokémon R.O.W.E. 1.9.4**. Credit to its creators.
 
-New areas:
-- **Kanto** and the **Sevii Islands**, converted from FireRed/LeafGreen and linked to Hoenn by ferry (Slateport/Lilycove to Vermilion and the Sevii harbors). The Sevii Islands open after the 8th Hoenn badge; Kanto opens after the Hoenn League.
+New areas in Hoenn:
 - **Route 135**, a new sea route from Route 109 to Southern Island.
+- **Route 136**, a forest route leading west out of Littleroot Town, and **Route 137**, which runs south from it along the coast to Dewford Town and Routes 106/107.
+- **Oath Woods**, a forest off Route 136 where the Swords of Justice meet Keldeo.
+- **Littleroot Meadows**, a small flower meadow just south of Littleroot Town.
+- **Petalburg Woods East**, a woodland with a pond east of Petalburg Woods.
+- **Meteor Falls 2F**, reached by ladder from Meteor Falls 1F, with an exit onto the mountain peak of Route 115.
+- **Scorched Slab B1F, B2F and B3F**, new lower floors below Scorched Slab.
+
+Expanded areas in Hoenn:
+- **Route 115** extends 30 tiles north, with forest, a pond and a mountain peak that is only reached through Meteor Falls 2F. The mountain is redrawn across Routes 114 and 115.
+- **Route 120** extends south to complete its lake, with a pond at the south end.
+- **Meteor Falls B1F**: the chamber beyond the pond is enlarged.
+- **Route 111**: the desert corridor north of Trainer Hill continues into a dead-end pocket.
+- **Desert Underpass** has a new layout ported from R.O.W.E.
+- **Mirage Island** is always present, and **Altering Cave** on Route 103 is always open.
+
+Kanto and the Sevii Islands:
+- **All of Kanto and the Sevii Islands**, converted from FireRed/LeafGreen and linked to Hoenn by ferry (Slateport/Lilycove to Vermilion and the Sevii harbors). The Sevii Islands open after the 8th Hoenn badge; Kanto opens after the Hoenn League.
+- **Victory Road 3F North**, a new cave room through the north-west corner of Kanto's Victory Road 3F.
+- **Route 6**: a flower garden east of the Underground Path house, behind two Cut trees.
+- **Three Island Berry Forest West**, a new forest area joined to the west side of Berry Forest.
+- **Viridian Forest East**, east of Viridian Forest (in progress).
+
+Other locations:
+- **Spear Pillar**, reached through a portal at the Indigo Plateau.
 
 # About `pokeemerald-expansion`
 
