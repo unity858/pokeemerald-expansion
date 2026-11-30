@@ -9472,6 +9472,17 @@
       "border_filepath": "data/layouts/VictoryRoad_3F_North_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/VictoryRoad_3F_North_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_METEOR_FALLS_2F",
+      "name": "MeteorFalls_2F_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MeteorFalls",
+      "border_filepath": "data/layouts/MeteorFalls_2F/border.bin",
+      "blockdata_filepath": "data/layouts/MeteorFalls_2F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
