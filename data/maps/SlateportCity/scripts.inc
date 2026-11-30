@@ -18,8 +18,31 @@ SlateportCity_OnResume:
 
 @ Pecharunt has no overworld sprite: the item ball on the market stall at (12,39) is the
 @ encounter (like New Mauville's Voltorb balls).
+@ What the staticencounter macro does, except that when it is knocked out or the player
+@ runs away the ball fades away with "PECHARUNT disappeared?!" instead of the shared
+@ "<MON> flew away!" (Common_EventScript_LegendaryFlewAway).
 SlateportCity_EventScript_Pecharunt::
-	staticencounter STATIC_ENC_PECHARUNT, SPECIES_PECHARUNT
+	lock
+	faceplayer
+	setvar VAR_0x8004, SPECIES_PECHARUNT
+	setvar VAR_0x8006, ITEM_NONE
+	call HackStatic_EventScript_LegendaryBattle
+	setvar VAR_0x8004, SPECIES_PECHARUNT
+	setvar VAR_0x8005, STATIC_ENC_PECHARUNT
+	@ Caught: the shared outcome script (the object was already removed on resume).
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HackStatic_EventScript_SetOutcome
+	@ Knocked out: recorded like the other statics (back after the next Hall of Fame).
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, SlateportCity_EventScript_PecharuntSetDefeated
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	msgbox SlateportCity_Text_PecharuntDisappeared, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_EventScript_PecharuntSetDefeated::
+	setstaticenc VAR_0x8005, DEFEATED
+	return
 
 SlateportCity_EventScript_EnterSlateport::
 	setflag FLAG_VISITED_SLATEPORT_CITY
@@ -1361,3 +1384,6 @@ SlateportCity_Text_TakingBattleTentChallenge:
 	.string "After all, a tough TRAINER is\n"
 	.string "the perfect fit for the BATTLE TENT!\p"
 	.string "Give it your best effort!$"
+
+SlateportCity_Text_PecharuntDisappeared:
+	.string "PECHARUNT disappeared?!$"
