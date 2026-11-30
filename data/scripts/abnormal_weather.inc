@@ -9,13 +9,13 @@ AbnormalWeather_EventScript_PlaceTilesRoute114South::
 	return
 
 AbnormalWeather_EventScript_PlaceTilesRoute115West::
-	setmetatile 21, 35, METATILE_Fallarbor_BrownCaveEntrance_Top, TRUE
-	setmetatile 21, 36, METATILE_Fallarbor_BrownCaveEntrance_Bottom, FALSE
+	setmetatile 21, 37, METATILE_Fallarbor_BrownCaveEntrance_Top, TRUE
+	setmetatile 21, 38, METATILE_Fallarbor_BrownCaveEntrance_Bottom, FALSE
 	return
 
 AbnormalWeather_EventScript_PlaceTilesRoute115East::
-	setmetatile 36, 39, METATILE_Fallarbor_BrownCaveEntrance_Top, TRUE
-	setmetatile 36, 40, METATILE_Fallarbor_BrownCaveEntrance_Bottom, FALSE
+	setmetatile 36, 41, METATILE_Fallarbor_BrownCaveEntrance_Top, TRUE
+	setmetatile 36, 42, METATILE_Fallarbor_BrownCaveEntrance_Bottom, FALSE
 	return
 
 AbnormalWeather_EventScript_PlaceTilesRoute116North::
@@ -231,13 +231,13 @@ AbnormalWeather_EventScript_CleanupRoute114South::
 	return
 
 AbnormalWeather_EventScript_CleanupRoute115West::
-	setmetatile 21, 35, METATILE_Fallarbor_BrownRockWall, TRUE
-	setmetatile 21, 36, METATILE_Fallarbor_BrownRockWall, TRUE
+	setmetatile 21, 37, METATILE_Fallarbor_BrownRockWall, TRUE
+	setmetatile 21, 38, METATILE_Fallarbor_BrownRockWall, TRUE
 	return
 
 AbnormalWeather_EventScript_CleanupRoute115East::
-	setmetatile 36, 39, METATILE_Fallarbor_BrownRockWall, TRUE
-	setmetatile 36, 40, METATILE_Fallarbor_BrownRockWall, TRUE
+	setmetatile 36, 41, METATILE_Fallarbor_BrownRockWall, TRUE
+	setmetatile 36, 42, METATILE_Fallarbor_BrownRockWall, TRUE
 	return
 
 AbnormalWeather_EventScript_CleanupRoute116North::
