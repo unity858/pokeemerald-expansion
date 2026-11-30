@@ -91,8 +91,9 @@
 #define STATIC_ENC_PECHARUNT     66
 #define STATIC_ENC_GLASTRIER     67
 #define STATIC_ENC_KORAIDON      68
+#define STATIC_ENC_ETERNATUS     69
 
-#define STATIC_ENC_COUNT         69
+#define STATIC_ENC_COUNT         70
 
 // Capacity reserved in the save: the one constant to raise if the encounters ever
 // outgrow it (in steps of 4 IDs = 1 byte). 128 IDs = 32 bytes of SaveBlock3; the plan

@@ -5827,6 +5827,34 @@ bool8 CheckArceusEncounterConditions(void)
     return TRUE;
 }
 
+// Eternatus appears in the Power Plant (8th badge, gated in the map script) once Zacian and
+// Zamazenta are both registered as caught (Pokédex, any forme) and both are in the party
+// (any forme, eggs don't count).
+bool8 CheckEternatusEncounterConditions(void)
+{
+    bool32 zacian = FALSE, zamazenta = FALSE;
+
+    if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_ZACIAN), FLAG_GET_CAUGHT)
+     || !GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_ZAMAZENTA), FLAG_GET_CAUGHT))
+        return FALSE;
+
+    for (u32 i = 0; i < CalculatePlayerPartyCount(); i++)
+    {
+        switch (GET_BASE_SPECIES_ID(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG)))
+        {
+        case SPECIES_ZACIAN:
+            zacian = TRUE;
+            break;
+        case SPECIES_ZAMAZENTA:
+            zamazenta = TRUE;
+            break;
+        default:
+            break;
+        }
+    }
+    return zacian && zamazenta;
+}
+
 #include "data/type_item_trades.h"
 
 // Fallarbor type item trader. Pushes one dynamic multichoice entry per type item in the bag

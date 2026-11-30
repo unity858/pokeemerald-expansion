@@ -644,6 +644,7 @@ gSpecials::
 	def_special MoveNurse_BufferEggMovePrice
 	def_special AreOtherRegisCaught
 	def_special CheckArceusEncounterConditions
+	def_special CheckEternatusEncounterConditions
 	def_special TypeItemTrader_PushOwnedItems
 	def_special TypeItemTrader_GetTrade
 	def_special IsTimeOfDayNight
