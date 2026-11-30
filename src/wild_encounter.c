@@ -529,10 +529,14 @@ void CreateWildMon(enum Species species, u8 level)
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr)
 #endif
 
-// Wild species that stay hidden until a flag is set: until then, every slot holding
+// Hack: wild species that stay hidden until a flag is set: until then, every slot holding
 // `species` yields `substitute` instead. Used by every wild species pick (land, water,
 // fishing, ability-influenced slot picks, Match Call, DexNav); the Pokédex area/habitat
-// screens read the raw tables and still list the gated species.
+// screens read the raw tables and still list the gated species. Static/scripted battles
+// (setwildbattle, CreateEnemyEventMon) don't go through this.
+// Entries are keyed by species, not map: only add a species whose wild slots all live on
+// the map(s) named in its comment (check src/data/wild_encounters.json), and pick a
+// substitute that is ungated and already on that map. To add one: one line below.
 struct WildSpeciesGate
 {
     u16 species;
@@ -549,6 +553,9 @@ static const struct WildSpeciesGate sWildSpeciesGates[] =
     // Six Island, Dotted Hole B1F and B2F.
     { SPECIES_FLUTTER_MANE, FLAG_SYS_GAME_CLEAR, SPECIES_IRON_THORNS },
     { SPECIES_ROARING_MOON, FLAG_SYS_GAME_CLEAR, SPECIES_IRON_VALIANT },
+    // Six Island, Dotted Hole B2F only (was a static, STATIC_ENC_GOUGING_FIRE, now retired).
+    // Iron Valiant is the floor's only ungated species, since Roaring Moon is gated above.
+    { SPECIES_GOUGING_FIRE, FLAG_SYS_GAME_CLEAR, SPECIES_IRON_VALIANT },
 };
 
 enum Species GetWildEncounterSpecies(enum Species species)

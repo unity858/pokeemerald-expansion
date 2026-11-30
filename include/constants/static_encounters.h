@@ -49,7 +49,7 @@
 #define GIFT_COSMOG              26
 
 // Static legendaries, continued
-#define STATIC_ENC_GOUGING_FIRE  27
+#define STATIC_ENC_GOUGING_FIRE  27 // retired, unused: Gouging Fire is now wild (Dotted Hole B2F, postgame)
 #define STATIC_ENC_TERAPAGOS     28
 #define STATIC_ENC_MEWTWO        29
 #define STATIC_ENC_LANDORUS      30

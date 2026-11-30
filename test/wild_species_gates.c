@@ -11,6 +11,7 @@ TEST("Postgame wild species are swapped until the game is cleared")
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_IRON_BUNDLE), SPECIES_RAGING_BOLT);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_FLUTTER_MANE), SPECIES_IRON_THORNS);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_ROARING_MOON), SPECIES_IRON_VALIANT);
+    EXPECT_EQ(GetWildEncounterSpecies(SPECIES_GOUGING_FIRE), SPECIES_IRON_VALIANT);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_IRON_THORNS), SPECIES_IRON_THORNS);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_GREAT_TUSK), SPECIES_GREAT_TUSK);
 
@@ -19,6 +20,7 @@ TEST("Postgame wild species are swapped until the game is cleared")
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_IRON_BUNDLE), SPECIES_IRON_BUNDLE);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_FLUTTER_MANE), SPECIES_FLUTTER_MANE);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_ROARING_MOON), SPECIES_ROARING_MOON);
+    EXPECT_EQ(GetWildEncounterSpecies(SPECIES_GOUGING_FIRE), SPECIES_GOUGING_FIRE);
     EXPECT_EQ(GetWildEncounterSpecies(SPECIES_BUZZWOLE), SPECIES_BUZZWOLE);
     FlagClear(FLAG_SYS_GAME_CLEAR);
 }

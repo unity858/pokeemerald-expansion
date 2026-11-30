@@ -28681,6 +28681,31 @@
               {
                 "min_level": 54,
                 "max_level": 60,
+                "species": "SPECIES_ROARING_MOON"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
                 "species": "SPECIES_IRON_VALIANT"
               },
               {
@@ -28691,37 +28716,12 @@
               {
                 "min_level": 54,
                 "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
+                "species": "SPECIES_GOUGING_FIRE"
               },
               {
                 "min_level": 54,
                 "max_level": 60,
-                "species": "SPECIES_IRON_VALIANT"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_IRON_VALIANT"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_IRON_VALIANT"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
+                "species": "SPECIES_GOUGING_FIRE"
               }
             ]
           }
@@ -28750,6 +28750,31 @@
               {
                 "min_level": 54,
                 "max_level": 60,
+                "species": "SPECIES_ROARING_MOON"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
+                "species": "SPECIES_GOUGING_FIRE"
+              },
+              {
+                "min_level": 54,
+                "max_level": 60,
                 "species": "SPECIES_IRON_VALIANT"
               },
               {
@@ -28760,37 +28785,12 @@
               {
                 "min_level": 54,
                 "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
+                "species": "SPECIES_GOUGING_FIRE"
               },
               {
                 "min_level": 54,
                 "max_level": 60,
-                "species": "SPECIES_IRON_VALIANT"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_IRON_VALIANT"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_IRON_VALIANT"
-              },
-              {
-                "min_level": 54,
-                "max_level": 60,
-                "species": "SPECIES_ROARING_MOON"
+                "species": "SPECIES_GOUGING_FIRE"
               }
             ]
           }
