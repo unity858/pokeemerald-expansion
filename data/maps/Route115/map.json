@@ -21,7 +21,7 @@
     },
     {
       "map": "MAP_ROUTE114",
-      "offset": -40,
+      "offset": -10,
       "direction": "right"
     }
   ],
@@ -29,7 +29,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 18,
-      "y": 68,
+      "y": 98,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 1,
@@ -42,7 +42,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
       "x": 5,
-      "y": 15,
+      "y": 45,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -55,7 +55,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 27,
-      "y": 53,
+      "y": 83,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP_AND_LEFT",
       "movement_range_x": 1,
@@ -68,7 +68,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 12,
-      "y": 5,
+      "y": 35,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -81,7 +81,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 13,
-      "y": 5,
+      "y": 35,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -94,7 +94,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 14,
-      "y": 5,
+      "y": 35,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -107,7 +107,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
       "x": 15,
-      "y": 50,
+      "y": 80,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -120,7 +120,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
       "x": 19,
-      "y": 15,
+      "y": 45,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
       "movement_range_x": 5,
@@ -133,7 +133,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MANIAC",
       "x": 24,
-      "y": 62,
+      "y": 92,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_AND_RIGHT",
       "movement_range_x": 0,
@@ -146,7 +146,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 20,
-      "y": 60,
+      "y": 90,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -159,7 +159,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL_TM",
       "x": 18,
-      "y": 7,
+      "y": 37,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -172,7 +172,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 23,
-      "y": 29,
+      "y": 59,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -185,7 +185,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 31,
-      "y": 64,
+      "y": 94,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -198,7 +198,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 31,
-      "y": 65,
+      "y": 95,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -211,7 +211,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_BREAKABLE_ROCK",
       "x": 29,
-      "y": 50,
+      "y": 80,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -224,7 +224,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 31,
-      "y": 56,
+      "y": 86,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -237,7 +237,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F",
       "x": 10,
-      "y": 15,
+      "y": 45,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_DOWN_RIGHT_UP_LEFT",
       "movement_range_x": 3,
@@ -250,7 +250,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
       "x": 11,
-      "y": 12,
+      "y": 42,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_TREE_DISGUISE",
       "movement_range_x": 1,
@@ -263,7 +263,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
       "x": 15,
-      "y": 7,
+      "y": 37,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
@@ -276,7 +276,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 10,
-      "y": 7,
+      "y": 37,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -289,7 +289,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 28,
-      "y": 62,
+      "y": 92,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
@@ -302,7 +302,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 26,
-      "y": 67,
+      "y": 97,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -315,7 +315,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 12,
-      "y": 14,
+      "y": 44,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 1,
@@ -329,21 +329,21 @@
   "warp_events": [
     {
       "x": 27,
-      "y": 37,
+      "y": 67,
       "elevation": 0,
       "dest_map": "MAP_METEOR_FALLS_1F_1R",
       "dest_warp_id": "1"
     },
     {
       "x": 21,
-      "y": 6,
+      "y": 36,
       "elevation": 0,
       "dest_map": "MAP_TERRA_CAVE_ENTRANCE",
       "dest_warp_id": "0"
     },
     {
       "x": 36,
-      "y": 10,
+      "y": 40,
       "elevation": 0,
       "dest_map": "MAP_TERRA_CAVE_ENTRANCE",
       "dest_warp_id": "0"
@@ -354,21 +354,21 @@
     {
       "type": "secret_base",
       "x": 32,
-      "y": 6,
+      "y": 36,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE4_2"
     },
     {
       "type": "secret_base",
       "x": 21,
-      "y": 18,
+      "y": 48,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE3_2"
     },
     {
       "type": "sign",
       "x": 16,
-      "y": 64,
+      "y": 94,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route115_EventScript_RouteSignRustboro"
@@ -376,7 +376,7 @@
     {
       "type": "sign",
       "x": 25,
-      "y": 38,
+      "y": 68,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Route115_EventScript_MeteorFallsSign"
@@ -384,70 +384,70 @@
     {
       "type": "secret_base",
       "x": 8,
-      "y": 30,
+      "y": 60,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_YELLOW_CAVE2_3"
     },
     {
       "type": "secret_base",
       "x": 32,
-      "y": 39,
+      "y": 69,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE1_2"
     },
     {
       "type": "secret_base",
       "x": 26,
-      "y": 15,
+      "y": 45,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE2_2"
     },
     {
       "type": "secret_base",
       "x": 23,
-      "y": 8,
+      "y": 38,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE1_3"
     },
     {
       "type": "secret_base",
       "x": 32,
-      "y": 46,
+      "y": 76,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE2_3"
     },
     {
       "type": "secret_base",
       "x": 7,
-      "y": 20,
+      "y": 50,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_TREE2_4"
     },
     {
       "type": "secret_base",
       "x": 8,
-      "y": 20,
+      "y": 50,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_TREE3_3"
     },
     {
       "type": "secret_base",
       "x": 25,
-      "y": 24,
+      "y": 54,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_BROWN_CAVE3_3"
     },
     {
       "type": "secret_base",
       "x": 20,
-      "y": 53,
+      "y": 83,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_RED_CAVE3_1"
     },
     {
       "type": "hidden_item",
       "x": 15,
-      "y": 49,
+      "y": 79,
       "elevation": 3,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE"
