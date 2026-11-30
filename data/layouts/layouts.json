@@ -9373,7 +9373,7 @@
       "name": "ViridianForest_East_Frlg_Layout",
       "width": 60,
       "height": 69,
-      "border_width": 2,
+      "border_width": 3,
       "border_height": 2,
       "primary_tileset": "gTileset_General_Frlg",
       "secondary_tileset": "gTileset_ViridianForest",
