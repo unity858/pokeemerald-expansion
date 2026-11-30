@@ -359,20 +359,6 @@
   "coord_events": [],
   "bg_events": [
     {
-      "type": "secret_base",
-      "x": 32,
-      "y": 38,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE4_2"
-    },
-    {
-      "type": "secret_base",
-      "x": 21,
-      "y": 50,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE3_2"
-    },
-    {
       "type": "sign",
       "x": 16,
       "y": 96,
@@ -390,41 +376,6 @@
     },
     {
       "type": "secret_base",
-      "x": 8,
-      "y": 62,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_YELLOW_CAVE2_3"
-    },
-    {
-      "type": "secret_base",
-      "x": 32,
-      "y": 71,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE1_2"
-    },
-    {
-      "type": "secret_base",
-      "x": 26,
-      "y": 47,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE2_2"
-    },
-    {
-      "type": "secret_base",
-      "x": 23,
-      "y": 40,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE1_3"
-    },
-    {
-      "type": "secret_base",
-      "x": 32,
-      "y": 78,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE2_3"
-    },
-    {
-      "type": "secret_base",
       "x": 7,
       "y": 52,
       "elevation": 0,
@@ -436,20 +387,6 @@
       "y": 52,
       "elevation": 0,
       "secret_base_id": "SECRET_BASE_TREE3_3"
-    },
-    {
-      "type": "secret_base",
-      "x": 25,
-      "y": 56,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_BROWN_CAVE3_3"
-    },
-    {
-      "type": "secret_base",
-      "x": 20,
-      "y": 85,
-      "elevation": 0,
-      "secret_base_id": "SECRET_BASE_RED_CAVE3_1"
     },
     {
       "type": "hidden_item",
