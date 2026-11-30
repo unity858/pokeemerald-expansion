@@ -1792,3 +1792,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/MeteorFalls_2F/scripts.inc"
 	.include "data/maps/MeteorFalls_2F/text.inc"
+
+	.include "data/maps/NorthwestTaiga/scripts.inc"
+	.include "data/maps/NorthwestTaiga/text.inc"

@@ -9483,6 +9483,17 @@
       "border_filepath": "data/layouts/MeteorFalls_2F/border.bin",
       "blockdata_filepath": "data/layouts/MeteorFalls_2F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTHWEST_TAIGA",
+      "name": "NorthwestTaiga_Layout",
+      "width": 16,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/NorthwestTaiga/border.bin",
+      "blockdata_filepath": "data/layouts/NorthwestTaiga/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
