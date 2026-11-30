@@ -15,7 +15,36 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE115",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 5,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE115",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE115",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE115",
+      "dest_warp_id": "7"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

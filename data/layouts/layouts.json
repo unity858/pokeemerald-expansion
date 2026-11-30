@@ -9488,9 +9488,9 @@
       "id": "LAYOUT_NORTHWEST_TAIGA",
       "name": "NorthwestTaiga_Layout",
       "width": 16,
-      "height": 30,
+      "height": 34,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
+      "secondary_tileset": "gTileset_Fallarbor",
       "border_filepath": "data/layouts/NorthwestTaiga/border.bin",
       "blockdata_filepath": "data/layouts/NorthwestTaiga/map.bin",
       "layout_version": "emerald"
