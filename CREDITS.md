@@ -132,6 +132,7 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 ### Tileset Credits:
 - Sideways stair metatiles in `gTileset_Cave` (from Team Aqua's Asset Repo, "Gen 4 Cave Secondary"): Ghoulslash (sideways stair graphics), Kyledove (majority of the tileset), Rahtak (insertable reformat and submission)
+- Snow 1x1 treetop in `gTileset_Fallarbor` (from Team Aqua's Asset Repo, "Emerald Slide" snow General recolour): Ryu (winter theme and palette), Archie (Emerald Slide project), Pawkkie (tile and palette changes)
 
 ## Resources
 - [Sugimori Palettes and Sprites](https://www.pokecommunity.com/showthread.php?t=336945)
