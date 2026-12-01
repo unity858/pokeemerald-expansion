@@ -15,7 +15,7 @@ Route115_OnLoad:
 	end
 
 Route115_OnTransition:
-	call Route115_EventScript_SetupGlastrier
+	call Route115_EventScript_SetupJirachi
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_115_WEST, AbnormalWeather_StartGroudonWeather
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_115_EAST, AbnormalWeather_StartGroudonWeather
@@ -149,10 +149,10 @@ Route115_Text_MeteorFallsSign:
 	.string "METEOR FALLS\n"
 	.string "FALLARBOR TOWN THROUGH HERE$"
 
-@ Glastrier: on the mountain top (elevation 9) reached from Meteor Falls 2F's exit at (34,33). After the 8th badge.
-Route115_EventScript_SetupGlastrier::
-	setupstaticenc STATIC_ENC_GLASTRIER, FLAG_TEMP_HIDE_STATIC_MON
+@ Jirachi: on the mountain top (elevation 9) reached from Meteor Falls 2F's exit at (34,33). After the 8th badge.
+Route115_EventScript_SetupJirachi::
+	setupstaticenc STATIC_ENC_JIRACHI, FLAG_TEMP_HIDE_STATIC_MON
 	return
 
-Route115_EventScript_Glastrier::
-	staticencounter STATIC_ENC_GLASTRIER, SPECIES_GLASTRIER
+Route115_EventScript_Jirachi::
+	staticencounter STATIC_ENC_JIRACHI, SPECIES_JIRACHI

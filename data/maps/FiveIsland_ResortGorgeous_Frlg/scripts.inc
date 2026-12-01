@@ -2,7 +2,21 @@
 @ Story events, trainers and items were removed; FRLG flags/vars are not referenced.
 
 FiveIsland_ResortGorgeous_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FiveIsland_ResortGorgeous_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, FiveIsland_ResortGorgeous_OnResume
 	.byte 0
+
+FiveIsland_ResortGorgeous_OnTransition:
+	setupstaticenc STATIC_ENC_VICTINI, FLAG_TEMP_HIDE_STATIC_MON
+	end
+
+FiveIsland_ResortGorgeous_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
+	end
+
+@ Victini: garden path west of Selphy's house. 8th badge (default gate; Sevii opens at 8 badges anyway).
+FiveIsland_ResortGorgeous_EventScript_Victini::
+	staticencounter STATIC_ENC_VICTINI, SPECIES_VICTINI
 
 FiveIsland_ResortGorgeous_EventScript_SelphysHouseSign::
 	msgbox FiveIsland_ResortGorgeous_Text_SelphysHouse, MSGBOX_SIGN

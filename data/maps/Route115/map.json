@@ -326,7 +326,7 @@
       "flag": "FLAG_ITEM_ROUTE_115_HEAL_POWDER"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GLASTRIER)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(JIRACHI)",
       "x": 32,
       "y": 31,
       "elevation": 9,
@@ -335,7 +335,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Route115_EventScript_Glastrier",
+      "script": "Route115_EventScript_Jirachi",
       "flag": "FLAG_TEMP_HIDE_STATIC_MON"
     }
   ],
