@@ -13974,6 +13974,20 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_HURRICANE] =
+    {
+        .name = ITEM_NAME("TM126"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "Traps the foe in\n"
+            "a fierce wind.\n"
+            "May confuse it."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
     [ITEM_HM01] = // HM removed; slot kept so item IDs don't shift
     {
         .name = gQuestionMarksItemName,

@@ -2,7 +2,8 @@
 #define GUARD_CONSTANTS_TMS_HMS_H
 
 // A TM's number is its position in FOREACH_TM: TM01-TM120 (R.O.W.E.),
-// TM121 Dive, TM122 Tera Blast.
+// TM121 Dive, TM122 Tera Blast, TM123 Rock Climb, TM124 Psychic Noise,
+// TM125 Alluring Voice, TM126 Hurricane.
 #define FOREACH_TM(F) \
     F(FOCUS_PUNCH) \
     F(DRAGON_CLAW) \
@@ -128,7 +129,8 @@
     F(TERA_BLAST) \
     F(ROCK_CLIMB) \
     F(PSYCHIC_NOISE) \
-    F(ALLURING_VOICE)
+    F(ALLURING_VOICE) \
+    F(HURRICANE)
 
 // HMs are removed; field moves are usable based on learnsets (see field_move.c).
 #define FOREACH_HM(F)
