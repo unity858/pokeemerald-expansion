@@ -118,7 +118,8 @@ enum Language
 // SaveBlock1
 #define BAG_ITEMS_COUNT 122   // 131 Items-pocket entries - ITEM_NONE - HM01-HM08 placeholders
 #define BAG_POKEBALLS_COUNT 28
-#define BAG_TMHM_COUNT 126 // TM01-TM120 (R.O.W.E.) + TM121 Dive + TM122 Tera Blast + TM123-TM126, no HMs.
+#define BAG_TMHM_COUNT 150 // TM01-TM120 (R.O.W.E.) + TM121 Dive + TM122 Tera Blast + TM123-TM129 (no HMs), plus 21 spare slots for future TMs.
+                           // Room comes from FREE_UNION_ROOM_CHAT (include/config/save.h); SaveBlock1 has ~116 bytes left.
 // SaveBlock2
 #define BAG_POWER_UP_COUNT 175
 #define BAG_BERRIES_COUNT 68  // includes the e-Reader Enigma Berry
