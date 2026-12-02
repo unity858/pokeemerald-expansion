@@ -329,17 +329,11 @@ PetalburgCity_Gym_EventScript_NormanFaceDoorEast::
 PetalburgCity_Gym_EventScript_NormanPostBattle::
 	call PetalburgCity_Gym_EventScript_ShouldGiveEnigmaBerry
 	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_GiveEnigmaBerry
-	goto_if_unset FLAG_RECEIVED_TM_FACADE, PetalburgCity_Gym_EventScript_GiveFacade2
+	goto_if_unset FLAG_RECEIVED_TM_FACADE, PetalburgCity_Gym_EventScript_GiveTMs2
 	call PetalburgCity_Gym_EventScript_CheckHasTeraOrb
 	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_Gym_EventScript_GiveTeraOrbLate
 	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough
 	msgbox PetalburgCity_Gym_Text_DadGoingToKeepTraining, MSGBOX_DEFAULT
-	release
-	end
-
-PetalburgCity_Gym_EventScript_GiveFacade2::
-	call PetalburgCity_Gym_EventScript_GiveTeraOrb
-	call PetalburgCity_Gym_EventScript_GiveFacade
 	release
 	end
 
@@ -391,7 +385,7 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	call PetalburgCity_Gym_EventScript_UnlockAllDoors
 	special DrawWholeMapView
 	call PetalburgCity_Gym_EventScript_GiveTeraOrb
-	call PetalburgCity_Gym_EventScript_GiveFacade
+	call PetalburgCity_Gym_EventScript_GiveTMs
 	delay 30
 	msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
 	closemessage
@@ -429,12 +423,28 @@ PetalburgCity_Gym_EventScript_GiveTeraOrbLate::
 	release
 	end
 
-PetalburgCity_Gym_EventScript_GiveFacade::
+@ Hack: two TMs. Each is skipped if already owned (TMs are reusable), so the
+@ retry after a full bag only gives what's missing; the flag is set once both are owned.
+PetalburgCity_Gym_EventScript_GiveTMs::
+	checkitem ITEM_TM_FACADE
+	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_GiveSecondTM
 	giveitem ITEM_TM_FACADE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+PetalburgCity_Gym_EventScript_GiveSecondTM::
+	checkitem ITEM_TM_TERA_BLAST
+	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_ExplainTMs
+	giveitem ITEM_TM_TERA_BLAST
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+PetalburgCity_Gym_EventScript_ExplainTMs::
+	msgbox PetalburgCity_Gym_Text_ExplainTMs, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_FACADE
-	msgbox PetalburgCity_Gym_Text_ExplainFacade, MSGBOX_DEFAULT
 	return
+
+PetalburgCity_Gym_EventScript_GiveTMs2::
+	call PetalburgCity_Gym_EventScript_GiveTeraOrb
+	call PetalburgCity_Gym_EventScript_GiveTMs
+	release
+	end
 
 PetalburgCity_Gym_EventScript_WallysDadArrivesNorth::
 	setvar VAR_0x8008, 1
@@ -1326,13 +1336,17 @@ PetalburgCity_Gym_Text_SomethingElseForYou:
 	.string "DAD: {PLAYER}, there's something\n"
 	.string "else I want you to have.$"
 
-PetalburgCity_Gym_Text_ExplainFacade:
-	.string "DAD: TM42 contains FACADE.\p"
-	.string "It doubles the power of moves if\n"
-	.string "the POKéMON is poisoned, paralyzed,\l"
+PetalburgCity_Gym_Text_ExplainTMs:
+	.string "DAD: TM42 contains FACADE, and\n"
+	.string "TM122 contains TERA BLAST.\p"
+	.string "FACADE doubles in power if the\n"
+	.string "POKéMON is poisoned, paralyzed,\l"
 	.string "or burned.\p"
 	.string "It might be able to turn a bad\n"
-	.string "situation into an advantage.$"
+	.string "situation into an advantage.\p"
+	.string "TERA BLAST takes on the TERA TYPE\n"
+	.string "of a POKéMON that TERASTALLIZES.\p"
+	.string "Use it together with that TERA ORB.$"
 
 PetalburgCity_Gym_Text_DadHappyAndSad:
 	.string "DAD: As the GYM LEADER, I can't\n"

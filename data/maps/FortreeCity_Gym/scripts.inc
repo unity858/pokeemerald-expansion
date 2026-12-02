@@ -21,7 +21,7 @@ FortreeCity_Gym_EventScript_Winona::
 	trainerbattle_single TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
-	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
+	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveTMs2
 	call FortreeCity_Gym_EventScript_CheckHasMegaRing
 	goto_if_eq VAR_RESULT, FALSE, FortreeCity_Gym_EventScript_GiveMegaRingLate
 	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
@@ -38,7 +38,7 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	setvar VAR_0x8008, 6
 	call Common_EventScript_SetGymTrainers
 	call FortreeCity_Gym_EventScript_GiveMegaRing
-	call FortreeCity_Gym_EventScript_GiveAerialAce
+	call FortreeCity_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -76,21 +76,29 @@ FortreeCity_Gym_EventScript_GiveMegaRingLate::
 	release
 	end
 
-FortreeCity_Gym_EventScript_GiveAerialAce2::
-	call FortreeCity_Gym_EventScript_GiveMegaRing
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
-	release
-	end
-
-FortreeCity_Gym_EventScript_GiveAerialAce::
-	giveitem ITEM_TM_AERIAL_ACE
+@ FLAG_RECEIVED_TM_AERIAL_ACE keeps its vanilla name but now guards TM58 + TM126.
+@ Hack: two TMs. Each is skipped if already owned (TMs are reusable), so the
+@ retry after a full bag only gives what's missing; the flag is set once both are owned.
+FortreeCity_Gym_EventScript_GiveTMs::
+	checkitem ITEM_TM_ROOST
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GiveSecondTM
+	giveitem ITEM_TM_ROOST
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_GiveSecondTM::
+	checkitem ITEM_TM_HURRICANE
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_ExplainTMs
+	giveitem ITEM_TM_HURRICANE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+FortreeCity_Gym_EventScript_ExplainTMs::
+	msgbox FortreeCity_Gym_Text_ExplainTMs, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
 	return
+
+FortreeCity_Gym_EventScript_GiveTMs2::
+	call FortreeCity_Gym_EventScript_GiveMegaRing
+	call FortreeCity_Gym_EventScript_GiveTMs
+	release
+	end
 
 FortreeCity_Gym_EventScript_WinonaRematch::
 	trainerbattle_rematch_double TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaPreRematch, FortreeCity_Gym_Text_WinonaRematchDefeat, FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
@@ -300,10 +308,13 @@ FortreeCity_Gym_Text_TakeThisAsWell:
 	.string "Oh, I nearly forgot…\n"
 	.string "Please, take this as well.$"
 
-FortreeCity_Gym_Text_ExplainAerialAce:
-	.string "TM40 contains AERIAL ACE.\p"
-	.string "Its speed…\n"
-	.string "No POKéMON should be able to avoid it.\p"
+FortreeCity_Gym_Text_ExplainTMs:
+	.string "TM58 contains ROOST, and TM126\n"
+	.string "contains HURRICANE.\p"
+	.string "ROOST lets a POKéMON land and rest\n"
+	.string "to restore half of its HP.\p"
+	.string "HURRICANE traps the foe in a fierce\n"
+	.string "wind that may leave it confused.\p"
 	.string "… … … … … …$"
 
 FortreeCity_Gym_Text_RegisteredWinona:

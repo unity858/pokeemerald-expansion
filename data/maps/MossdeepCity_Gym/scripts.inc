@@ -57,7 +57,7 @@ MossdeepCity_Gym_EventScript_TateAndLiza::
 	trainerbattle_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaRematch
-	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
+	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveTMs2
 	msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -82,7 +82,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	setvar VAR_MOSSDEEP_CITY_STATE, 1
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
 	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
-	call MossdeepCity_Gym_EventScript_GiveCalmMind
+	call MossdeepCity_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -94,20 +94,27 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	release
 	end
 
-MossdeepCity_Gym_EventScript_GiveCalmMind2::
-	giveitem ITEM_TM_CALM_MIND
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_CALM_MIND
-	release
-	end
-
-MossdeepCity_Gym_EventScript_GiveCalmMind::
+@ Hack: two TMs. Each is skipped if already owned (TMs are reusable), so the
+@ retry after a full bag only gives what's missing; the flag is set once both are owned.
+MossdeepCity_Gym_EventScript_GiveTMs::
+	checkitem ITEM_TM_CALM_MIND
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_GiveSecondTM
 	giveitem ITEM_TM_CALM_MIND
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
+MossdeepCity_Gym_EventScript_GiveSecondTM::
+	checkitem ITEM_TM_PSYCHIC_NOISE
+	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_ExplainTMs
+	giveitem ITEM_TM_PSYCHIC_NOISE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+MossdeepCity_Gym_EventScript_ExplainTMs::
+	msgbox MossdeepCity_Gym_Text_ExplainTMs, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	return
+
+MossdeepCity_Gym_EventScript_GiveTMs2::
+	call MossdeepCity_Gym_EventScript_GiveTMs
+	release
+	end
 
 MossdeepCity_Gym_EventScript_TateAndLizaRematch::
 	trainerbattle_rematch_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
@@ -579,14 +586,18 @@ MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
 	.string "SP. ATK and SP. DEF of POKéMON.\p"
 	.string "LIZA: It also lets you use the HM move\n"
 	.string "DIVE outside of battle.\p"
-	.string "TATE: You should also take this, too.$"
+	.string "TATE: You should also take these.$"
 
-MossdeepCity_Gym_Text_ExplainCalmMind:
+MossdeepCity_Gym_Text_ExplainTMs:
 	.string "TATE: That TM04 contains…\n"
 	.string "LIZA: CALM MIND!\p"
 	.string "TATE: It raises SP. ATK and…\n"
 	.string "LIZA: It raises SP. DEF!\p"
-	.string "TATE: It's a move that's perfect…\n"
+	.string "TATE: And that TM124 contains…\n"
+	.string "LIZA: PSYCHIC NOISE!\p"
+	.string "TATE: It stops the target from…\n"
+	.string "LIZA: Healing for two turns!\p"
+	.string "TATE: They're moves that are perfect…\n"
 	.string "LIZA: For PSYCHIC POKéMON!\p"
 	.string "… … … … … …$"
 

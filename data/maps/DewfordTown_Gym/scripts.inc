@@ -136,7 +136,7 @@ DewfordTown_Gym_EventScript_Brawly::
 	trainerbattle_single TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
-	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveBulkUp2
+	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveTMs2
 	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -153,7 +153,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 2
 	call Common_EventScript_SetGymTrainers
-	call DewfordTown_Gym_EventScript_GiveBulkUp
+	call DewfordTown_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -167,18 +167,26 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	release
 	end
 
-DewfordTown_Gym_EventScript_GiveBulkUp::
-	giveitem ITEM_TM_BULK_UP
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
-	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
+@ FLAG_RECEIVED_TM_BULK_UP keeps its vanilla name but now guards TM119 + TM51.
+@ Hack: two TMs. Each is skipped if already owned (TMs are reusable), so the
+@ retry after a full bag only gives what's missing; the flag is set once both are owned.
+DewfordTown_Gym_EventScript_GiveTMs::
+	checkitem ITEM_TM_DRAIN_PUNCH
+	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_GiveSecondTM
+	giveitem ITEM_TM_DRAIN_PUNCH
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+DewfordTown_Gym_EventScript_GiveSecondTM::
+	checkitem ITEM_TM_LOW_SWEEP
+	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_ExplainTMs
+	giveitem ITEM_TM_LOW_SWEEP
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+DewfordTown_Gym_EventScript_ExplainTMs::
+	msgbox DewfordTown_Gym_Text_ExplainTMs, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	return
 
-DewfordTown_Gym_EventScript_GiveBulkUp2:
-	giveitem ITEM_TM_BULK_UP
-	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
-	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_BULK_UP
+DewfordTown_Gym_EventScript_GiveTMs2::
+	call DewfordTown_Gym_EventScript_GiveTMs
 	release
 	end
 
@@ -405,13 +413,16 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "trades, obey without question.\p"
 	.string "And, you'll be able to use the HM move\n"
 	.string "FLASH outside of battle.\p"
-	.string "If you'd like, use this TECHNICAL\n"
-	.string "MACHINE, too.$"
+	.string "If you'd like, use these TECHNICAL\n"
+	.string "MACHINES, too.$"
 
-DewfordTown_Gym_Text_ExplainBulkUp:
-	.string "That TM08 contains BULK UP.\p"
-	.string "It's a move that raises both ATTACK\n"
-	.string "and DEFENSE stats.\p"
+DewfordTown_Gym_Text_ExplainTMs:
+	.string "That TM119 contains DRAIN PUNCH,\n"
+	.string "and TM51 contains LOW SWEEP.\p"
+	.string "DRAIN PUNCH heals your POKéMON by\n"
+	.string "half the damage it deals.\p"
+	.string "LOW SWEEP knocks the foe off its feet\n"
+	.string "and lowers its SPEED.\p"
 	.string "… … … … … …$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:

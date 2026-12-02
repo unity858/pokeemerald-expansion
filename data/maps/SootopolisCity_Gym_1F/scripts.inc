@@ -83,7 +83,7 @@ SootopolisCity_Gym_1F_EventScript_Juan::
 	trainerbattle_single TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
-	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
+	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveTMs2
 	call SootopolisCity_Gym_1F_EventScript_CheckHasZPowerRing
 	goto_if_eq VAR_RESULT, FALSE, SootopolisCity_Gym_1F_EventScript_GiveZPowerRingLate
 	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
@@ -106,7 +106,7 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	setvar VAR_0x8008, 8
 	call Common_EventScript_SetGymTrainers
 	call SootopolisCity_Gym_1F_EventScript_GiveZPowerRing
-	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
+	call SootopolisCity_Gym_1F_EventScript_GiveTMs
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -142,19 +142,27 @@ SootopolisCity_Gym_1F_EventScript_GiveZPowerRingLate::
 	release
 	end
 
-SootopolisCity_Gym_1F_EventScript_GiveWaterPulse::
-	giveitem ITEM_TM_WATER_PULSE
+@ FLAG_RECEIVED_TM_WATER_PULSE keeps its vanilla name but now guards TM55 + TM102.
+@ Hack: two TMs. Each is skipped if already owned (TMs are reusable), so the
+@ retry after a full bag only gives what's missing; the flag is set once both are owned.
+SootopolisCity_Gym_1F_EventScript_GiveTMs::
+	checkitem ITEM_TM_SCALD
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_GiveSecondTM
+	giveitem ITEM_TM_SCALD
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
+SootopolisCity_Gym_1F_EventScript_GiveSecondTM::
+	checkitem ITEM_TM_LIQUIDATION
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_ExplainTMs
+	giveitem ITEM_TM_LIQUIDATION
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+SootopolisCity_Gym_1F_EventScript_ExplainTMs::
+	msgbox SootopolisCity_Gym_1F_Text_ExplainTMs, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_WATER_PULSE
 	return
 
-SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
+SootopolisCity_Gym_1F_EventScript_GiveTMs2::
 	call SootopolisCity_Gym_1F_EventScript_GiveZPowerRing
-	giveitem ITEM_TM_WATER_PULSE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_WATER_PULSE
+	call SootopolisCity_Gym_1F_EventScript_GiveTMs
 	release
 	end
 
@@ -286,11 +294,13 @@ SootopolisCity_Gym_1F_Text_AcceptThisToo:
 	.string "Ah, I neglected to give you this.\n"
 	.string "Please, accept it.$"
 
-SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
-	.string "The TECHNICAL MACHINE I handed you\n"
-	.string "contains WATER PULSE.\p"
-	.string "In use, it will occasionally confuse\n"
-	.string "the target with ultrasonic waves.\p"
+SootopolisCity_Gym_1F_Text_ExplainTMs:
+	.string "The TECHNICAL MACHINES I handed you\n"
+	.string "contain SCALD and LIQUIDATION.\p"
+	.string "TM55, SCALD, shoots boiling water\n"
+	.string "that may leave the target burned.\p"
+	.string "TM102, LIQUIDATION, slams into the\n"
+	.string "foe and may lower its DEFENSE.\p"
 	.string "… … … … … …$"
 
 SootopolisCity_Gym_1F_Text_RegisteredJuan:

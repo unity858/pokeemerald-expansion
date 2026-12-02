@@ -77,7 +77,7 @@ MauvilleCity_Gym_EventScript_Wattson::
 	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
-	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
+	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveTMs2
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
 	release
@@ -99,7 +99,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	special MauvilleGymDeactivatePuzzle
 	special DrawWholeMapView
 	playse SE_UNLOCK
-	call MauvilleCity_Gym_EventScript_GiveShockWave
+	call MauvilleCity_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
 	playfanfare MUS_REGISTER_MATCH_CALL
@@ -111,20 +111,28 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	release
 	end
 
-MauvilleCity_Gym_EventScript_GiveShockWave2::
-	giveitem ITEM_TM_SHOCK_WAVE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
-	release
-	end
-
-MauvilleCity_Gym_EventScript_GiveShockWave::
-	giveitem ITEM_TM_SHOCK_WAVE
+@ FLAG_RECEIVED_TM_SHOCK_WAVE keeps its vanilla name but now guards TM72 + TM93.
+@ Hack: two TMs. Each is skipped if already owned (TMs are reusable), so the
+@ retry after a full bag only gives what's missing; the flag is set once both are owned.
+MauvilleCity_Gym_EventScript_GiveTMs::
+	checkitem ITEM_TM_VOLT_SWITCH
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_GiveSecondTM
+	giveitem ITEM_TM_VOLT_SWITCH
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
+MauvilleCity_Gym_EventScript_GiveSecondTM::
+	checkitem ITEM_TM_WILD_CHARGE
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_ExplainTMs
+	giveitem ITEM_TM_WILD_CHARGE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+MauvilleCity_Gym_EventScript_ExplainTMs::
+	msgbox MauvilleCity_Gym_Text_ExplainTMs, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
 	return
+
+MauvilleCity_Gym_EventScript_GiveTMs2::
+	call MauvilleCity_Gym_EventScript_GiveTMs
+	release
+	end
 
 MauvilleCity_Gym_EventScript_CompletedNewMauville::
 	msgbox MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
@@ -361,12 +369,15 @@ MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
 	.string "And, it will make your POKéMON a little\n"
 	.string "bit faster, too.\p"
 	.string "Hmm…\n"
-	.string "You should take this, too!$"
+	.string "You should take these, too!$"
 
-MauvilleCity_Gym_Text_ExplainShockWave:
-	.string "That TM34 there contains SHOCK WAVE.\p"
-	.string "It's a trustworthy move that never\n"
-	.string "misses! You can count on it!\p"
+MauvilleCity_Gym_Text_ExplainTMs:
+	.string "That TM72 there contains VOLT SWITCH,\n"
+	.string "and TM93 contains WILD CHARGE.\p"
+	.string "VOLT SWITCH strikes, then swaps the\n"
+	.string "user out for a waiting POKéMON!\p"
+	.string "WILD CHARGE is a full-power tackle,\n"
+	.string "but it hurts the user a little, too!\p"
 	.string "… … … … … …$"
 
 MauvilleCity_Gym_Text_RegisteredWattson:
