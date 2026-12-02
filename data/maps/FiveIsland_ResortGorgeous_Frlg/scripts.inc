@@ -14,7 +14,7 @@ FiveIsland_ResortGorgeous_OnResume:
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
 	end
 
-@ Victini: garden path west of Selphy's house. 8th badge (default gate; Sevii opens at 8 badges anyway).
+@ Victini: in front of Selphy's house, just south-east of its door (39,8). 8th badge (default gate; Sevii opens at 8 badges anyway).
 FiveIsland_ResortGorgeous_EventScript_Victini::
 	staticencounter STATIC_ENC_VICTINI, SPECIES_VICTINI
 
