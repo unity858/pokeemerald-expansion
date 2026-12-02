@@ -95,8 +95,10 @@
 #define STATIC_ENC_GENESECT      70
 #define STATIC_ENC_JIRACHI       71
 #define STATIC_ENC_VICTINI       72
+#define STATIC_ENC_ZACIAN        73
+#define STATIC_ENC_ZAMAZENTA     74
 
-#define STATIC_ENC_COUNT         73
+#define STATIC_ENC_COUNT         75
 
 // Capacity reserved in the save: the one constant to raise if the encounters ever
 // outgrow it (in steps of 4 IDs = 1 byte). 128 IDs = 32 bytes of SaveBlock3; the plan
