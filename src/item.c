@@ -553,6 +553,33 @@ void SwapRegisteredBike(void)
     }
 }
 
+// Bike mode switch (hack): the player owns one bike, held in the Key Items pocket as either
+// ITEM_MACH_BIKE or ITEM_ACRO_BIKE. Switching rewrites that slot in place (same position and
+// quantity) and moves a Select registration along with it. Returns the new bike, or ITEM_NONE
+// if neither bike is in the bag.
+enum Item SwitchBikeMode(void)
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_KEY_ITEMS];
+
+    for (u32 i = 0; i < pocket->capacity; i++)
+    {
+        struct ItemSlot slot = BagPocket_GetSlotData(pocket, i);
+        enum Item newBike;
+
+        if (slot.itemId == ITEM_MACH_BIKE)
+            newBike = ITEM_ACRO_BIKE;
+        else if (slot.itemId == ITEM_ACRO_BIKE)
+            newBike = ITEM_MACH_BIKE;
+        else
+            continue;
+
+        BagPocket_SetSlotItemIdAndCount(pocket, i, newBike, slot.quantity);
+        SwapRegisteredBike();
+        return newBike;
+    }
+    return ITEM_NONE;
+}
+
 void CompactItemsInBagPocket(enum Pocket pocketId)
 {
     BagPocket_CompactItems(&gBagPockets[pocketId]);

@@ -163,3 +163,34 @@ TEST("Items are correctly sorted and compacted in the bag")
     EXPECT_EQ(pocket->itemSlots[5].itemId, ITEM_NONE);
     EXPECT_EQ(pocket->itemSlots[6].itemId, ITEM_NONE);
 }
+
+TEST("Switching the bike swaps Mach and Acro in place and keeps the Select registration")
+{
+    struct BagPocket *pocket = &gBagPockets[POCKET_KEY_ITEMS];
+
+    ClearBag();
+    AddBagItem(ITEM_EXP_SHARE, 1);
+    AddBagItem(ITEM_MACH_BIKE, 1);
+    AddBagItem(ITEM_ITEMFINDER, 1);
+    gSaveBlock1Ptr->registeredItem = ITEM_MACH_BIKE;
+
+    EXPECT_EQ(SwitchBikeMode(), ITEM_ACRO_BIKE);
+    EXPECT_EQ(pocket->itemSlots[1].itemId, ITEM_ACRO_BIKE);
+    EXPECT_EQ(GetBagItemQuantity(POCKET_KEY_ITEMS, 1), 1);
+    EXPECT(!CheckBagHasItem(ITEM_MACH_BIKE, 1));
+    EXPECT_EQ(gSaveBlock1Ptr->registeredItem, ITEM_ACRO_BIKE);
+
+    EXPECT_EQ(SwitchBikeMode(), ITEM_MACH_BIKE);
+    EXPECT_EQ(pocket->itemSlots[1].itemId, ITEM_MACH_BIKE);
+    EXPECT(!CheckBagHasItem(ITEM_ACRO_BIKE, 1));
+    EXPECT_EQ(gSaveBlock1Ptr->registeredItem, ITEM_MACH_BIKE);
+
+    // Another registered item is left alone.
+    gSaveBlock1Ptr->registeredItem = ITEM_ITEMFINDER;
+    EXPECT_EQ(SwitchBikeMode(), ITEM_ACRO_BIKE);
+    EXPECT_EQ(gSaveBlock1Ptr->registeredItem, ITEM_ITEMFINDER);
+
+    ClearBag();
+    EXPECT_EQ(SwitchBikeMode(), ITEM_NONE);
+    gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+}

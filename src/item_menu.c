@@ -100,6 +100,7 @@ enum {
     ACTION_BY_TYPE,
     ACTION_BY_AMOUNT,
     ACTION_BY_INDEX,
+    ACTION_SWITCH_BIKE,
     ACTION_DUMMY,
 };
 
@@ -214,6 +215,7 @@ static void ItemMenu_CheckTag(u8);
 static void ItemMenu_Show(u8);
 static void ItemMenu_GiveFavorLady(u8);
 static void ItemMenu_ConfirmQuizLady(u8);
+static void ItemMenu_SwitchBike(u8);
 static void Task_ItemContext_Normal(u8);
 static void Task_ItemContext_GiveToParty(u8);
 static void Task_ItemContext_Sell(u8);
@@ -317,6 +319,7 @@ static const struct MenuAction sItemMenuActions[] = {
     [ACTION_BY_TYPE]           = {COMPOUND_STRING("Type"),      {ItemMenu_SortByType}},
     [ACTION_BY_AMOUNT]         = {COMPOUND_STRING("Amount"),    {ItemMenu_SortByAmount}},
     [ACTION_BY_INDEX]          = {COMPOUND_STRING("Index"),     {ItemMenu_SortByIndex}},
+    [ACTION_SWITCH_BIKE]       = {COMPOUND_STRING("SWITCH"),    {ItemMenu_SwitchBike}},
     [ACTION_DUMMY]             = {gText_EmptyString2, {NULL}}
 };
 
@@ -1741,6 +1744,9 @@ static void OpenContextMenu(u8 taskId)
                     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
                         gBagMenu->contextMenuItemsBuffer[0] = ACTION_WALK;
                 }
+                // Hack: the one bike switches between Mach and Acro mode from the bag.
+                if (gSpecialVar_ItemId == ITEM_MACH_BIKE || gSpecialVar_ItemId == ITEM_ACRO_BIKE)
+                    gBagMenu->contextMenuItemsBuffer[2] = ACTION_SWITCH_BIKE;
                 break;
             case POCKET_POKE_BALLS:
                 gBagMenu->contextMenuItemsPtr = sContextMenuItems_BallsPocket;
@@ -2061,6 +2067,36 @@ static void ItemMenu_Register(u8 taskId)
     tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
     ScheduleBgCopyTilemapToVram(0);
     ItemMenu_Cancel(taskId);
+}
+
+static const u8 sText_CantSwitchBikeWhileRiding[] = _("You can't switch BIKE modes\nwhile riding. Get off first.");
+static const u8 sText_BikeSwitchedToVar1[] = _("The BIKE is now in\n{STR_VAR_1} mode.");
+
+// Hack: Mach <-> Acro switch for the single bike (see SwitchBikeMode in src/item.c).
+static void ItemMenu_SwitchBike(u8 taskId)
+{
+    enum Item newBike;
+
+    RemoveContextWindow();
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    {
+        DisplayItemMessage(taskId, FONT_NORMAL, sText_CantSwitchBikeWhileRiding, CloseItemMessage);
+        return;
+    }
+
+    newBike = SwitchBikeMode();
+    if (newBike == ITEM_NONE)
+    {
+        ItemMenu_Cancel(taskId);
+        return;
+    }
+    gSpecialVar_ItemId = newBike;
+    IncrementGameStat(GAME_STAT_TRADED_BIKES);
+    PlaySE(SE_BIKE_BELL);
+    StringCopy(gStringVar1, newBike == ITEM_MACH_BIKE ? COMPOUND_STRING("MACH") : COMPOUND_STRING("ACRO"));
+    StringExpandPlaceholders(gStringVar4, sText_BikeSwitchedToVar1);
+    // CloseItemMessage rebuilds the list, which redraws the icon, name and description.
+    DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
 }
 
 static void ItemMenu_Give(u8 taskId)
