@@ -330,12 +330,15 @@ PetalburgCity_Gym_EventScript_NormanPostBattle::
 	call PetalburgCity_Gym_EventScript_ShouldGiveEnigmaBerry
 	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_GiveEnigmaBerry
 	goto_if_unset FLAG_RECEIVED_TM_FACADE, PetalburgCity_Gym_EventScript_GiveFacade2
+	call PetalburgCity_Gym_EventScript_CheckHasTeraOrb
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_Gym_EventScript_GiveTeraOrbLate
 	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_NoAmountOfTrainingIsEnough
 	msgbox PetalburgCity_Gym_Text_DadGoingToKeepTraining, MSGBOX_DEFAULT
 	release
 	end
 
 PetalburgCity_Gym_EventScript_GiveFacade2::
+	call PetalburgCity_Gym_EventScript_GiveTeraOrb
 	call PetalburgCity_Gym_EventScript_GiveFacade
 	release
 	end
@@ -387,6 +390,7 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	clearflag FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN
 	call PetalburgCity_Gym_EventScript_UnlockAllDoors
 	special DrawWholeMapView
+	call PetalburgCity_Gym_EventScript_GiveTeraOrb
 	call PetalburgCity_Gym_EventScript_GiveFacade
 	delay 30
 	msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
@@ -399,6 +403,30 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	case DIR_NORTH, PetalburgCity_Gym_EventScript_WallysDadArrivesNorth
 	case DIR_WEST, PetalburgCity_Gym_EventScript_WallysDadArrivesWest
 	case DIR_EAST, PetalburgCity_Gym_EventScript_WallysDadArrivesEast
+	end
+
+@ Hack: gimmick key item, given before the TM. Old saves that beat the leader before
+@ this was added get it when they talk to the leader again (checked by ownership).
+PetalburgCity_Gym_EventScript_GiveTeraOrb::
+	call PetalburgCity_Gym_EventScript_CheckHasTeraOrb
+	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_GiveTeraOrbEnd
+	giveitem ITEM_TERA_ORB
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	msgbox PetalburgCity_Gym_Text_ExplainTeraOrb, MSGBOX_DEFAULT
+PetalburgCity_Gym_EventScript_GiveTeraOrbEnd::
+	return
+
+PetalburgCity_Gym_EventScript_CheckHasTeraOrb::
+	checkitem ITEM_TERA_ORB
+	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_Gym_EventScript_CheckHasTeraOrbEnd
+	checkpcitem ITEM_TERA_ORB
+PetalburgCity_Gym_EventScript_CheckHasTeraOrbEnd::
+	return
+
+PetalburgCity_Gym_EventScript_GiveTeraOrbLate::
+	msgbox PetalburgCity_Gym_Text_SomethingElseForYou, MSGBOX_DEFAULT
+	call PetalburgCity_Gym_EventScript_GiveTeraOrb
+	release
 	end
 
 PetalburgCity_Gym_EventScript_GiveFacade::
@@ -1285,6 +1313,18 @@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
 	.string "will be able to travel over water.\p"
 	.string "This is my gift to you. {PLAYER}, I'm\n"
 	.string "sure you can use it correctly.$"
+
+PetalburgCity_Gym_Text_ExplainTeraOrb:
+	.string "DAD: That's a TERA ORB.\p"
+	.string "With it, one of your POKéMON can\n"
+	.string "TERASTALLIZE in each battle and\l"
+	.string "take on the power of its TERA TYPE.\p"
+	.string "Used at the right moment, it can\n"
+	.string "turn a whole battle around.$"
+
+PetalburgCity_Gym_Text_SomethingElseForYou:
+	.string "DAD: {PLAYER}, there's something\n"
+	.string "else I want you to have.$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
 	.string "DAD: TM42 contains FACADE.\p"

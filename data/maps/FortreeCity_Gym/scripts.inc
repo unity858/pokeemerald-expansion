@@ -22,6 +22,8 @@ FortreeCity_Gym_EventScript_Winona::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
 	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
+	call FortreeCity_Gym_EventScript_CheckHasMegaRing
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_Gym_EventScript_GiveMegaRingLate
 	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -35,6 +37,7 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	setflag FLAG_BADGE06_GET
 	setvar VAR_0x8008, 6
 	call Common_EventScript_SetGymTrainers
+	call FortreeCity_Gym_EventScript_GiveMegaRing
 	call FortreeCity_Gym_EventScript_GiveAerialAce
 	closemessage
 	delay 30
@@ -49,7 +52,32 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	release
 	end
 
+@ Hack: gimmick key item, given before the TM. Old saves that beat the leader before
+@ this was added get it when they talk to the leader again (checked by ownership).
+FortreeCity_Gym_EventScript_GiveMegaRing::
+	call FortreeCity_Gym_EventScript_CheckHasMegaRing
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GiveMegaRingEnd
+	giveitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	msgbox FortreeCity_Gym_Text_ExplainMegaRing, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_GiveMegaRingEnd::
+	return
+
+FortreeCity_Gym_EventScript_CheckHasMegaRing::
+	checkitem ITEM_MEGA_RING
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_CheckHasMegaRingEnd
+	checkpcitem ITEM_MEGA_RING
+FortreeCity_Gym_EventScript_CheckHasMegaRingEnd::
+	return
+
+FortreeCity_Gym_EventScript_GiveMegaRingLate::
+	msgbox FortreeCity_Gym_Text_TakeThisAsWell, MSGBOX_DEFAULT
+	call FortreeCity_Gym_EventScript_GiveMegaRing
+	release
+	end
+
 FortreeCity_Gym_EventScript_GiveAerialAce2::
+	call FortreeCity_Gym_EventScript_GiveMegaRing
 	giveitem ITEM_TM_AERIAL_ACE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
@@ -261,6 +289,16 @@ FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
 	.string "the HM move FLY outside of battle.\p"
 	.string "And this…\n"
 	.string "This is a gift from me.$"
+
+FortreeCity_Gym_Text_ExplainMegaRing:
+	.string "That MEGA RING lets a POKéMON holding\n"
+	.string "its MEGA STONE MEGA EVOLVE in battle.\p"
+	.string "With the bond you share, your POKéMON\n"
+	.string "will soar higher than ever before.$"
+
+FortreeCity_Gym_Text_TakeThisAsWell:
+	.string "Oh, I nearly forgot…\n"
+	.string "Please, take this as well.$"
 
 FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "TM40 contains AERIAL ACE.\p"

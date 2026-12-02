@@ -84,6 +84,8 @@ SootopolisCity_Gym_1F_EventScript_Juan::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_JuanRematch
 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
+	call SootopolisCity_Gym_1F_EventScript_CheckHasZPowerRing
+	goto_if_eq VAR_RESULT, FALSE, SootopolisCity_Gym_1F_EventScript_GiveZPowerRingLate
 	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
 	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
 	release
@@ -103,6 +105,7 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
 	setvar VAR_0x8008, 8
 	call Common_EventScript_SetGymTrainers
+	call SootopolisCity_Gym_1F_EventScript_GiveZPowerRing
 	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
 	closemessage
 	delay 30
@@ -115,6 +118,30 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
 	release
 	end
 
+@ Hack: gimmick key item, given before the TM. Old saves that beat the leader before
+@ this was added get it when they talk to the leader again (checked by ownership).
+SootopolisCity_Gym_1F_EventScript_GiveZPowerRing::
+	call SootopolisCity_Gym_1F_EventScript_CheckHasZPowerRing
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_GiveZPowerRingEnd
+	giveitem ITEM_Z_POWER_RING
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	msgbox SootopolisCity_Gym_1F_Text_ExplainZPowerRing, MSGBOX_DEFAULT
+SootopolisCity_Gym_1F_EventScript_GiveZPowerRingEnd::
+	return
+
+SootopolisCity_Gym_1F_EventScript_CheckHasZPowerRing::
+	checkitem ITEM_Z_POWER_RING
+	goto_if_eq VAR_RESULT, TRUE, SootopolisCity_Gym_1F_EventScript_CheckHasZPowerRingEnd
+	checkpcitem ITEM_Z_POWER_RING
+SootopolisCity_Gym_1F_EventScript_CheckHasZPowerRingEnd::
+	return
+
+SootopolisCity_Gym_1F_EventScript_GiveZPowerRingLate::
+	msgbox SootopolisCity_Gym_1F_Text_AcceptThisToo, MSGBOX_DEFAULT
+	call SootopolisCity_Gym_1F_EventScript_GiveZPowerRing
+	release
+	end
+
 SootopolisCity_Gym_1F_EventScript_GiveWaterPulse::
 	giveitem ITEM_TM_WATER_PULSE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
@@ -123,6 +150,7 @@ SootopolisCity_Gym_1F_EventScript_GiveWaterPulse::
 	return
 
 SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
+	call SootopolisCity_Gym_1F_EventScript_GiveZPowerRing
 	giveitem ITEM_TM_WATER_PULSE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox SootopolisCity_Gym_1F_Text_ExplainWaterPulse, MSGBOX_DEFAULT
@@ -245,6 +273,18 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "walls of cascading water.\p"
 	.string "And, so that you never forget the\n"
 	.string "battle we shared, take this…$"
+
+SootopolisCity_Gym_1F_Text_ExplainZPowerRing:
+	.string "The Z-POWER RING draws out the power\n"
+	.string "sleeping within Z-CRYSTALS.\p"
+	.string "A POKéMON holding one may unleash\n"
+	.string "a dazzling Z-MOVE once per battle.\p"
+	.string "May your POKéMON dance with a grace\n"
+	.string "beyond imagining.$"
+
+SootopolisCity_Gym_1F_Text_AcceptThisToo:
+	.string "Ah, I neglected to give you this.\n"
+	.string "Please, accept it.$"
 
 SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "The TECHNICAL MACHINE I handed you\n"
