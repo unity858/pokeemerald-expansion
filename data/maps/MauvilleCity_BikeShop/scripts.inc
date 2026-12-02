@@ -1,17 +1,41 @@
 MauvilleCity_BikeShop_MapScripts::
 	.byte 0
 
-@ Hack: the player starts with the one BIKE (src/new_game.c), which switches between MACH and
-@ ACRO mode from the BAG ("SWITCH"). Rydel no longer gives or exchanges BIKES; he explains it.
+@ Hack: one BIKE that switches between MACH and ACRO mode from the BAG ("SWITCH",
+@ ItemMenu_SwitchBike / SwitchBikeMode). Rydel gives it as in vanilla (no Mach/Acro choice).
+@ Saves that already own a bike (old start-item builds) just get the explanation.
 MauvilleCity_BikeShop_EventScript_Rydel::
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_BIKE, MauvilleCity_BikeShop_EventScript_RydelAgain
 	msgbox MauvilleCity_BikeShop_Text_RydelGreeting, MSGBOX_DEFAULT
+	call MauvilleCity_BikeShop_EventScript_CheckOwnsBike
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_AlreadyHasBike
+	msgbox MauvilleCity_BikeShop_Text_IllGiveYouABike, MSGBOX_DEFAULT
+	giveitem ITEM_MACH_BIKE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_BIKE
+	msgbox MauvilleCity_BikeShop_Text_ExplainSwitch, MSGBOX_DEFAULT
+	release
+	end
+
+MauvilleCity_BikeShop_EventScript_AlreadyHasBike::
 	msgbox MauvilleCity_BikeShop_Text_ThatsMyBike, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_BIKE
 	release
 	end
+
+@ VAR_RESULT = TRUE if a MACH or ACRO BIKE is in the BAG or the PC.
+MauvilleCity_BikeShop_EventScript_CheckOwnsBike::
+	checkitem ITEM_MACH_BIKE
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_CheckOwnsBikeEnd
+	checkitem ITEM_ACRO_BIKE
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_CheckOwnsBikeEnd
+	checkpcitem ITEM_MACH_BIKE
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_CheckOwnsBikeEnd
+	checkpcitem ITEM_ACRO_BIKE
+MauvilleCity_BikeShop_EventScript_CheckOwnsBikeEnd::
+	return
 
 MauvilleCity_BikeShop_EventScript_RydelAgain::
 	msgbox MauvilleCity_BikeShop_Text_HowToSwitchModes, MSGBOX_DEFAULT
@@ -103,6 +127,30 @@ MauvilleCity_BikeShop_Text_RydelGreeting:
 	.string "A most energetic customer!\p"
 	.string "Me? You may call me RYDEL.\n"
 	.string "I'm the owner of this cycle shop.$"
+
+MauvilleCity_BikeShop_Text_IllGiveYouABike:
+	.string "RYDEL: Hm, hm… … … … …\p"
+	.string "Your RUNNING SHOES…\n"
+	.string "They're awfully filthy.\p"
+	.string "Did you walk all this way?\p"
+	.string "My goodness! If you had one of my\n"
+	.string "BIKES, you could go anywhere easily\l"
+	.string "while feeling the gentle caress of\l"
+	.string "the wind!\p"
+	.string "I'll tell you what!\n"
+	.string "I'll give you a BIKE!$"
+
+MauvilleCity_BikeShop_Text_ExplainSwitch:
+	.string "RYDEL: That's my newest model!\n"
+	.string "It works as a MACH or an ACRO BIKE!\p"
+	.string "The MACH BIKE is for cyclists who want\n"
+	.string "to feel the wind with their bodies!\p"
+	.string "And the ACRO BIKE is for those who\n"
+	.string "prefer technical rides!\p"
+	.string "Choose SWITCH on it in your BAG to\n"
+	.string "change modes. Just get off first!\p"
+	.string "May the wind always be at your back\n"
+	.string "on your adventure!$"
 
 MauvilleCity_BikeShop_Text_ThatsMyBike:
 	.string "RYDEL: Oh! Is that one of my BIKES\n"

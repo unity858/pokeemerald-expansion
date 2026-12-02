@@ -321,9 +321,6 @@ static void EnableStartingFeatures(void)
 #if I_EXP_SHARE_ITEM >= GEN_6
     FlagSet(I_EXP_SHARE_FLAG);
 #endif
-    // The one bike, starting in Mach mode; "SWITCH" in the bag flips it between
-    // ITEM_MACH_BIKE and ITEM_ACRO_BIKE (SwitchBikeMode, src/item.c). Rydel no longer gives one.
-    AddBagItem(ITEM_MACH_BIKE, 1);
 }
 
 static void ResetDexNav(void)
