@@ -5,11 +5,17 @@ MtChimney_MapScripts::
 
 MtChimney_OnTransition:
 	setvar VAR_JAGGED_PASS_ASH_WEATHER, 1
+	setupstaticenc STATIC_ENC_ZERAORA, FLAG_TEMP_HIDE_STATIC_MON
 	end
 
 MtChimney_OnResume:
 	setstepcallback STEP_CB_ASH
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, HackStatic_EventScript_TryRemoveCaughtMon
 	end
+
+@ Zeraora: summit ground on the south rim of the crater, at the north edge of the open plaza. After the 8th badge (default gate).
+MtChimney_EventScript_Zeraora::
+	staticencounter STATIC_ENC_ZERAORA, SPECIES_ZERAORA, HackStatic_EventScript_LegendaryBattle
 
 MtChimney_EventScript_Archie::
 	lock
