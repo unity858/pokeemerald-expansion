@@ -158,10 +158,10 @@ RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	release
 	end
 
+@ The player starts with the EXP. SHARE (src/new_game.c), so Mr. Stone only thanks them here.
+@ FLAG_RECEIVED_EXP_SHARE is still set: it gates his later lines, Magearna and Match Call.
 RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	msgbox RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter, MSGBOX_DEFAULT
-	giveitem ITEM_EXP_SHARE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_EXP_SHARE
 	msgbox RustboroCity_DevonCorp_3F_Text_ExplainExpShare, MSGBOX_DEFAULT
 	closemessage
@@ -267,17 +267,17 @@ RustboroCity_DevonCorp_3F_Text_CountingOnYou:
 RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter:
 	.string "MR. STONE: You delivered my LETTER?\n"
 	.string "Thank you kindly!\p"
-	.string "This is my way of thanking you.\n"
-	.string "It should help you, a TRAINER.$"
+	.string "I meant to give you an EXP. SHARE,\n"
+	.string "but I see you already carry one!\p"
+	.string "DEVON makes them, you know.\n"
+	.string "I trust it's serving you well.$"
 
 RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
-	.string "MR. STONE: A POKéMON holding that\n"
-	.string "EXP. SHARE will be given some of the\l"
-	.string "EXP Points from battle.\p"
-	.string "It will get EXP Points even if it didn't\n"
-	.string "actually battle.\p"
-	.string "I would say EXP. SHARE is quite useful\n"
-	.string "for raising weak POKéMON.$"
+	.string "MR. STONE: While your EXP. SHARE is\n"
+	.string "switched on, every POKéMON in your\l"
+	.string "party gets EXP Points from battle.\p"
+	.string "You can turn it on or off from your\n"
+	.string "BAG whenever you like.$"
 
 RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "MR. STONE: Since my youth, I've immersed\n"

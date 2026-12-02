@@ -314,6 +314,13 @@ static void EnableStartingFeatures(void)
         FlagSet(P_FLAG_EGG_MOVES);
     if (P_FLAG_TUTOR_MOVES != 0)
         FlagSet(P_FLAG_TUTOR_MOVES);
+
+    // Exp. Share (Gen 6 key-item toggle) in the bag from the start, switched ON.
+    // Mr. Stone (RustboroCity_DevonCorp_3F) no longer hands one out.
+    AddBagItem(ITEM_EXP_SHARE, 1);
+#if I_EXP_SHARE_ITEM >= GEN_6
+    FlagSet(I_EXP_SHARE_FLAG);
+#endif
 }
 
 static void ResetDexNav(void)
