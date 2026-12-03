@@ -18,7 +18,7 @@
 
 // Results of the MoveNurse_GetTutorAvailability special.
 #define MOVE_NURSE_TUTOR_AVAILABLE      0
-#define MOVE_NURSE_TUTOR_NO_BADGES      1 // no Hoenn badges yet
+#define MOVE_NURSE_TUTOR_NO_BADGES      1 // no Hoenn badges yet, and no tier 0 move
 #define MOVE_NURSE_TUTOR_NEED_MORE      2 // has badges, but no tutor move unlocked yet
 
 // Move Relearner menu change constants

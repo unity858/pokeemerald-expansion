@@ -1050,16 +1050,12 @@ static u32 CountHoennBadges(void)
     return badges;
 }
 
-// Badge requirement from src/data/tutor_move_badges.h, clamped to 1-8 so
-// every Tutor move is unlocked at 8 badges.
+// Badge requirement from src/data/tutor_move_badges.h: 0 = available with no
+// badges, capped at 8 so every Tutor move is unlocked at 8 badges.
 static u32 GetTutorMoveBadgeRequirement(enum Move move)
 {
-    u32 badges = (move < MOVES_COUNT) ? sTutorMoveBadgeRequirements[move] : 0;
+    u32 badges = (move < MOVES_COUNT) ? sTutorMoveBadgeRequirements[move] : TUTOR_MOVE_DEFAULT_BADGES;
 
-    if (badges == 0)
-        badges = TUTOR_MOVE_DEFAULT_BADGES;
-    if (badges < 1)
-        badges = 1;
     if (badges > NUM_BADGES)
         badges = NUM_BADGES;
     return badges;
@@ -1100,6 +1096,26 @@ static bool32 HasRelearnerBadgeTutorMoves(struct BoxPokemon *boxMon)
     return GetRelearnerBadgeTutorMoves(boxMon, moves) != 0;
 }
 
+// TRUE if the Pokemon could learn a Tutor move it doesn't know yet that is
+// still locked behind more badges.
+static bool32 HasLockedBadgeTutorMoves(struct BoxPokemon *mon)
+{
+    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
+    const u16 *tutorMoves = GetTutorMoves();
+    u32 badges = CountHoennBadges();
+
+    for (u32 i = 0; tutorMoves[i] != MOVE_UNAVAILABLE; i++)
+    {
+        enum Move move = tutorMoves[i];
+
+        if (IsTutorMoveUnlockedByBadges(move, badges))
+            continue;
+        if (CanLearnTeachableMove(species, move) && !BoxMonKnowsMove(mon, move))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // Only reachable through the Move Nurse's script, which sets the state itself.
 // It counts as active only while that script session is using it: the summary
 // screen's relearner never cycles into it, but the forget-a-move summary screen
@@ -1111,8 +1127,8 @@ static bool32 IsBadgeTutorMoveRelearnerActive(void)
 }
 
 // VAR_RESULT = MOVE_NURSE_TUTOR_AVAILABLE if at least one Tutor move is
-// unlocked by the player's Hoenn badges, otherwise MOVE_NURSE_TUTOR_NO_BADGES
-// or MOVE_NURSE_TUTOR_NEED_MORE.
+// unlocked by the player's Hoenn badges (tier 0 moves are unlocked with no
+// badges), otherwise MOVE_NURSE_TUTOR_NO_BADGES or MOVE_NURSE_TUTOR_NEED_MORE.
 void MoveNurse_GetTutorAvailability(void)
 {
     const u16 *tutorMoves = GetTutorMoves();
@@ -1127,6 +1143,18 @@ void MoveNurse_GetTutorAvailability(void)
             return;
         }
     }
+}
+
+// For the Pokemon chosen at the Move Nurse that has nothing to learn:
+// VAR_RESULT = TRUE if the nurse is on Tutor moves and the Pokemon could learn
+// one once the player has more Hoenn badges, so she asks to come back later.
+// FALSE for the other services.
+void MoveNurse_HasLockedTutorMovesForMon(void)
+{
+    if (gMoveRelearnerState != MOVE_RELEARNER_BADGE_TUTOR_MOVES)
+        gSpecialVar_Result = FALSE;
+    else
+        gSpecialVar_Result = HasLockedBadgeTutorMoves(GetSelectedBoxMonFromPcOrParty());
 }
 
 // Buffers MOVE_NURSE_EGG_MOVE_PRICE into gStringVar1, for the price shown in the Move Nurse text.

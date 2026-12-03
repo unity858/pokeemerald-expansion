@@ -641,6 +641,7 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special MoveNurse_GetTutorAvailability
+	def_special MoveNurse_HasLockedTutorMovesForMon
 	def_special MoveNurse_BufferEggMovePrice
 	def_special AreOtherRegisCaught
 	def_special CheckArceusEncounterConditions

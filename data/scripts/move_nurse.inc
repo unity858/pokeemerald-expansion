@@ -145,6 +145,13 @@ MoveNurse_EventScript_ChoseEgg::
 	return
 
 MoveNurse_EventScript_NoMoveForMon::
+	special MoveNurse_HasLockedTutorMovesForMon
+	goto_if_eq VAR_RESULT, TRUE, MoveNurse_EventScript_MonNeedsMoreBadges
 	msgbox MoveNurse_Text_NoMoveForMon, MSGBOX_DEFAULT
+	setvar VAR_RESULT, FALSE
+	return
+
+MoveNurse_EventScript_MonNeedsMoreBadges::
+	msgbox MoveNurse_Text_MonNeedsMoreBadges, MSGBOX_DEFAULT
 	setvar VAR_RESULT, FALSE
 	return

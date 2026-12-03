@@ -76,3 +76,9 @@ MoveNurse_Text_CantTeachEgg:
 MoveNurse_Text_NoMoveForMon:
 	.string "I'm sorry, but there isn't a move\n"
 	.string "I can teach that POKéMON.$"
+
+MoveNurse_Text_MonNeedsMoreBadges:
+	.string "I'm sorry, but I can't teach that\n"
+	.string "POKéMON a TUTOR move yet.\p"
+	.string "Please come back once you've earned\n"
+	.string "more GYM BADGES!$"
