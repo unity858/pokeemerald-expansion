@@ -36,7 +36,10 @@
     ],
   "noTutorMoves":
     [
-      "MOVE_FLASH"
+      "MOVE_FLASH",
+      "MOVE_CUT",
+      "MOVE_STRENGTH",
+      "MOVE_ROCK_SMASH"
     ],
   "levelUpToTeachable":
     {

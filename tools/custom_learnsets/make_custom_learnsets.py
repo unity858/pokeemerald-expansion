@@ -65,8 +65,8 @@ data is used (NULL entry = official learnset).
     dropped from all R.O.W.E. data on read (level-up, TM, tutor, egg and the
     tutor list), so they never appear in Custom learnsets. Official data
     already lacks them (make_teachables.py and the hand-edited learnsets).
- 7. noTutorMoves in src/data/pokemon/special_movesets.json (Flash) are left
-    out of gCustomTutorMoves, so the Move Nurse never teaches them; Custom
+ 7. noTutorMoves in src/data/pokemon/special_movesets.json (Flash, and the
+    TM-only Cut/Strength/Rock Smash) are left out of gCustomTutorMoves, so the Move Nurse never teaches them; Custom
     teachable lists keep them (field-move eligibility, rule 4).
  8. levelUpToTeachable in src/data/pokemon/special_movesets.json (Flash for
     Kadabra, Alakazam, Volbeat, Morelull, Shiinotic): the move is removed from
