@@ -3,139 +3,47 @@ SlateportCity_PokemonFanClub_EventScript_SwaggerTutor::
 	msgbox MoveTutor_Text_SwaggerTeach, MSGBOX_NPC
 	end
 
+@ Former overworld move tutors. Their moves are taught by the Move Nurse in every
+@ POKéMON CENTER now (extraTutors in src/data/pokemon/special_movesets.json), so each
+@ NPC only points there. Sleep Talk and Substitute are TM-only (noTutorMoves), so those
+@ two point to the TMs sold at the LILYCOVE DEPARTMENT STORE (4F) instead.
 MauvilleCity_EventScript_RolloutTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_ROLLOUT, MoveTutor_Text_RolloutTeach, MoveTutor_Text_RolloutWhichMon, MoveTutor_EventScript_RolloutDeclined, MoveTutor_EventScript_RolloutTaught, FLAG_MOVE_TUTOR_TAUGHT_ROLLOUT
-	release
-	end
-
-MoveTutor_EventScript_RolloutDeclined::
-	msgbox MoveTutor_Text_RolloutDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_RolloutTaught::
-	msgbox MoveTutor_Text_RolloutTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_NurseTeachesRollout, MSGBOX_NPC
 	end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_FURY_CUTTER, MoveTutor_Text_FuryCutterTeach, MoveTutor_Text_FuryCutterWhichMon, MoveTutor_EventScript_FuryCutterDeclined, MoveTutor_EventScript_FuryCutterTaught, FLAG_MOVE_TUTOR_TAUGHT_FURY_CUTTER
-	end
-
-MoveTutor_EventScript_FuryCutterDeclined::
-	msgbox MoveTutor_Text_FuryCutterDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_FuryCutterTaught::
-	msgbox MoveTutor_Text_FuryCutterTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_NurseTeachesFuryCutter, MSGBOX_NPC
 	end
 
 LavaridgeTown_House_EventScript_MimicTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_MIMIC, MoveTutor_MimicTeach, MoveTutor_Text_MimicWhichMon, MoveTutor_EventScript_MimicDeclined, MoveTutor_EventScript_MimicTaught, FLAG_MOVE_TUTOR_TAUGHT_MIMIC
-	end
-
-MoveTutor_EventScript_MimicDeclined::
-	msgbox MoveTutor_MimicDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_MimicTaught::
-	msgbox MoveTutor_Text_MimicTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_NurseTeachesMimic, MSGBOX_NPC
 	end
 
 FallarborTown_Mart_EventScript_MetronomeTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_METRONOME, MoveTutor_Text_MetronomeTeach, MoveTutor_Text_MetronomeWhichMon, MoveTutor_EventScript_MetronomeDeclined, MoveTutor_EventScript_MetronomeTaught, FLAG_MOVE_TUTOR_TAUGHT_METRONOME
-	end
-
-MoveTutor_EventScript_MetronomeDeclined::
-	msgbox MoveTutor_Text_MetronomeDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_MetronomeTaught::
-	msgbox MoveTutor_Text_MetronomeTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_NurseTeachesMetronome, MSGBOX_NPC
 	end
 
 FortreeCity_House2_EventScript_SleepTalkTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_SLEEP_TALK, MoveTutor_Text_SleepTalkTeach, MoveTutor_Text_SleepTalkWhichMon, MoveTutor_EventScript_SleepTalkDeclined, MoveTutor_EventScript_SleepTalkTaught, FLAG_MOVE_TUTOR_TAUGHT_SLEEP_TALK
-	end
-
-MoveTutor_EventScript_SleepTalkDeclined::
-	msgbox MoveTutor_Text_SleepTalkDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_SleepTalkTaught::
-	msgbox MoveTutor_Text_SleepTalkTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_SleepTalkTM, MSGBOX_NPC
 	end
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_SUBSTITUTE, MoveTutor_Text_SubstituteTeach, MoveTutor_Text_SubstituteWhichMon, MoveTutor_EventScript_SubstituteDeclined, MoveTutor_EventScript_SubstituteTaught, FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE
-	end
-
-MoveTutor_EventScript_SubstituteDeclined::
-	msgbox MoveTutor_Text_SubstituteDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_SubstituteTaught::
-	msgbox MoveTutor_Text_SubstituteTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_SubstituteTM, MSGBOX_NPC
 	end
 
 MossdeepCity_EventScript_DynamicPunchTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_DYNAMIC_PUNCH, MoveTutor_Text_DynamicPunchTeach, MoveTutor_Text_DynamicPunchWhichMon, MoveTutor_EventScript_DynamicPunchDeclined, MoveTutor_EventScript_DynamicPunchTaught, FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH
-	end
-
-MoveTutor_EventScript_DynamicPunchDeclined::
-	msgbox MoveTutor_Text_DynamicPunchDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_DynamicPunchTaught::
-	msgbox MoveTutor_Text_DynamicPunchTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_NurseTeachesDynamicPunch, MSGBOX_NPC
 	end
 
 SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor::
-	lock
-	faceplayer
-	move_tutor MOVE_DOUBLE_EDGE, MoveTutor_Text_DoubleEdgeTeach, MoveTutor_Text_DoubleEdgeWhichMon, MoveTutor_EventScript_DoubleEdgeDeclined, MoveTutor_EventScript_DoubleEdgeTaught, FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE
-	end
-
-MoveTutor_EventScript_DoubleEdgeDeclined::
-	msgbox MoveTutor_Text_DoubleEdgeDeclined, MSGBOX_DEFAULT
-	release
-	end
-
-MoveTutor_EventScript_DoubleEdgeTaught::
-	msgbox MoveTutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
-	release
+	msgbox MoveTutor_Text_NurseTeachesDoubleEdge, MSGBOX_NPC
 	end
 
 PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor::
 	lock
 	faceplayer
-	@ R.O.W.E.: gives TM64 Explosion once instead of tutoring the move.
+	@ R.O.W.E.: gives TM64 Explosion once instead of tutoring the move (the only source
+	@ of TM64, so he keeps doing that; Explosion is TM-only, see noTutorMoves).
 	goto_if_set FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION, MoveTutor_EventScript_ExplosionTaught
 	msgbox MoveTutor_Text_ExplosionTeach, MSGBOX_DEFAULT
 	giveitem ITEM_TM_EXPLOSION
