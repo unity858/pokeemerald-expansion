@@ -27,9 +27,11 @@ Moves listed in bannedMoves in src/data/pokemon/special_movesets.json are
 never teachable and never offered as tutor moves (they're also kept out of
 TMs, tutors and level-up/egg learnsets by hand).
 
-Moves listed in noTutorMoves (Flash, Cut, Strength, Rock Smash) are never put
-in gTutorMoves, so no tutor or Move Nurse offers them. They stay in teachable learnsets through
-HM_FIELD_MOVES, which only records field-move eligibility (field_move.c).
+Moves listed in noTutorMoves (Flash, Cut, Strength, Rock Smash, and moves that
+are already TMs such as Thunder Wave or Substitute) are never put in
+gTutorMoves, so no tutor or Move Nurse offers them. They stay in teachable
+learnsets through their TM, or through HM_FIELD_MOVES (field-move eligibility,
+field_move.c) for Flash.
 """
 
 from itertools import chain

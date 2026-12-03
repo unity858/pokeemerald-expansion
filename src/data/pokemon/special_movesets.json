@@ -39,7 +39,16 @@
       "MOVE_FLASH",
       "MOVE_CUT",
       "MOVE_STRENGTH",
-      "MOVE_ROCK_SMASH"
+      "MOVE_ROCK_SMASH",
+      "MOVE_SCORCHING_SANDS",
+      "MOVE_EXPLOSION",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_PSYCH_UP",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_DREAM_EATER",
+      "MOVE_SLEEP_TALK",
+      "MOVE_SUBSTITUTE"
     ],
   "levelUpToTeachable":
     {
