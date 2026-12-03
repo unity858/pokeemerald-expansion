@@ -10,11 +10,14 @@ New areas in Hoenn:
 - **Petalburg Woods East**, a woodland with a pond east of Petalburg Woods.
 - **Meteor Falls 2F**, reached by ladder from Meteor Falls 1F, with an exit onto the mountain peak of Route 115.
 - **Scorched Slab B1F, B2F and B3F**, new lower floors below Scorched Slab.
+- **Northwest Taiga**, a snowy forest reached from the north end of Route 115.
+- **Dewford Dojo**, a new house in the southern part of Dewford Town (room ported from R.O.W.E.'s Battle Mart). Training NPCs are coming.
 
 Expanded areas in Hoenn:
 - **Route 115** extends 30 tiles north, with forest, a pond and a mountain peak that is only reached through Meteor Falls 2F. The mountain is redrawn across Routes 114 and 115.
 - **Route 120** extends south to complete its lake, with a pond at the south end.
 - **Meteor Falls B1F**: the chamber beyond the pond is enlarged.
+- **Dewford Town** extends 7 tiles south, with a new house holding the Dewford Dojo.
 - **Route 111**: the desert corridor north of Trainer Hill continues into a dead-end pocket.
 - **Desert Underpass** has a new layout ported from R.O.W.E.
 - **Mirage Island** is always present, and **Altering Cave** on Route 103 is always open.
@@ -24,7 +27,7 @@ Kanto and the Sevii Islands:
 - **Victory Road 3F North**, a new cave room through the north-west corner of Kanto's Victory Road 3F.
 - **Route 6**: a flower garden east of the Underground Path house, behind two Cut trees.
 - **Three Island Berry Forest West**, a new forest area joined to the west side of Berry Forest.
-- **Viridian Forest East**, east of Viridian Forest (in progress).
+- **Viridian Forest East**, a forest area east of Viridian Forest.
 
 Other locations:
 - **Spear Pillar**, reached through a portal at the Indigo Plateau.
