@@ -1,10 +1,16 @@
 #ifndef GUARD_CONSTANTS_MOVE_RELEARNER_H
 #define GUARD_CONSTANTS_MOVE_RELEARNER_H
 
-// Max number of moves shown by the move relearner.
-// Increased from 25 to 60 so Mew can display all TMs/HMs.
-// If you plan on adding more TMs, increase this number too.
-#define MAX_RELEARNER_MOVES 60
+// Max number of moves shown by the move relearner (every list: level-up, Egg,
+// TM, Tutor and the Move Nurse's badge Tutor list). Every list builder stops at
+// this many moves, so anything past it is dropped from the menu, not overflowed.
+// 80: Mew learns nearly every Move Nurse Tutor move (54 of 55 in Vanilla data),
+// so this is effectively the cap on the size of the Tutor list; test/pokemon.c
+// checks that no species can learn more Tutor moves than this.
+// Costs 10 bytes per move in the relearner's heap struct and 2 bytes per move
+// in the u16 moves[] arrays on the stack in move_relearner.c. Must stay <= 254
+// (numMenuChoices is a u8 and also counts the CANCEL entry).
+#define MAX_RELEARNER_MOVES 80
 
 // Price in money (not coins) the Pokemon Center Move Nurse charges for each
 // Egg move a Pokemon actually learns. Recall and Tutor moves are free.

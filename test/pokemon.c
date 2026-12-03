@@ -608,6 +608,46 @@ TEST("Pokémon level up learnsets fit within MAX_RELEARNER_MOVES")
     EXPECT_LT(count, MAX_RELEARNER_MOVES - 1); // - 1 because at least one move is already known
 }
 
+// The Move Nurse's Tutor list stops at MAX_RELEARNER_MOVES moves, so a species
+// able to learn more Tutor moves (ignoring badges) would silently lose some.
+// Mew learns nearly all of them, so this caps the size of the Tutor list.
+TEST("Tutor moves learnable by any species fit within MAX_RELEARNER_MOVES in both data modes")
+{
+    bool32 custom = FALSE;
+    u32 i, count, maxCount = 0;
+    enum Species species;
+    const u16 *tutorMoves;
+
+    PARAMETRIZE { custom = FALSE; }
+#ifdef FLAG_CUSTOM_DATA_MODE
+    PARAMETRIZE { custom = TRUE; }
+
+    if (custom)
+        FlagSet(FLAG_CUSTOM_DATA_MODE);
+    else
+        FlagClear(FLAG_CUSTOM_DATA_MODE);
+#endif
+
+    tutorMoves = GetTutorMoves();
+    for (species = SPECIES_NONE + 1; species < SPECIES_EGG; species++)
+    {
+        if (!IsSpeciesEnabled(species))
+            continue;
+        count = 0;
+        for (i = 0; tutorMoves[i] != MOVE_UNAVAILABLE; i++)
+        {
+            if (CanLearnTeachableMove(species, tutorMoves[i]))
+                count++;
+        }
+        if (count > maxCount)
+            maxCount = count;
+    }
+#ifdef FLAG_CUSTOM_DATA_MODE
+    FlagClear(FLAG_CUSTOM_DATA_MODE);
+#endif
+    EXPECT_LE(maxCount, MAX_RELEARNER_MOVES);
+}
+
 TEST("Optimised GetMonData")
 {
     CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_WOBBUFFET, 5, Random32(), OTID_STRUCT_PRESET(0x12345678));

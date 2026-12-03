@@ -931,7 +931,7 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
     {
         const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
 
-        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END && numMoves < MAX_RELEARNER_MOVES; i++)
         {
             if (learnset[i].level > level)
                 break;
@@ -996,7 +996,7 @@ static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves)
     enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
     u32 numMoves = 0;
 
-    for (u32 i = 0; i < NUM_ALL_MACHINES; i++)
+    for (u32 i = 0; i < NUM_ALL_MACHINES && numMoves < MAX_RELEARNER_MOVES; i++)
     {
         enum Item item = GetTMHMItemId(i + 1);
         enum Move move = GetTMHMMoveId(i + 1);
@@ -1023,7 +1023,7 @@ static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves)
     u32 numMoves = 0;
 
     const u16 *tutorMoves = GetTutorMoves();
-    for (u32 i = 0; tutorMoves[i] != MOVE_UNAVAILABLE; i++)
+    for (u32 i = 0; tutorMoves[i] != MOVE_UNAVAILABLE && numMoves < MAX_RELEARNER_MOVES; i++)
     {
         enum Move move = tutorMoves[i];
 
