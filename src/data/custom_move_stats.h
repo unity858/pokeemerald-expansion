@@ -96,7 +96,7 @@ const struct MoveStatOverride gCustomMoveStats[MOVES_COUNT] =
     // [MOVE_CROSS_POISON] = { .power = 90 }, // Power 70->90. Kept vanilla per user
     [MOVE_STONE_EDGE] = { .accuracy = 85 }, // Acc 80->85
     // [MOVE_CHATTER] = { .power = 90 }, // Power 65->90. Kept vanilla per user
-    [MOVE_JUDGMENT] = { .power = 125 }, // Power 100->125
+    [MOVE_JUDGMENT] = { .power = 110 }, // Power 100->110 (R.O.W.E. 125; hack: 110)
     [MOVE_CHARGE_BEAM] = { .accuracy = 100 }, // Acc 90->100
     [MOVE_HEAD_SMASH] = { .accuracy = 85 }, // Acc 80->85
     [MOVE_DARK_VOID] = { .accuracy = 70 }, // Acc 50->70
