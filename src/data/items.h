@@ -12994,14 +12994,14 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
-    [ITEM_TM_DARKEST_LARIAT] =
+    [ITEM_TM_DRAGON_PULSE] =
     {
         .name = ITEM_NAME("TM56"),
         .price = 5000,
         .description = COMPOUND_STRING(
-            "Swings the arms to\n"
-            "strike, ignoring\n"
-            "stat changes."),
+            "Releases a shock\n"
+            "wave from its open\n"
+            "mouth."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,

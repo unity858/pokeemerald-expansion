@@ -61,7 +61,7 @@
     F(ENERGY_BALL) \
     F(FALSE_SWIPE) \
     F(SCALD) \
-    F(DARKEST_LARIAT) \
+    F(DRAGON_PULSE) \
     F(CHARGE_BEAM) \
     F(ROOST) \
     F(BRUTAL_SWING) \

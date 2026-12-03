@@ -72,7 +72,7 @@ LilycoveCity_DepartmentStore_4F_Pokemart_DefenseTMs:
 	.2byte ITEM_TM_SAFEGUARD
 	.2byte ITEM_TM_REFLECT
 	.2byte ITEM_TM_LIGHT_SCREEN
-	.2byte ITEM_TM_DARKEST_LARIAT
+	.2byte ITEM_TM_DRAGON_PULSE
 	.2byte ITEM_TM_QUASH
 	.2byte ITEM_TM_EMBARGO
 	.2byte ITEM_TM_SMART_STRIKE

@@ -47,11 +47,11 @@
       "MOVE_BREAKING_SWIPE",
       "MOVE_CLOSE_COMBAT",
       "MOVE_COUNTER",
+      "MOVE_DARKEST_LARIAT",
       "MOVE_DEFENSE_CURL",
       "MOVE_DEFOG",
       "MOVE_DOUBLE_EDGE",
       "MOVE_DRACO_METEOR",
-      "MOVE_DRAGON_PULSE",
       "MOVE_DRILL_RUN",
       "MOVE_DUAL_WINGBEAT",
       "MOVE_DYNAMIC_PUNCH",
@@ -111,7 +111,8 @@
       "MOVE_ROCK_SLIDE",
       "MOVE_DREAM_EATER",
       "MOVE_SLEEP_TALK",
-      "MOVE_SUBSTITUTE"
+      "MOVE_SUBSTITUTE",
+      "MOVE_DRAGON_PULSE"
     ],
   "levelUpToTeachable":
     {

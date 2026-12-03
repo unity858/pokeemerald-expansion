@@ -90,6 +90,15 @@ BASE_COMMIT = "10f4b48215"
 HEADER_PATH = "src/data/custom_learnsets.h"
 
 HM_TUTOR_MOVES = ["MOVE_CUT", "MOVE_STRENGTH", "MOVE_FLASH", "MOVE_ROCK_SMASH"]
+
+# Intentional TM changes vs R.O.W.E.: {TM number: (R.O.W.E.'s move, this repo's move)}.
+# R.O.W.E.'s TM learners of the old move are dropped (it isn't a TM here), so
+# that move falls back to the official compatibility (rule "not in R.O.W.E.").
+# The new move keeps whatever R.O.W.E. compatibility it had (level-up/tutor),
+# else official.
+TM_SWAPS = {
+    56: ("MOVE_DARKEST_LARIAT", "MOVE_DRAGON_PULSE"),
+}
 HM_MOVES = ["MOVE_CUT", "MOVE_FLY", "MOVE_SURF", "MOVE_STRENGTH", "MOVE_FLASH",
             "MOVE_ROCK_SMASH", "MOVE_WATERFALL", "MOVE_DIVE"]
 
@@ -450,8 +459,16 @@ class Rowe:
         with open("src/data/pokemon/special_movesets.json") as f:
             banned = set(json.load(f).get("bannedMoves", []))
         self.lvl_arrays = {k: [(lv, m) for lv, m in v if m not in banned] for k, v in self.lvl_arrays.items()}
-        self.tm_moves = {n: m for n, m in self.tm_moves.items() if m not in banned}
-        self.tm_arrays = {k: [m for m in v if m not in banned] for k, v in self.tm_arrays.items()}
+        # TM_SWAPS: drop R.O.W.E.'s TM learners of a move that is no longer that TM here
+        swapped_out = set()
+        for n, (old_mv, new_mv) in TM_SWAPS.items():
+            if self.tm_moves.get(n) != old_mv:
+                die(f"TM_SWAPS: R.O.W.E. TM{n} is {self.tm_moves.get(n)}, expected {old_mv}")
+            if n > len(self.repo.tms) or self.repo.tms[n - 1] != new_mv:
+                die(f"TM_SWAPS: this repo's TM{n} is not {new_mv}")
+            swapped_out.add(old_mv)
+        self.tm_moves = {n: m for n, m in self.tm_moves.items() if m not in banned and n not in TM_SWAPS}
+        self.tm_arrays = {k: [m for m in v if m not in banned and m not in swapped_out] for k, v in self.tm_arrays.items()}
         self.tutor_moves = [m for m in self.tutor_moves if m not in banned]
         self.tutor_arrays = {k: [m for m in v if m not in banned] for k, v in self.tutor_arrays.items()}
         self.eggs = collections.OrderedDict((k, [m for m in v if m not in banned]) for k, v in self.eggs.items())
