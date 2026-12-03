@@ -9494,6 +9494,17 @@
       "border_filepath": "data/layouts/NorthwestTaiga/border.bin",
       "blockdata_filepath": "data/layouts/NorthwestTaiga/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DEWFORD_TOWN_DOJO",
+      "name": "DewfordTown_Dojo_Layout",
+      "width": 8,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BattleArena",
+      "border_filepath": "data/layouts/DewfordTown_Dojo/border.bin",
+      "blockdata_filepath": "data/layouts/DewfordTown_Dojo/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
