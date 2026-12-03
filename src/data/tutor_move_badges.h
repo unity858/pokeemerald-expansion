@@ -55,11 +55,13 @@ static const u8 sTutorMoveBadgeRequirements[MOVES_COUNT] =
     [MOVE_DYNAMIC_PUNCH]     = 3, // Fighting, Physical
     [MOVE_ENDURE]            = 2, // Normal, Status
     [MOVE_FIRE_FANG]         = 1, // Fire, Physical
+    [MOVE_FIRE_PLEDGE]       = 3, // Fire, Special
     [MOVE_FIRE_PUNCH]        = 2, // Fire, Physical
     [MOVE_FLIP_TURN]         = 3, // Water, Physical
     [MOVE_FOUL_PLAY]         = 4, // Dark, Physical
     [MOVE_FRENZY_PLANT]      = 6, // Grass, Special
     [MOVE_FURY_CUTTER]       = 0, // Bug, Physical
+    [MOVE_GRASS_PLEDGE]      = 3, // Grass, Special
     [MOVE_GRASSY_GLIDE]      = 5, // Grass, Physical
     [MOVE_HEAL_BELL]         = 0, // Normal, Status
     [MOVE_HEAT_WAVE]         = 5, // Fire, Special
@@ -93,6 +95,7 @@ static const u8 sTutorMoveBadgeRequirements[MOVES_COUNT] =
     [MOVE_THUNDER_PUNCH]     = 2, // Electric, Physical
     [MOVE_TRIPLE_AXEL]       = 6, // Ice, Physical
     [MOVE_VOLT_TACKLE]       = 7, // Electric, Physical
+    [MOVE_WATER_PLEDGE]      = 3, // Water, Special
     [MOVE_WHIRLPOOL]         = 0, // Water, Special
 };
 

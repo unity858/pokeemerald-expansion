@@ -57,11 +57,13 @@
       "MOVE_DYNAMIC_PUNCH",
       "MOVE_ENDURE",
       "MOVE_FIRE_FANG",
+      "MOVE_FIRE_PLEDGE",
       "MOVE_FIRE_PUNCH",
       "MOVE_FLIP_TURN",
       "MOVE_FOUL_PLAY",
       "MOVE_FRENZY_PLANT",
       "MOVE_FURY_CUTTER",
+      "MOVE_GRASS_PLEDGE",
       "MOVE_GRASSY_GLIDE",
       "MOVE_HEAL_BELL",
       "MOVE_HEAT_WAVE",
@@ -95,6 +97,7 @@
       "MOVE_THUNDER_PUNCH",
       "MOVE_TRIPLE_AXEL",
       "MOVE_VOLT_TACKLE",
+      "MOVE_WATER_PLEDGE",
       "MOVE_WHIRLPOOL"
     ],
   "noTutorMoves":
