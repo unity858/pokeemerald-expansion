@@ -231,6 +231,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter works when surviving OHKO move")
     s16 normalDmg;
     s16 counterDmg;
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveCategory(MOVE_FISSURE) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_WOBBUFFET) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
         OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
@@ -250,6 +251,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Counter works when surviving OHKO move with 
 {
     s16 counterDmg;
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         ASSUME(GetMoveCategory(MOVE_FISSURE) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); MaxHP(64); HP(64);};
@@ -450,6 +452,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Mirror Coat works when surviving OHKO move")
     s16 normalDmg;
     s16 mirrorCoatDmg;
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
         ASSUME(GetMoveCategory(MOVE_SHEER_COLD) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_WOBBUFFET) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
         OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
@@ -469,6 +472,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Mirror Coat works when surviving OHKO move w
 {
     s16 mirrorCoatDmg;
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         ASSUME(GetMoveCategory(MOVE_SHEER_COLD) == DAMAGE_CATEGORY_SPECIAL);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); MaxHP(64); HP(64);};
@@ -627,6 +631,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Metal Burst works when surviving OHKO move")
     s16 normalDmg;
     s16 metalBurstDmg;
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         PLAYER(SPECIES_WOBBUFFET) {MaxHP(100); HP(100); Item(ITEM_FOCUS_SASH);};
         OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};
     } WHEN {
@@ -645,6 +650,7 @@ SINGLE_BATTLE_TEST("Reflect Damage: Metal Burst works when surviving OHKO move w
 {
     s16 metalBurstDmg;
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         WITH_CONFIG(B_DISGUISE_HP_LOSS, GEN_8);
         PLAYER(SPECIES_MIMIKYU_DISGUISED) { Ability(ABILITY_DISGUISE); MaxHP(64); HP(64);};
         OPPONENT(SPECIES_WOBBUFFET) {MaxHP(500); HP(500);};

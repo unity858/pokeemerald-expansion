@@ -9,6 +9,7 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Embargo blocks the effect of an affected Pokémon's held item")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(gItemsInfo[ITEM_FOCUS_SASH].holdEffect == HOLD_EFFECT_FOCUS_SASH);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_FOCUS_SASH); }

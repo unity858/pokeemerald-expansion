@@ -66,6 +66,7 @@ DOUBLE_BATTLE_TEST("Flower Veil prevents status on allied Grass-types - left tar
 DOUBLE_BATTLE_TEST("Flower Veil's stat reduction protection considers Contrary") // Eg. If a move would reduce stats due to Contrary, it will be protected by Mist.
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SWAGGER); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_SWAGGER) == EFFECT_SWAGGER);
         ASSUME(GetSpeciesType(SPECIES_SNIVY, 0) == TYPE_GRASS || GetSpeciesType(SPECIES_SNIVY, 1) == TYPE_GRASS);
         PLAYER(SPECIES_WOBBUFFET);

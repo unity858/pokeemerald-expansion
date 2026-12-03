@@ -21,6 +21,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 1-100")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -84,6 +86,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 101-200")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -167,6 +171,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 201-300")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -252,6 +258,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 301-400")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -328,6 +336,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 401-500")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -395,6 +405,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 501-600")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -466,6 +478,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 601-700")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -544,6 +558,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 701-800")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)
@@ -610,6 +626,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
 
     for (u32 j = moveStart + 1; j <= moveCap; j++)
     {
+        if (IsMoveBattleBanned(j)) // hack: banned in battle, never selected
+            continue;
         effect = GetMoveEffect(j);
 
         switch (effect)

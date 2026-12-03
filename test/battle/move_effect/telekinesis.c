@@ -9,6 +9,7 @@ ASSUMPTIONS
 SINGLE_BATTLE_TEST("Telekinesis makes the target unable to avoid any attacks made against it")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_MINIMIZE); // hack: banned in battle
         #if B_MINIMIZE_EVASION >= GEN_5
         ASSUME_STAT_CHANGE(MOVE_MINIMIZE, evasion: +2);
         #else

@@ -307,6 +307,7 @@ DOUBLE_BATTLE_TEST("Dancer doesn't trigger when an ally snatches the move")
 DOUBLE_BATTLE_TEST("Dancer doesn't activate if the original move missed")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);

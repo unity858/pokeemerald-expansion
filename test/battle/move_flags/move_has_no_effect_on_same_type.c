@@ -3,6 +3,7 @@
 
 ASSUMPTIONS
 {
+    SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
     ASSUME(MoveHasNoEffectOnSameType(MOVE_SHEER_COLD));
 }
 

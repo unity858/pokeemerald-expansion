@@ -218,6 +218,7 @@ SINGLE_BATTLE_TEST("Unseen Fist still deals 100% of the damage dealt with Phanto
 SINGLE_BATTLE_TEST("Unseen Fist KOs protected targets with OHKO moves (Champions)")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_HORN_DRILL); // hack: banned in battle
         WITH_CONFIG(B_UNSEEN_FIST_PIERCING_DRILL, GEN_CHAMPIONS);
         PLAYER(SPECIES_EXCADRILL) { Item(ITEM_EXCADRITE); }
         OPPONENT(SPECIES_WOBBUFFET);

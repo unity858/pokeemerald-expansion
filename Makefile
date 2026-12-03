@@ -257,6 +257,11 @@ $(DATA_SRC_SUBDIR)/wild_encounters.h: $(DATA_SRC_SUBDIR)/wild_encounters.json $(
 $(INCLUDE_DIRS)/constants/script_commands.h: $(MISC_TOOL_DIR)/make_scr_cmd_constants.py $(DATA_ASM_SUBDIR)/script_cmd_table.inc
 	python3  $(MISC_TOOL_DIR)/make_scr_cmd_constants.py
 
+# Hack: moves banned in battle, from bannedMoves/battleBannedKeepLearnable in special_movesets.json
+AUTO_GEN_TARGETS += $(INCLUDE_DIRS)/constants/battle_banned_moves.h
+$(INCLUDE_DIRS)/constants/battle_banned_moves.h: $(MISC_TOOL_DIR)/make_battle_banned_moves.py $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json
+	python3 $(MISC_TOOL_DIR)/make_battle_banned_moves.py
+
 PERL := perl
 SHA1 := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
 

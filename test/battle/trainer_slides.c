@@ -156,6 +156,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Down")
 AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Mon Unaffected")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_MON_UNAFFECTED);
         WITH_CONFIG(B_SHEER_COLD_IMMUNITY, GEN_7);
@@ -173,6 +174,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Mon Unaffected")
 AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Self Mon Unaffected")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_MON_UNAFFECTED);
         WITH_CONFIG(B_SHEER_COLD_IMMUNITY, GEN_7);
@@ -619,6 +621,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Down")
 AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Mon Unaffected")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_SELF_MON_UNAFFECTED);
         WITH_CONFIG(B_SHEER_COLD_IMMUNITY, GEN_7);
@@ -642,6 +645,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Mon Unaffected")
 AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Mon Unaffected")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SHEER_COLD); // hack: banned in battle
         FLAG_SET(TESTING_FLAG_TRAINER_SLIDES);
         VAR_SET(TESTING_VAR_TRAINER_SLIDES, TRAINER_SLIDE_OPPONENT_MON_UNAFFECTED);
         WITH_CONFIG(B_SHEER_COLD_IMMUNITY, GEN_7);

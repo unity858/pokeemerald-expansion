@@ -3,6 +3,7 @@
 
 ASSUMPTIONS
 {
+    SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
     ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
 }
 

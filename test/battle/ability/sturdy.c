@@ -4,6 +4,7 @@
 SINGLE_BATTLE_TEST("Sturdy prevents OHKO moves")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         PLAYER(SPECIES_GEODUDE) { Ability(ABILITY_STURDY); }
         OPPONENT(SPECIES_WOBBUFFET);

@@ -171,6 +171,7 @@ DOUBLE_BATTLE_TEST("Acupressure will target self if both side allies fainted")
 SINGLE_BATTLE_TEST("Acupressure fails on the user if all of its stats are maximized")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_CLANGOROUS_SOUL) == EFFECT_CLANGOROUS_SOUL);
         ASSUME_STAT_CHANGE(MOVE_HONE_CLAWS, attack: +1, accuracy: +1);
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
@@ -198,6 +199,7 @@ SINGLE_BATTLE_TEST("Acupressure fails on the user if all of its stats are maximi
 DOUBLE_BATTLE_TEST("Acupressure fails on the ally if all of its stats are maximized")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_CLANGOROUS_SOUL) == EFFECT_CLANGOROUS_SOUL);
         ASSUME_STAT_CHANGE(MOVE_HONE_CLAWS, attack: +1, accuracy: +1);
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);

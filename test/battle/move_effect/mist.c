@@ -23,6 +23,7 @@ SINGLE_BATTLE_TEST("Mist prevents stat reductions from opposing moves")
 SINGLE_BATTLE_TEST("Mist's protection considers Contrary") // Eg. If a move would reduce stats due to Contrary, it will be protected by Mist.
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SWAGGER); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_MIST) == EFFECT_MIST);
         ASSUME(GetMoveEffect(MOVE_SWAGGER) == EFFECT_SWAGGER);
         PLAYER(SPECIES_SNIVY) { Ability(ABILITY_CONTRARY); Speed(20); }

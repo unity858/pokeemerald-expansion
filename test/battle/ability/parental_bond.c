@@ -359,6 +359,7 @@ SINGLE_BATTLE_TEST("Parental Bond does not trigger on two turn attacks")
 SINGLE_BATTLE_TEST("Parental Bond does not trigger on OHKO moves")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         ASSUME(GetItemHoldEffect(ITEM_FOCUS_SASH) == HOLD_EFFECT_FOCUS_SASH);
         PLAYER(SPECIES_KANGASKHAN) { Item(ITEM_KANGASKHANITE); }

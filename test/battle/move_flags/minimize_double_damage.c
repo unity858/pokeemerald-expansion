@@ -1,6 +1,11 @@
 #include "global.h"
 #include "test/battle.h"
 
+ASSUMPTIONS
+{
+    SKIP_IF_BATTLE_BANNED(MOVE_MINIMIZE); // hack: banned in battle
+}
+
 SINGLE_BATTLE_TEST("MinimizeDoubleDamage flag makes moves cause double damage to Minimized targets", s16 damage)
 {
     bool32 useMinimize;

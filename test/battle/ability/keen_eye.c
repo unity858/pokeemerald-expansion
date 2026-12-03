@@ -47,6 +47,7 @@ SINGLE_BATTLE_TEST("Keen Eye, Gen9+ Illuminate & Minds Eye ignore target's evasi
 
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
         WITH_CONFIG(B_ILLUMINATE_EFFECT, GEN_9);
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
         PLAYER(SPECIES_WOBBUFFET);

@@ -3,6 +3,7 @@
 
 ASSUMPTIONS
 {
+    SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
     ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
     ASSUME(GetMoveEffect(MOVE_GUILLOTINE) == EFFECT_OHKO);
     ASSUME(GetMoveEffect(MOVE_HORN_DRILL) == EFFECT_OHKO);

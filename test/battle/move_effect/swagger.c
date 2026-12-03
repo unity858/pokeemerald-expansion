@@ -3,6 +3,7 @@
 
 ASSUMPTIONS
 {
+    SKIP_IF_BATTLE_BANNED(MOVE_SWAGGER); // hack: banned in battle
     ASSUME(GetMoveEffect(MOVE_SWAGGER) == EFFECT_SWAGGER);
 }
 

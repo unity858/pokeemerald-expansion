@@ -19,7 +19,7 @@
 #define MOVE_LIMITATION_UNUSABLE                (1 << 15)
 
 #define MOVE_LIMITATION_PLACEHOLDER             (1 << 16)
-#define MOVE_LIMITATION_BATTLE_BANNED           (1 << 17) // hack: moves banned in battle (IsMoveBattleBanned, e.g. Flash)
+#define MOVE_LIMITATION_BATTLE_BANNED           (1 << 17) // hack: moves banned in battle (IsMoveBattleBanned, list in special_movesets.json)
 #define MOVE_LIMITATIONS_ALL                    (0xFFFF | MOVE_LIMITATION_BATTLE_BANNED)
 
 #define IS_WHOLE_SIDE_ALIVE(battler)    ((IsBattlerAlive(battler) && IsBattlerAlive(GetPartnerBattler(battler))))

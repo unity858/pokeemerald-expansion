@@ -31,6 +31,7 @@ SINGLE_BATTLE_TEST("Miracle Eye always hits unless the target is semi-invulnerab
     PARAMETRIZE { semiInvulnerable = TRUE; }
 
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
         ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
         PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_MIRACLE_EYE, MOVE_SPLASH); Speed(10); }
@@ -58,6 +59,7 @@ SINGLE_BATTLE_TEST("Miracle Eye causes moves against the target to ignore positi
 {
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_DOUBLE_TEAM); // hack: banned in battle
         ASSUME_STAT_CHANGE(MOVE_DOUBLE_TEAM, evasion: +1);
         PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_MIRACLE_EYE, MOVE_SCRATCH); Speed(10); }
         OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_DOUBLE_TEAM, MOVE_SPLASH); Speed(20); }

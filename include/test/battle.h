@@ -1384,4 +1384,8 @@ void ValidateFinally(u32 sourceLine);
             Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, "%s:%d: EXPECT_MUL_EQ(%d, %q, %d) failed: %d not in [%d..%d]", gTestRunnerState.test->filename, __LINE__, _a, _m, _b, _am, _b-_t, _b+_t); \
     } while (0)
 
+// Hack: battle-banned moves (IsMoveBattleBanned) can't be selected, so upstream
+// tests that select one are skipped (ASSUMPTION_FAIL) instead of failing.
+#define SKIP_IF_BATTLE_BANNED(move) ASSUME(!IsMoveBattleBanned(move))
+
 #endif

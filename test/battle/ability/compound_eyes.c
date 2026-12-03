@@ -20,6 +20,7 @@ SINGLE_BATTLE_TEST("Compound Eyes does not affect OHKO moves")
 {
     PASSES_RANDOMLY(30, 100, RNG_ACCURACY);
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveAccuracy(MOVE_FISSURE) == 30);
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         PLAYER(SPECIES_BUTTERFREE) { Ability(ABILITY_COMPOUND_EYES); }

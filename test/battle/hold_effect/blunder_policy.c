@@ -70,6 +70,7 @@ SINGLE_BATTLE_TEST("Blunder Policy will never trigger if an OHKO move fails")
 {
     PASSES_RANDOMLY(7, 10, RNG_ACCURACY);
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveAccuracy(MOVE_FISSURE) == 30);
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_BLUNDER_POLICY); }

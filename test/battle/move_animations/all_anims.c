@@ -45,7 +45,7 @@ static void ParametrizeMovesAndSpecies(u32 j, enum Move *pMove, enum Species *pS
         *pMove = j;
         *pSpecies = SPECIES_KLINKLANG;
     }
-    else if (effect == EFFECT_PLACEHOLDER || IsMoveBattleBanned(j)) // Ignore placeholder and battle-banned (hack: Flash) *pMoves
+    else if (effect == EFFECT_PLACEHOLDER || IsMoveBattleBanned(j)) // Ignore placeholder and battle-banned (hack: IsMoveBattleBanned) *pMoves
     {
         *pMove = MOVE_POUND;
         *pSpecies = SPECIES_WOBBUFFET;

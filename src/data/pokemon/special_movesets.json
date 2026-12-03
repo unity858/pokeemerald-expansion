@@ -45,6 +45,18 @@
     {
       "MOVE_FLASH": ["KADABRA", "ALAKAZAM", "VOLBEAT", "MORELULL", "SHIINOTIC"]
     },
+  "_bannedMovesComment":
+    [
+      "The one place to ban a move. bannedMoves: can't be selected in battle (IsMoveBattleBanned,",
+      "via the generated include/constants/battle_banned_moves.h; Metronome and other callers",
+      "can still call it), and dropped from TMs, tutors",
+      "and teachable learnsets by the learnset generators. battleBannedKeepLearnable:",
+      "banned in battle the same way, but kept in learnsets (field moves such as Flash)."
+    ],
+  "battleBannedKeepLearnable":
+    [
+      "MOVE_FLASH"
+    ],
   "bannedMoves":
     [
       "MOVE_DOUBLE_TEAM",

@@ -158,6 +158,7 @@ SINGLE_BATTLE_TEST("Opportunist doesn't copy foe stat increases gained via Oppor
 SINGLE_BATTLE_TEST("Opportunist copies foe stat increase gained via Swagger and Flatter")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_SWAGGER); // hack: banned in battle
         PLAYER(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
         OPPONENT(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
     } WHEN {

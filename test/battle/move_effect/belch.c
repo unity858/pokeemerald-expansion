@@ -77,6 +77,7 @@ SINGLE_BATTLE_TEST("Belch can still be used after switching out")
 SINGLE_BATTLE_TEST("Belch can still be used after fainting")
 {
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveEffect(MOVE_STUFF_CHEEKS) == EFFECT_STUFF_CHEEKS);
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         ASSUME(GetMoveEffect(MOVE_REVIVAL_BLESSING) == EFFECT_REVIVAL_BLESSING);

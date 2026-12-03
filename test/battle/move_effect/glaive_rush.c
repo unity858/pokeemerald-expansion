@@ -26,6 +26,7 @@ SINGLE_BATTLE_TEST("If Glaive Rush is successful OHKO moves targeted at the user
 {
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
+        SKIP_IF_BATTLE_BANNED(MOVE_FISSURE); // hack: banned in battle
         ASSUME(GetMoveAccuracy(MOVE_FISSURE) == 30);
         ASSUME(GetMoveEffect(MOVE_FISSURE) == EFFECT_OHKO);
         PLAYER(SPECIES_WOBBUFFET);

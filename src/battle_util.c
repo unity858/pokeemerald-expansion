@@ -43,6 +43,7 @@
 #include "mail.h"
 #include "field_weather.h"
 #include "constants/abilities.h"
+#include "constants/battle_banned_moves.h" // hack: generated from special_movesets.json
 #include "constants/battle_anim.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_script_commands.h"
@@ -1382,12 +1383,16 @@ bool32 IsGravityPreventingMove(enum Move move)
     return IsMoveGravityBanned(move);
 }
 
-// Hack: moves that can be learned and used in the field but never selected in
-// battle, by the player or the AI (accuracy-lowering Flash, banned like the
-// evasion moves). They show as unusable with STRINGID_MOVEBANNEDINBATTLE.
+// Hack: moves that can never be selected in battle, by the player or the AI.
+// They show as unusable with STRINGID_MOVEBANNEDINBATTLE, and a Pokémon with
+// nothing else usable Struggles. The list is bannedMoves + battleBannedKeepLearnable
+// in src/data/pokemon/special_movesets.json (generated into
+// include/constants/battle_banned_moves.h). Only direct selection is banned:
+// Metronome, Sleep Talk, Assist, Copycat, Mirror Move, Instruct and Mimic can
+// still call them.
 bool32 IsMoveBattleBanned(enum Move move)
 {
-    return move == MOVE_FLASH;
+    return IsMoveInBattleBanList(move);
 }
 
 bool32 IsHealBlockPreventingMove(enum BattlerId battler, enum Move move)
@@ -1496,10 +1501,11 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
             limitations++;
     }
 
-    // Banned in battle (hack): no gimmick bypasses this.
-    if (IsMoveBattleBanned(move))
+    // Banned in battle (hack): no gimmick bypasses this. Checks the base move in
+    // the slot, so Z-Moves / Max Moves built from a banned move are blocked too.
+    if (IsMoveBattleBanned(gBattleMons[battler].moves[moveId]))
     {
-        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedBattleBannedMoveInPalace, BattleScript_SelectingNotAllowedBattleBannedMove))
+        if (SetCantSelectScript(battler, gBattleMons[battler].moves[moveId], BattleScript_SelectingNotAllowedBattleBannedMoveInPalace, BattleScript_SelectingNotAllowedBattleBannedMove))
             limitations++;
     }
 
@@ -1651,7 +1657,7 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
         // Placeholder
         else if (check & MOVE_LIMITATION_PLACEHOLDER && moveEffect == EFFECT_PLACEHOLDER)
             unusableMoves |= 1u << i;
-        // Banned in battle (hack, e.g. Flash)
+        // Banned in battle (hack, IsMoveBattleBanned)
         else if (check & MOVE_LIMITATION_BATTLE_BANNED && IsMoveBattleBanned(move))
             unusableMoves |= 1u << i;
         // Disable
