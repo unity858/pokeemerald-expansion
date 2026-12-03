@@ -308,7 +308,8 @@ struct MoveFlagOverride
     u32 sleepTalkBanned:2;
     u32 instructBanned:2;
     u32 assistBanned:2;
-    u32 padding:9;
+    u32 statBasedCategory:1; // hack: Physical/Special from the user's higher attacking stat
+    u32 padding:8;
 };
 
 extern const struct MoveFlagOverride gCustomMoveFlags[MOVES_COUNT];
@@ -551,6 +552,17 @@ static inline bool32 IsStrikerBoostedMove(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     return moveId < MOVES_COUNT && gCustomMoveFlags[moveId].strikerBoost && IsCustomDataMode();
+}
+
+// Hack (Custom data mode only, src/data/custom_move_flags.h): the move is
+// Physical or Special depending on whether the user's Attack or Sp. Atk is
+// higher (with stat stages), like Photon Geyser. Read by
+// SetDynamicMoveCategory (src/battle_util.c), which the AI damage estimate
+// also calls. Always FALSE in Vanilla mode.
+static inline bool32 IsMoveCategoryStatBased(enum Move moveId)
+{
+    moveId = SanitizeMoveId(moveId);
+    return moveId < MOVES_COUNT && gCustomMoveFlags[moveId].statBasedCategory && IsCustomDataMode();
 }
 
 static inline bool32 IsHealingMove(enum Move moveId)

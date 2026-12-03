@@ -9261,6 +9261,13 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
 {
     gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
 
+    // Hack: Custom-mode pledges (custom_move_flags.h statBasedCategory)
+    if (IsMoveCategoryStatBased(move))
+    {
+        gBattleStruct->dynamicMoveCategory = GetCategoryBasedOnStats(battlerAtk);
+        return;
+    }
+
     switch (GetMoveEffect(move))
     {
     case EFFECT_PHOTON_GEYSER:

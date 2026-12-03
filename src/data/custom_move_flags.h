@@ -14,6 +14,7 @@
 //   .sleepTalkBanned  -> IsMoveSleepTalkBanned
 //   .instructBanned   -> IsMoveInstructBanned
 //   .assistBanned     -> IsMoveAssistBanned
+//   .statBasedCategory -> IsMoveCategoryStatBased  (hack, not R.O.W.E.: set TRUE)
 // Boolean properties: CUSTOM_FLAG_SET forces TRUE, CUSTOM_FLAG_CLEAR forces
 // FALSE, leaving the field out keeps vanilla.
 //
@@ -79,6 +80,13 @@ const struct MoveFlagOverride gCustomMoveFlags[MOVES_COUNT] =
     [MOVE_RAZOR_SHELL] = { .criticalHitStage = CUSTOM_CRIT_STAGE(1) }, // High crit (stats/effect stay vanilla)
     [MOVE_SECRET_SWORD] = { .criticalHitStage = CUSTOM_CRIT_STAGE(1) }, // High crit
     [MOVE_HIGH_HORSEPOWER] = { .strikerBoost = TRUE }, // Striker
+    // Hack: the pledges (and the combined pledge attack, which runs as one of
+    // them) are Physical or Special by the user's higher attacking stat, like
+    // Photon Geyser. For the combined attack that's the Pokemon performing it
+    // (the second pledge user).
+    [MOVE_WATER_PLEDGE] = { .statBasedCategory = TRUE }, // Physical/Special by higher Atk/Sp. Atk
+    [MOVE_FIRE_PLEDGE] = { .statBasedCategory = TRUE }, // Physical/Special by higher Atk/Sp. Atk
+    [MOVE_GRASS_PLEDGE] = { .statBasedCategory = TRUE }, // Physical/Special by higher Atk/Sp. Atk
     [MOVE_TROP_KICK] = { .strikerBoost = TRUE }, // Striker
     [MOVE_DYNAMAX_CANNON] = { .pulseMove = CUSTOM_FLAG_SET }, // Pulse (Mega Launcher)
     [MOVE_SNIPE_SHOT] = { .pulseMove = CUSTOM_FLAG_SET }, // Pulse (Mega Launcher); high crit already vanilla

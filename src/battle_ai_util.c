@@ -931,6 +931,11 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
 
     SetDynamicMoveCategory(battlerAtk, battlerDef, move);
     SetTypeBeforeUsingMove(move, battlerAtk, ctx.abilities[battlerAtk], ctx.holdEffects[battlerAtk]);
+    // Hack: SetTypeBeforeUsingMove clears dynamicMoveCategory, which drops the
+    // category set just above (upstream, affects Photon Geyser too). Restore it
+    // for the Custom-mode stat-based moves (pledges) so the estimate is right.
+    if (IsMoveCategoryStatBased(move))
+        gBattleStruct->dynamicMoveCategory = GetCategoryBasedOnStats(battlerAtk);
 
     ctx.moveType = GetBattleMoveType(move);
     ctx.isCrit = ShouldCalcCritDamage(&ctx);
