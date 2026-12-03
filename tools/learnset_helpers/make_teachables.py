@@ -26,6 +26,10 @@ For a given species, a move is considered teachable to that species if:
 Moves listed in bannedMoves in src/data/pokemon/special_movesets.json are
 never teachable and never offered as tutor moves (they're also kept out of
 TMs, tutors and level-up/egg learnsets by hand).
+
+Moves listed in noTutorMoves (Flash) are never put in gTutorMoves, so no
+tutor or Move Nurse offers them. They stay in teachable learnsets through
+HM_FIELD_MOVES, which only records field-move eligibility (field_move.c).
 """
 
 from itertools import chain
@@ -203,7 +207,7 @@ def make_move_tutors(build_dir, special_movesets):
     with open(SOURCE_TUTORS_JSON, "r") as fp:
         repo_tutors = json.load(fp)
 
-    banned = set(special_movesets.get("bannedMoves", []))
+    banned = set(special_movesets.get("bannedMoves", [])) | set(special_movesets.get("noTutorMoves", []))
     repo_tutors = sorted(m for m in set(repo_tutors + special_movesets["extraTutors"]) if m not in banned)
     create_tutor_moves_array(repo_tutors)
 

@@ -65,6 +65,9 @@ data is used (NULL entry = official learnset).
     dropped from all R.O.W.E. data on read (level-up, TM, tutor, egg and the
     tutor list), so they never appear in Custom learnsets. Official data
     already lacks them (make_teachables.py and the hand-edited learnsets).
+ 7. noTutorMoves in src/data/pokemon/special_movesets.json (Flash) are left
+    out of gCustomTutorMoves, so the Move Nurse never teaches them; Custom
+    teachable lists keep them (field-move eligibility, rule 4).
 """
 
 import argparse
@@ -586,7 +589,11 @@ def build(repo, rowe):
     tm_set = set(repo.tms)
     rowe_tm_universe = set(rowe.tm_moves.values())
     rowe_tutor_universe = set(rowe.tutor_moves)
-    custom_tutors = sorted(set(repo.tutors) | rowe_tutor_universe)
+    # noTutorMoves (special_movesets.json, e.g. Flash) are left off the tutor
+    # list; compatibility (tutor_class below) still includes them.
+    with open("src/data/pokemon/special_movesets.json") as f:
+        no_tutor = set(json.load(f).get("noTutorMoves", []))
+    custom_tutors = sorted((set(repo.tutors) | rowe_tutor_universe) - no_tutor)
     tutor_class = set(custom_tutors) | set(HM_TUTOR_MOVES)
     tutor_class -= tm_set
     teach_universe = tm_set | tutor_class

@@ -907,6 +907,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_ITEMSCANTBEUSEDTRAINER]               = COMPOUND_STRING("Items can't be used in TRAINER battles!{PAUSE 64}"),
     [STRINGID_WILDMONDROPPEDITEM]                   = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} dropped its {B_LAST_ITEM}!\p"),
     [STRINGID_WILDMONDROPPEDITEMBAGFULL]            = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} dropped its {B_LAST_ITEM}, but your Bag is full!\p"),
+    [STRINGID_MOVEBANNEDINBATTLE]                   = COMPOUND_STRING("{B_CURRENT_MOVE} is banned in battle!\p"),
     [STRINGID_MOVEDAMAGEDEALT]                      = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} took {B_BUFF1} damage from {B_ATK_NAME_WITH_PREFIX2}!"),
 };
 

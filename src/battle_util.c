@@ -1382,6 +1382,14 @@ bool32 IsGravityPreventingMove(enum Move move)
     return IsMoveGravityBanned(move);
 }
 
+// Hack: moves that can be learned and used in the field but never selected in
+// battle, by the player or the AI (accuracy-lowering Flash, banned like the
+// evasion moves). They show as unusable with STRINGID_MOVEBANNEDINBATTLE.
+bool32 IsMoveBattleBanned(enum Move move)
+{
+    return move == MOVE_FLASH;
+}
+
 bool32 IsHealBlockPreventingMove(enum BattlerId battler, enum Move move)
 {
     if (!gBattleMons[battler].volatiles.healBlockTimer)
@@ -1485,6 +1493,13 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
     if (dynamaxBypassCheck && zMoveBypassCheck && GetImprisonedMovesCount(battler, move))
     {
         if (SetCantSelectScript(battler, move, BattleScript_SelectingImprisonedMoveInPalace, BattleScript_SelectingImprisonedMove))
+            limitations++;
+    }
+
+    // Banned in battle (hack): no gimmick bypasses this.
+    if (IsMoveBattleBanned(move))
+    {
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedBattleBannedMoveInPalace, BattleScript_SelectingNotAllowedBattleBannedMove))
             limitations++;
     }
 
@@ -1635,6 +1650,9 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
             unusableMoves |= 1u << i;
         // Placeholder
         else if (check & MOVE_LIMITATION_PLACEHOLDER && moveEffect == EFFECT_PLACEHOLDER)
+            unusableMoves |= 1u << i;
+        // Banned in battle (hack, e.g. Flash)
+        else if (check & MOVE_LIMITATION_BATTLE_BANNED && IsMoveBattleBanned(move))
             unusableMoves |= 1u << i;
         // Disable
         else if (check & MOVE_LIMITATION_DISABLED && move == gBattleMons[battler].volatiles.disabledMove)

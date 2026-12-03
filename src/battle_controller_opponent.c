@@ -465,7 +465,7 @@ static void OpponentHandleChooseMove(enum BattlerId battler)
         {
             chosenMoveIndex = Random() & (MAX_MON_MOVES - 1);
             move = moveInfo->moves[chosenMoveIndex];
-        } while (move == MOVE_NONE);
+        } while (move == MOVE_NONE || IsMoveBattleBanned(move)); // hack: never pick a battle-banned move (Flash); all-unusable sets already Struggle
 
         enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, move);
         if (moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY || moveTarget == TARGET_ALLY)

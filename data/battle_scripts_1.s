@@ -3738,6 +3738,14 @@ BattleScript_SelectingNotAllowedMoveGravityInPalace::
 	printstring STRINGID_GRAVITYPREVENTSUSAGE
 	goto BattleScript_SelectingUnusableMoveInPalace
 
+BattleScript_SelectingNotAllowedBattleBannedMove::
+	printselectionstring STRINGID_MOVEBANNEDINBATTLE
+	endselectionscript
+
+BattleScript_SelectingNotAllowedBattleBannedMoveInPalace::
+	printstring STRINGID_MOVEBANNEDINBATTLE
+	goto BattleScript_SelectingUnusableMoveInPalace
+
 BattleScript_SelectingNotAllowedMoveHealBlock::
 	printselectionstring STRINGID_HEALBLOCKPREVENTSUSAGE
 	endselectionscript

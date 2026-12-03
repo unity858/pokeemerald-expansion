@@ -51,7 +51,6 @@ static const u8 sTutorMoveBadgeRequirements[MOVES_COUNT] =
     [MOVE_EXPLOSION]         = 1, // both
     [MOVE_FIRE_FANG]         = 1, // Custom only
     [MOVE_FIRE_PUNCH]        = 1, // both
-    [MOVE_FLASH]             = 1, // Custom only
     [MOVE_FLIP_TURN]         = 1, // Custom only
     [MOVE_FOUL_PLAY]         = 1, // Custom only
     [MOVE_FRENZY_PLANT]      = 1, // Custom only

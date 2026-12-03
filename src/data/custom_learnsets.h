@@ -41,7 +41,6 @@ const u16 gCustomTutorMoves[] =
     MOVE_EXPLOSION,
     MOVE_FIRE_FANG,
     MOVE_FIRE_PUNCH,
-    MOVE_FLASH,
     MOVE_FLIP_TURN,
     MOVE_FOUL_PLAY,
     MOVE_FRENZY_PLANT,
