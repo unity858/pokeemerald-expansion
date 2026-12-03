@@ -12,6 +12,8 @@
 //                   the AI and the summary screen all read this through the
 //                   accessors.
 //   .description  - replacement move description (summary screen / battle).
+//   .battleAnimScript
+//                 - replacement battle animation (GetMoveAnimationScript).
 //
 // Power/type/accuracy/PP changes live in custom_move_stats.h, flag changes in
 // custom_move_flags.h.
@@ -144,9 +146,14 @@ const struct MoveEffectOverride gCustomMoveEffects[MOVES_COUNT] =
 
     // One-turn attack, no semi-invulnerable charge turn. Power 95 is in
     // custom_move_stats.h. The overworld Dive field move does not use this.
+    // EFFECT_HIT never sets STATE_UNDERWATER, prints "hid underwater" or uses
+    // Power Herb; Gulp Missile still triggers (keyed on the move ID in
+    // Cmd_waitanimation). gBattleAnimMove_DiveOneTurn plays the dive-down
+    // and attack halves of gBattleAnimMove_Dive back to back.
     [MOVE_DIVE] =
     {
         .effect = EFFECT_HIT,
+        .battleAnimScript = gBattleAnimMove_DiveOneTurn,
         .description = COMPOUND_STRING(
             "Dives at the foe and\n"
             "strikes in a single turn."),

@@ -266,6 +266,9 @@ extern const struct MoveStatOverride gCustomMoveStats[MOVES_COUNT];
 //                fully replaces the vanilla one (CUSTOM_NO_ADDITIONAL_EFFECTS
 //                removes it).
 //   description: NULL = keep the vanilla description.
+//   battleAnimScript: NULL = keep the vanilla animation (GetMoveAnimationScript).
+//                Use it when the effect change needs a different animation,
+//                e.g. a two-turn move turned into a one-turn hit.
 #define CUSTOM_ADDITIONAL_EFFECTS(...) .additionalEffects = EFFECTS_ARR( __VA_ARGS__ ), .numAdditionalEffects = ARRAY_COUNT(EFFECTS_ARR( __VA_ARGS__ )), .overrideAdditionalEffects = TRUE
 #define CUSTOM_NO_ADDITIONAL_EFFECTS .additionalEffects = NULL, .numAdditionalEffects = 0, .overrideAdditionalEffects = TRUE
 
@@ -273,6 +276,7 @@ struct MoveEffectOverride
 {
     const struct AdditionalEffect *additionalEffects;
     const u8 *description;
+    const u8 *battleAnimScript;
     u16 effect; // enum BattleMoveEffects
     u8 numAdditionalEffects:3;
     u8 overrideAdditionalEffects:1;
@@ -981,6 +985,8 @@ static inline u32 GetMoveContestComboMoves(enum Move moveId, u32 comboMove)
 static inline const u8 *GetMoveAnimationScript(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
+    if (moveId < MOVES_COUNT && gCustomMoveEffects[moveId].battleAnimScript != NULL && IsCustomDataMode())
+        return gCustomMoveEffects[moveId].battleAnimScript;
     assertf(gMovesInfo[moveId].battleAnimScript, "No animation for %S", gMovesInfo[moveId].name)
     {
         return gMovesInfo[MOVE_NONE].battleAnimScript;

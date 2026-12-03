@@ -294,6 +294,7 @@ extern const u8 gBattleAnimMove_Grudge[];
 extern const u8 gBattleAnimMove_Snatch[];
 extern const u8 gBattleAnimMove_SecretPower[];
 extern const u8 gBattleAnimMove_Dive[];
+extern const u8 gBattleAnimMove_DiveOneTurn[]; // Hack: Custom-mode one-turn Dive
 extern const u8 gBattleAnimMove_ArmThrust[];
 extern const u8 gBattleAnimMove_Camouflage[];
 extern const u8 gBattleAnimMove_TailGlow[];
