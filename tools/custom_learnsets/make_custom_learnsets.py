@@ -68,6 +68,10 @@ data is used (NULL entry = official learnset).
  7. noTutorMoves in src/data/pokemon/special_movesets.json (Flash) are left
     out of gCustomTutorMoves, so the Move Nurse never teaches them; Custom
     teachable lists keep them (field-move eligibility, rule 4).
+ 8. levelUpToTeachable in src/data/pokemon/special_movesets.json (Flash for
+    Kadabra, Alakazam, Volbeat, Morelull, Shiinotic): the move is removed from
+    those species' level-up lists (and their forms') and made
+    TM/tutor compatible instead, before rule 2.
 """
 
 import argparse
@@ -658,6 +662,23 @@ def build(repo, rowe):
             lvl[s] = repo.off_lvl[s]
             src["levelup"][s] = "official"
 
+    # rule 8: levelUpToTeachable (special_movesets.json): the move is dropped
+    # from these species' level-up lists (and their forms') and
+    # made TM/tutor compatible instead (see final()).
+    with open("src/data/pokemon/special_movesets.json") as f:
+        lvl_to_teach_cfg = json.load(f).get("levelUpToTeachable", {})
+    # A listed name covers the species and its forms (e.g. ALAKAZAM -> ALAKAZAM_MEGA).
+    lvl_to_teach = collections.defaultdict(set)
+    for s in repo.order:
+        for mv, names in lvl_to_teach_cfg.items():
+            if any(s == "SPECIES_" + n or s.startswith("SPECIES_" + n + "_") for n in names):
+                lvl_to_teach[s].add(mv)
+    for s in list(lvl_to_teach):
+        drop = lvl_to_teach[s]
+        if any(m in drop for _, m in lvl[s]):
+            lvl[s] = [(lv, m) for lv, m in lvl[s] if m not in drop]
+            stats["levelUpToTeachable moves dropped from level-up"] += 1
+
     custom_any = {s for s in repo.order if s in own_lvl or s in own_tm or s in own_tutor or s in own_egg
                   or s in mirror_lvl or s in mirror_tm or s in mirror_tutor}
 
@@ -765,6 +786,8 @@ def build(repo, rowe):
                 kind = "TM" if mv in tm_set else "tutor"
                 added1[kind] += 1
                 added1_list.append((s, mv, kind))
+        # rule 8: levelUpToTeachable moves
+        cur |= lvl_to_teach.get(s, set())
         if "MOVE_DIVE" in egg[s] and "MOVE_DIVE" not in cur:
             cur.add("MOVE_DIVE")
             added1["TM"] += 1

@@ -38,6 +38,10 @@
     [
       "MOVE_FLASH"
     ],
+  "levelUpToTeachable":
+    {
+      "MOVE_FLASH": ["KADABRA", "ALAKAZAM", "VOLBEAT", "MORELULL", "SHIINOTIC"]
+    },
   "bannedMoves":
     [
       "MOVE_DOUBLE_TEAM",

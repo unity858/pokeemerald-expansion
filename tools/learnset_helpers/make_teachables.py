@@ -136,6 +136,11 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
         if species_upper == "TERAPAGOS":
              repo_species_teachables = filter(lambda m: m != "MOVE_TERA_BLAST", repo_species_teachables)
 
+        # levelUpToTeachable (special_movesets.json): always teachable for the
+        # listed species (their level-up lists don't have the move).
+        for move, names in special_movesets.get("levelUpToTeachable", {}).items():
+            if any(species_upper == n or species_upper.startswith(n + "_") for n in names) and move in tms + tutors:
+                repo_species_teachables = list(repo_species_teachables) + [move]
         repo_species_teachables = list(dict.fromkeys(repo_species_teachables))
         new += "\n".join([
             f"    {joinpat.join(chain(repo_species_teachables, ('MOVE_UNAVAILABLE',)))},",

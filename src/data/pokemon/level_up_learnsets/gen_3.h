@@ -14952,7 +14952,6 @@ static const struct LevelUpMove sLurantisLevelUpLearnset[] = {
 static const struct LevelUpMove sMorelullLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 4, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 8, MOVE_FLASH),
     LEVEL_UP_MOVE(11, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE(15, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(18, MOVE_SLEEP_POWDER),
@@ -14971,9 +14970,7 @@ static const struct LevelUpMove sShiinoticLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_ABSORB),
     LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
     LEVEL_UP_MOVE( 1, MOVE_INGRAIN),
-    LEVEL_UP_MOVE( 1, MOVE_FLASH),
     LEVEL_UP_MOVE( 4, MOVE_ASTONISH),
-    LEVEL_UP_MOVE( 8, MOVE_FLASH),
     LEVEL_UP_MOVE(11, MOVE_MOONLIGHT),
     LEVEL_UP_MOVE(15, MOVE_MEGA_DRAIN),
     LEVEL_UP_MOVE(18, MOVE_SLEEP_POWDER),
