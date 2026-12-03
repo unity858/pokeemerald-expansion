@@ -120,7 +120,7 @@ const struct MoveStatOverride gCustomMoveStats[MOVES_COUNT] =
     [MOVE_MYSTICAL_FIRE] = { .power = 85 }, // Power 75->85
     [MOVE_INFESTATION] = { .power = 50 }, // Power 20->50
     [MOVE_ORIGIN_PULSE] = { .power = 120, .accuracy = 90 }, // Power 110->120, Acc 85->90
-    [MOVE_DRAGON_ASCENT] = { .power = 130 }, // Power 120->130
+    [MOVE_DRAGON_ASCENT] = { .power = 120 }, // Power 120 (R.O.W.E. 130; hack: back to 120, kept explicit)
     [MOVE_TOXIC_THREAD] = { .pp = 15 }, // PP 20->15
     // [MOVE_BEAK_BLAST] = { .pp = 10 }, // PP 15->10. Kept vanilla per user
     [MOVE_DRAGON_HAMMER] = { .power = 100 }, // Power 90->100
