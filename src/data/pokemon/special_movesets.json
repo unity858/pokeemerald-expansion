@@ -30,9 +30,49 @@
       "MOVE_VOLT_TACKLE",
       "MOVE_ZIPPY_ZAP"
     ],
+  "_extraTutorsComment":
+    [
+      "extraTutors: added to gTutorMoves (Vanilla mode) on top of the overworld tutors, so both",
+      "modes offer the same Move Nurse list (these are R.O.W.E.'s tutor moves, which",
+      "make_custom_learnsets.py also puts in gCustomTutorMoves). Vanilla compatibility comes",
+      "from the official learnables data. Badge tiers: src/data/tutor_move_badges.h."
+    ],
   "extraTutors":
     [
-      
+      "MOVE_BLAST_BURN",
+      "MOVE_BODY_PRESS",
+      "MOVE_BREAKING_SWIPE",
+      "MOVE_CLOSE_COMBAT",
+      "MOVE_DEFOG",
+      "MOVE_DRACO_METEOR",
+      "MOVE_DRAGON_PULSE",
+      "MOVE_DRILL_RUN",
+      "MOVE_DUAL_WINGBEAT",
+      "MOVE_FIRE_FANG",
+      "MOVE_FLIP_TURN",
+      "MOVE_FOUL_PLAY",
+      "MOVE_FRENZY_PLANT",
+      "MOVE_GRASSY_GLIDE",
+      "MOVE_HEAL_BELL",
+      "MOVE_HEAT_WAVE",
+      "MOVE_HIGH_HORSEPOWER",
+      "MOVE_HYDRO_CANNON",
+      "MOVE_HYPER_VOICE",
+      "MOVE_ICE_FANG",
+      "MOVE_KNOCK_OFF",
+      "MOVE_OUTRAGE",
+      "MOVE_PAIN_SPLIT",
+      "MOVE_RECYCLE",
+      "MOVE_SEED_BOMB",
+      "MOVE_SIGNAL_BEAM",
+      "MOVE_STEEL_BEAM",
+      "MOVE_STOMPING_TANTRUM",
+      "MOVE_SUPERPOWER",
+      "MOVE_TAILWIND",
+      "MOVE_THUNDER_FANG",
+      "MOVE_TRIPLE_AXEL",
+      "MOVE_VOLT_TACKLE",
+      "MOVE_WHIRLPOOL"
     ],
   "noTutorMoves":
     [

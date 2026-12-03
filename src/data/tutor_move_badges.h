@@ -17,10 +17,12 @@
 //   * A Tutor move missing from this table (or set to 0) uses
 //     TUTOR_MOVE_DEFAULT_BADGES below.
 //   * Listing a move here does NOT make it a Tutor move. The moves on offer
-//     come from GetTutorMoves() in src/pokemon.c (gTutorMoves in Vanilla data
-//     mode, gCustomTutorMoves in Custom data mode), and a Pokemon only sees
-//     the ones in its own teachable learnset. The comment on each line says
-//     which mode's list contains the move.
+//     come from GetTutorMoves() in src/pokemon.c: gTutorMoves in Vanilla data
+//     mode, gCustomTutorMoves in Custom data mode. Both hold the same list
+//     (overworld tutors + extraTutors in src/data/pokemon/special_movesets.json,
+//     minus noTutorMoves), and a Pokemon only sees the ones in its own
+//     teachable learnset. The comment on each line is the move's type and
+//     category.
 //   * With 0 badges, or when no Tutor move is unlocked yet, the nurse says
 //     Tutor moves aren't available yet.
 //
@@ -31,61 +33,61 @@
 
 static const u8 sTutorMoveBadgeRequirements[MOVES_COUNT] =
 {
-    [MOVE_BLAST_BURN]        = 1, // Custom only
-    [MOVE_BODY_PRESS]        = 1, // Custom only
-    [MOVE_BODY_SLAM]         = 1, // both
-    [MOVE_BREAKING_SWIPE]    = 1, // Custom only
-    [MOVE_CLOSE_COMBAT]      = 1, // Custom only
-    [MOVE_COUNTER]           = 1, // both
-    [MOVE_DEFENSE_CURL]      = 1, // both
-    [MOVE_DEFOG]             = 1, // Custom only
-    [MOVE_DOUBLE_EDGE]       = 1, // both
-    [MOVE_DRACO_METEOR]      = 1, // Custom only
-    [MOVE_DRAGON_PULSE]      = 1, // Custom only
-    [MOVE_DRILL_RUN]         = 1, // Custom only
-    [MOVE_DUAL_WINGBEAT]     = 1, // Custom only
-    [MOVE_DYNAMIC_PUNCH]     = 1, // both
-    [MOVE_ENDURE]            = 1, // both
-    [MOVE_FIRE_FANG]         = 1, // Custom only
-    [MOVE_FIRE_PUNCH]        = 1, // both
-    [MOVE_FLIP_TURN]         = 1, // Custom only
-    [MOVE_FOUL_PLAY]         = 1, // Custom only
-    [MOVE_FRENZY_PLANT]      = 1, // Custom only
-    [MOVE_FURY_CUTTER]       = 1, // both
-    [MOVE_GRASSY_GLIDE]      = 1, // Custom only
-    [MOVE_HEAL_BELL]         = 1, // Custom only
-    [MOVE_HEAT_WAVE]         = 1, // Custom only
-    [MOVE_HIGH_HORSEPOWER]   = 1, // Custom only
-    [MOVE_HYDRO_CANNON]      = 1, // Custom only
-    [MOVE_HYPER_VOICE]       = 1, // Custom only
-    [MOVE_ICE_FANG]          = 1, // Custom only
-    [MOVE_ICE_PUNCH]         = 1, // both
-    [MOVE_ICY_WIND]          = 1, // both
-    [MOVE_KNOCK_OFF]         = 1, // Custom only
-    [MOVE_MEGA_KICK]         = 1, // both
-    [MOVE_MEGA_PUNCH]        = 1, // both
-    [MOVE_METRONOME]         = 1, // both
-    [MOVE_MIMIC]             = 1, // both
-    [MOVE_MUD_SLAP]          = 1, // both
-    [MOVE_OUTRAGE]           = 1, // Custom only
-    [MOVE_PAIN_SPLIT]        = 1, // Custom only
-    [MOVE_RECYCLE]           = 1, // Custom only
-    [MOVE_ROLLOUT]           = 1, // both
-    [MOVE_SEED_BOMB]         = 1, // Custom only
-    [MOVE_SEISMIC_TOSS]      = 1, // both
-    [MOVE_SIGNAL_BEAM]       = 1, // Custom only
-    [MOVE_SNORE]             = 1, // both
-    [MOVE_SOFT_BOILED]       = 1, // both
-    [MOVE_STEEL_BEAM]        = 1, // Custom only
-    [MOVE_STOMPING_TANTRUM]  = 1, // Custom only
-    [MOVE_SUPERPOWER]        = 1, // Custom only
-    [MOVE_SWIFT]             = 1, // both
-    [MOVE_TAILWIND]          = 1, // Custom only
-    [MOVE_THUNDER_FANG]      = 1, // Custom only
-    [MOVE_THUNDER_PUNCH]     = 1, // both
-    [MOVE_TRIPLE_AXEL]       = 1, // Custom only
-    [MOVE_VOLT_TACKLE]       = 1, // Custom only
-    [MOVE_WHIRLPOOL]         = 1, // Custom only
+    [MOVE_BLAST_BURN]        = 1, // Fire, Special
+    [MOVE_BODY_PRESS]        = 1, // Fighting, Physical
+    [MOVE_BODY_SLAM]         = 1, // Normal, Physical
+    [MOVE_BREAKING_SWIPE]    = 1, // Dragon, Physical
+    [MOVE_CLOSE_COMBAT]      = 1, // Fighting, Physical
+    [MOVE_COUNTER]           = 1, // Fighting, Physical
+    [MOVE_DEFENSE_CURL]      = 1, // Normal, Status
+    [MOVE_DEFOG]             = 1, // Flying, Status
+    [MOVE_DOUBLE_EDGE]       = 1, // Normal, Physical
+    [MOVE_DRACO_METEOR]      = 1, // Dragon, Special
+    [MOVE_DRAGON_PULSE]      = 1, // Dragon, Special
+    [MOVE_DRILL_RUN]         = 1, // Ground, Physical
+    [MOVE_DUAL_WINGBEAT]     = 1, // Flying, Physical
+    [MOVE_DYNAMIC_PUNCH]     = 1, // Fighting, Physical
+    [MOVE_ENDURE]            = 1, // Normal, Status
+    [MOVE_FIRE_FANG]         = 1, // Fire, Physical
+    [MOVE_FIRE_PUNCH]        = 1, // Fire, Physical
+    [MOVE_FLIP_TURN]         = 1, // Water, Physical
+    [MOVE_FOUL_PLAY]         = 1, // Dark, Physical
+    [MOVE_FRENZY_PLANT]      = 1, // Grass, Special
+    [MOVE_FURY_CUTTER]       = 1, // Bug, Physical
+    [MOVE_GRASSY_GLIDE]      = 1, // Grass, Physical
+    [MOVE_HEAL_BELL]         = 1, // Normal, Status
+    [MOVE_HEAT_WAVE]         = 1, // Fire, Special
+    [MOVE_HIGH_HORSEPOWER]   = 1, // Ground, Physical
+    [MOVE_HYDRO_CANNON]      = 1, // Water, Special
+    [MOVE_HYPER_VOICE]       = 1, // Normal, Special
+    [MOVE_ICE_FANG]          = 1, // Ice, Physical
+    [MOVE_ICE_PUNCH]         = 1, // Ice, Physical
+    [MOVE_ICY_WIND]          = 1, // Ice, Special
+    [MOVE_KNOCK_OFF]         = 1, // Dark, Physical
+    [MOVE_MEGA_KICK]         = 1, // Normal, Physical
+    [MOVE_MEGA_PUNCH]        = 1, // Normal, Physical
+    [MOVE_METRONOME]         = 1, // Normal, Status
+    [MOVE_MIMIC]             = 1, // Normal, Status
+    [MOVE_MUD_SLAP]          = 1, // Ground, Special
+    [MOVE_OUTRAGE]           = 1, // Dragon, Physical
+    [MOVE_PAIN_SPLIT]        = 1, // Normal, Status
+    [MOVE_RECYCLE]           = 1, // Normal, Status
+    [MOVE_ROLLOUT]           = 1, // Rock, Physical
+    [MOVE_SEED_BOMB]         = 1, // Grass, Physical
+    [MOVE_SEISMIC_TOSS]      = 1, // Fighting, Physical
+    [MOVE_SIGNAL_BEAM]       = 1, // Bug, Special
+    [MOVE_SNORE]             = 1, // Normal, Special
+    [MOVE_SOFT_BOILED]       = 1, // Normal, Status
+    [MOVE_STEEL_BEAM]        = 1, // Steel, Special
+    [MOVE_STOMPING_TANTRUM]  = 1, // Ground, Physical
+    [MOVE_SUPERPOWER]        = 1, // Fighting, Physical
+    [MOVE_SWIFT]             = 1, // Normal, Special
+    [MOVE_TAILWIND]          = 1, // Flying, Status
+    [MOVE_THUNDER_FANG]      = 1, // Electric, Physical
+    [MOVE_THUNDER_PUNCH]     = 1, // Electric, Physical
+    [MOVE_TRIPLE_AXEL]       = 1, // Ice, Physical
+    [MOVE_VOLT_TACKLE]       = 1, // Electric, Physical
+    [MOVE_WHIRLPOOL]         = 1, // Water, Special
 };
 
 #endif // GUARD_DATA_TUTOR_MOVE_BADGES_H
