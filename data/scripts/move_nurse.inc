@@ -3,8 +3,11 @@
 @   Recall a move - level-up moves up to the mon's level, free
 @   Egg moves     - Egg moves of the earliest pre-evolution, MOVE_NURSE_EGG_MOVE_PRICE
 @                   (include/constants/move_relearner.h) per move actually learned
-@   Tutor moves   - Tutor moves unlocked by Hoenn badge count, free
+@   Tutor moves   - Tutor moves unlocked by Hoenn badge count,
+@                   MOVE_NURSE_TUTOR_MOVE_PRICE per move actually learned
 @                   (table: src/data/tutor_move_badges.h)
+@ Money is only taken after TeachMoveRelearnerMove returns VAR_RESULT TRUE
+@ (a move was learned); backing out or declining costs nothing.
 @ Pokemon are picked with chooseboxmon, which uses the party menu only
 @ (OW_CHOOSE_FROM_PC_AND_PARTY is FALSE). The relearner runs in script mode,
 @ so each visit to the move list teaches at most one move and SELECT can't
@@ -78,7 +81,7 @@ MoveNurse_EventScript_EggMoves::
 	special MoveNurse_BufferEggMovePrice
 	showmoneybox 0, 0
 	playse SE_SHOP
-	msgbox MoveNurse_Text_PaidForEggMove, MSGBOX_DEFAULT
+	msgbox MoveNurse_Text_PaidForMove, MSGBOX_DEFAULT
 	hidemoneybox
 	goto MoveNurse_EventScript_AnythingElse
 	end
@@ -95,18 +98,44 @@ MoveNurse_EventScript_EggMovesCantAfford::
 	end
 
 @ ---------------------------------------------------------------------------
-@ Tutor moves (free, unlocked by Hoenn badge count)
+@ Tutor moves (MOVE_NURSE_TUTOR_MOVE_PRICE per move learned, unlocked by
+@ Hoenn badge count)
 @ ---------------------------------------------------------------------------
 MoveNurse_EventScript_TutorMoves::
 	special MoveNurse_GetTutorAvailability
 	goto_if_eq VAR_RESULT, MOVE_NURSE_TUTOR_NO_BADGES, MoveNurse_EventScript_TutorNoBadges
 	goto_if_eq VAR_RESULT, MOVE_NURSE_TUTOR_NEED_MORE, MoveNurse_EventScript_TutorNeedMoreBadges
+	special MoveNurse_BufferTutorMovePrice
+	showmoneybox 0, 0
+	msgbox MoveNurse_Text_TutorMovePrice, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MoveNurse_EventScript_TutorMovesDeclined
+	checkmoney MOVE_NURSE_TUTOR_MOVE_PRICE
+	goto_if_eq VAR_RESULT, FALSE, MoveNurse_EventScript_TutorMovesCantAfford
+	hidemoneybox
 	setmoverelearnerstate MOVE_RELEARNER_BADGE_TUTOR_MOVES
 	msgbox MoveNurse_Text_WhichMonTutor, MSGBOX_DEFAULT
 	call MoveNurse_EventScript_ChooseMon
 	goto_if_ne VAR_RESULT, TRUE, MoveNurse_EventScript_AnythingElse
 	msgbox MoveNurse_Text_WhichMoveTutor, MSGBOX_DEFAULT
 	special TeachMoveRelearnerMove
+	goto_if_ne VAR_RESULT, TRUE, MoveNurse_EventScript_AnythingElse
+	removemoney MOVE_NURSE_TUTOR_MOVE_PRICE
+	special MoveNurse_BufferTutorMovePrice
+	showmoneybox 0, 0
+	playse SE_SHOP
+	msgbox MoveNurse_Text_PaidForMove, MSGBOX_DEFAULT
+	hidemoneybox
+	goto MoveNurse_EventScript_AnythingElse
+	end
+
+MoveNurse_EventScript_TutorMovesDeclined::
+	hidemoneybox
+	goto MoveNurse_EventScript_AnythingElse
+	end
+
+MoveNurse_EventScript_TutorMovesCantAfford::
+	msgbox MoveNurse_Text_CantAffordTutorMove, MSGBOX_DEFAULT
+	hidemoneybox
 	goto MoveNurse_EventScript_AnythingElse
 	end
 

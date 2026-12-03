@@ -12,9 +12,10 @@
 // (numMenuChoices is a u8 and also counts the CANCEL entry).
 #define MAX_RELEARNER_MOVES 80
 
-// Price in money (not coins) the Pokemon Center Move Nurse charges for each
-// Egg move a Pokemon actually learns. Recall and Tutor moves are free.
-#define MOVE_NURSE_EGG_MOVE_PRICE 500
+// Prices in money (not coins) the Pokemon Center Move Nurse charges for each
+// Egg / Tutor move a Pokemon actually learns (token prices). Recall is free.
+#define MOVE_NURSE_EGG_MOVE_PRICE   100
+#define MOVE_NURSE_TUTOR_MOVE_PRICE 200
 
 // Results of the MoveNurse_GetTutorAvailability special.
 #define MOVE_NURSE_TUTOR_AVAILABLE      0

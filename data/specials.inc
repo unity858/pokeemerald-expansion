@@ -643,6 +643,7 @@ gSpecials::
 	def_special MoveNurse_GetTutorAvailability
 	def_special MoveNurse_HasLockedTutorMovesForMon
 	def_special MoveNurse_BufferEggMovePrice
+	def_special MoveNurse_BufferTutorMovePrice
 	def_special AreOtherRegisCaught
 	def_special CheckArceusEncounterConditions
 	def_special CheckEternatusEncounterConditions

@@ -46,7 +46,7 @@ MoveNurse_Text_WhichMonEgg:
 MoveNurse_Text_WhichMoveEgg:
 	.string "Which EGG move should I teach?$"
 
-MoveNurse_Text_PaidForEggMove:
+MoveNurse_Text_PaidForMove:
 	.string "{PLAYER} paid ¥{STR_VAR_1}.\n"
 	.string "Thank you very much!$"
 
@@ -61,6 +61,17 @@ MoveNurse_Text_TutorNeedMoreBadges:
 	.string "available yet.\p"
 	.string "Please come back once you've earned\n"
 	.string "more GYM BADGES!$"
+
+MoveNurse_Text_TutorMovePrice:
+	.string "I can teach a POKéMON a TUTOR move.\p"
+	.string "That costs ¥{STR_VAR_1} for each move\n"
+	.string "your POKéMON learns. Is that okay?$"
+
+MoveNurse_Text_CantAffordTutorMove:
+	.string "I'm sorry, but you don't have\n"
+	.string "enough money.\p"
+	.string "Each TUTOR move costs ¥{STR_VAR_1}.\n"
+	.string "Please come back another time!$"
 
 MoveNurse_Text_WhichMonTutor:
 	.string "Which POKéMON should learn a\n"

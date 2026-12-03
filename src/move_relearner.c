@@ -1163,6 +1163,12 @@ void MoveNurse_BufferEggMovePrice(void)
     ConvertIntToDecimalStringN(gStringVar1, MOVE_NURSE_EGG_MOVE_PRICE, STR_CONV_MODE_LEFT_ALIGN, 7);
 }
 
+// Buffers MOVE_NURSE_TUTOR_MOVE_PRICE into gStringVar1, for the price shown in the Move Nurse text.
+void MoveNurse_BufferTutorMovePrice(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, MOVE_NURSE_TUTOR_MOVE_PRICE, STR_CONV_MODE_LEFT_ALIGN, 7);
+}
+
 void Special_HasMoveToRelearn(void)
 {
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
