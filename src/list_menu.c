@@ -827,6 +827,23 @@ bool8 ListMenuChangeSelection(struct ListMenu *list, bool8 updateCursorAndCallCa
     return ListMenuChangeSelectionFull(list, updateCursorAndCallCallback, updateCursorAndCallCallback, count, movingDown);
 }
 
+// L/R move the cursor count entries up/down, clamped at the first and last entries
+// (in L=A mode L is the A button, so only R jumps). Same stepping, scrolling, sound
+// and cursor callback as a D-pad up/down move. Call before ListMenu_ProcessInput;
+// returns TRUE if L/R was handled (treat it as LIST_NOTHING_CHOSEN).
+bool32 ListMenu_TryJumpCursor(u8 listTaskId, u8 count)
+{
+    struct ListMenu *list = (void *) gTasks[listTaskId].data;
+
+    if (JOY_REPEAT(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
+        ListMenuChangeSelection(list, TRUE, count, FALSE);
+    else if (JOY_REPEAT(R_BUTTON))
+        ListMenuChangeSelection(list, TRUE, count, TRUE);
+    else
+        return FALSE;
+    return TRUE;
+}
+
 static void ListMenuCallSelectionChangedCallback(struct ListMenu *list, u8 onInit)
 {
     if (list->template.moveCursorFunc != NULL)

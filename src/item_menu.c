@@ -74,7 +74,6 @@
 
 // Up to 8 item slots can be visible at a time
 #define MAX_ITEMS_SHOWN 8
-#define BAG_CURSOR_JUMP 10 // L/R move the cursor by this many entries
 
 enum {
     SWITCH_POCKET_NONE,
@@ -163,7 +162,6 @@ static void ReturnToItemList(u8);
 static void PrintItemQuantity(u8, s16);
 static u8 BagMenu_AddWindow(u8);
 static u8 GetSwitchBagPocketDirection(void);
-static bool32 BagMenu_TryJumpCursor(u8 listTaskId);
 static void SwitchBagPocket(u8, s16, bool16);
 static bool8 CanSwapItems(void);
 static void StartItemSwap(u8 taskId);
@@ -1348,7 +1346,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
             break;
         }
 
-        if (BagMenu_TryJumpCursor(tListTaskId))
+        if (ListMenu_TryJumpCursor(tListTaskId, BAG_CURSOR_JUMP))
             listPosition = LIST_NOTHING_CHOSEN;
         else
             listPosition = ListMenu_ProcessInput(tListTaskId);
@@ -1392,22 +1390,6 @@ static void ReturnToItemList(u8 taskId)
     PutWindowTilemap(WIN_DESCRIPTION);
     ScheduleBgCopyTilemapToVram(0);
     gTasks[taskId].func = Task_BagMenu_HandleInput;
-}
-
-// L/R move the cursor BAG_CURSOR_JUMP entries up/down the pocket, clamped at the
-// first and last entries (in L=A mode L is the A button, so only R jumps).
-// Same stepping, scrolling, sound and cursor callback as a D-pad up/down move.
-static bool32 BagMenu_TryJumpCursor(u8 listTaskId)
-{
-    struct ListMenu *list = (void *) gTasks[listTaskId].data;
-
-    if (JOY_REPEAT(L_BUTTON) && gSaveBlock2Ptr->optionsButtonMode != OPTIONS_BUTTON_MODE_L_EQUALS_A)
-        ListMenuChangeSelection(list, TRUE, BAG_CURSOR_JUMP, FALSE);
-    else if (JOY_REPEAT(R_BUTTON))
-        ListMenuChangeSelection(list, TRUE, BAG_CURSOR_JUMP, TRUE);
-    else
-        return FALSE;
-    return TRUE;
 }
 
 // D-pad left/right switch pockets. L/R don't (even in LR button mode): they jump the cursor.
@@ -1591,7 +1573,7 @@ static void Task_HandleSwappingItemsInput(u8 taskId)
         else
         {
             s32 input;
-            if (BagMenu_TryJumpCursor(tListTaskId))
+            if (ListMenu_TryJumpCursor(tListTaskId, BAG_CURSOR_JUMP))
                 input = LIST_NOTHING_CHOSEN;
             else
                 input = ListMenu_ProcessInput(tListTaskId);

@@ -911,7 +911,11 @@ static void Task_HandlePyramidBagInput(u8 taskId)
     }
     else
     {
-        s32 listId = ListMenu_ProcessInput(tListTaskId);
+        s32 listId;
+        if (ListMenu_TryJumpCursor(tListTaskId, BAG_CURSOR_JUMP))
+            listId = LIST_NOTHING_CHOSEN;
+        else
+            listId = ListMenu_ProcessInput(tListTaskId);
         ListMenuGetScrollAndRow(tListTaskId, &gPyramidBagMenuState.scrollPosition, &gPyramidBagMenuState.cursorPosition);
         switch (listId)
         {
@@ -1351,7 +1355,11 @@ static void Task_ItemSwapHandleInput(u8 taskId)
         }
         else
         {
-            s32 id = ListMenu_ProcessInput(tListTaskId);
+            s32 id;
+            if (ListMenu_TryJumpCursor(tListTaskId, BAG_CURSOR_JUMP))
+                id = LIST_NOTHING_CHOSEN;
+            else
+                id = ListMenu_ProcessInput(tListTaskId);
             ListMenuGetScrollAndRow(tListTaskId, &gPyramidBagMenuState.scrollPosition, &gPyramidBagMenuState.cursorPosition);
             SetSwapLineInvisibility(FALSE);
             UpdateSwapLinePos(gPyramidBagMenuState.cursorPosition);

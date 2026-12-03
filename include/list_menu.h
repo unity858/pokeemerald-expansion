@@ -127,12 +127,16 @@ struct CursorStruct
     u8 palNum;
 };
 
+// L/R jump size (ListMenu_TryJumpCursor) in the bag, Pyramid bag and PC item storage lists
+#define BAG_CURSOR_JUMP 10
+
 extern struct ScrollArrowsTemplate gTempScrollArrowTemplate;
 extern struct ListMenuTemplate gMultiuseListMenuTemplate;
 
 s32 DoMysteryGiftListMenu(const struct WindowTemplate *windowTemplate, const struct ListMenuTemplate *listMenuTemplate, u8 drawMode, u16 tileNum, u16 palOffset);
 u8 ListMenuInit(struct ListMenuTemplate *listMenuTemplate, u16 scrollOffset, u16 selectedRow);
 s32 ListMenu_ProcessInput(u8 listTaskId);
+bool32 ListMenu_TryJumpCursor(u8 listTaskId, u8 count);
 void DestroyListMenuTask(u8 listTaskId, u16 *scrollOffset, u16 *selectedRow);
 void RedrawListMenu(u8 listTaskId);
 void ListMenuGetCurrentItemArrayId(u8 listTaskId, u16 *arrayId);

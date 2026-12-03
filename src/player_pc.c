@@ -1185,7 +1185,11 @@ static void ItemStorage_ProcessInput(u8 taskId)
     }
     else
     {
-        s32 id = ListMenu_ProcessInput(tListTaskId);
+        s32 id;
+        if (ListMenu_TryJumpCursor(tListTaskId, BAG_CURSOR_JUMP))
+            id = LIST_NOTHING_CHOSEN;
+        else
+            id = ListMenu_ProcessInput(tListTaskId);
         ListMenuGetScrollAndRow(tListTaskId, &gPlayerPCItemPageInfo.itemsAbove, &gPlayerPCItemPageInfo.cursorPos);
         switch (id)
         {
@@ -1254,7 +1258,10 @@ static void ItemStorage_ProcessItemSwapInput(u8 taskId)
         ItemStorage_FinishItemSwap(taskId, FALSE);
         return;
     }
-    id = ListMenu_ProcessInput(tListTaskId);
+    if (ListMenu_TryJumpCursor(tListTaskId, BAG_CURSOR_JUMP))
+        id = LIST_NOTHING_CHOSEN;
+    else
+        id = ListMenu_ProcessInput(tListTaskId);
     ListMenuGetScrollAndRow(tListTaskId, &gPlayerPCItemPageInfo.itemsAbove, &gPlayerPCItemPageInfo.cursorPos);
     SetSwapLineSpritesInvisibility(sItemStorageMenu->swapLineSpriteIds, SWAP_LINE_LENGTH, FALSE);
     ItemStorage_UpdateSwapLinePos(gPlayerPCItemPageInfo.cursorPos);
