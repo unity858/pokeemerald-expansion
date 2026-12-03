@@ -6,6 +6,7 @@ RustboroCity_CuttersHouse_EventScript_Cutter::
 	faceplayer
 	goto_if_set FLAG_RECEIVED_HM_CUT, RustboroCity_CuttersHouse_EventScript_ExplainCut
 	msgbox RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse, MSGBOX_DEFAULT
+	giveitem ITEM_TM_CUT
 	setflag FLAG_RECEIVED_HM_CUT
 	msgbox RustboroCity_CuttersHouse_Text_ExplainCut, MSGBOX_DEFAULT
 	release
@@ -28,11 +29,12 @@ RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse:
 	.string "No, wait, don't say a word.\n"
 	.string "I can tell just by looking at you.\p"
 	.string "I'm sure that you can put this\n"
-	.string "advice to good use.\p"
+	.string "TM to good use.\p"
 	.string "No need to be modest or shy.\n"
-	.string "Go on, listen up!$"
+	.string "Go on, take it!$"
 
 RustboroCity_CuttersHouse_Text_ExplainCut:
+	.string "That TM contains CUT.\p"
 	.string "CUT is a move that can be used\n"
 	.string "by POKéMON outside of battle.\p"
 	.string "Any POKéMON that can learn CUT can\n"

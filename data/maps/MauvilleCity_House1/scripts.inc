@@ -1,23 +1,19 @@
 MauvilleCity_House1_MapScripts::
 	.byte 0
 
+@ Hack: no longer gives Rock Smash (TM129 comes from the Route 116 Tunneler's
+@ Rest House); he only explains the TM. Talking to him still clears the
+@ Route 111 tip guy, as in vanilla.
 MauvilleCity_House1_EventScript_RockSmashDude::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, MauvilleCity_House1_EventScript_ReceivedRockSmash
-	msgbox MauvilleCity_House1_Text_ImRockSmashDudeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_HM_ROCK_SMASH
 	setflag FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY
+	msgbox MauvilleCity_House1_Text_ImRockSmashDude, MSGBOX_DEFAULT
 	msgbox MauvilleCity_House1_Text_ExplainRockSmash, MSGBOX_DEFAULT
 	release
 	end
 
-MauvilleCity_House1_EventScript_ReceivedRockSmash::
-	msgbox MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock, MSGBOX_DEFAULT
-	release
-	end
-
-MauvilleCity_House1_Text_ImRockSmashDudeTakeThis:
+MauvilleCity_House1_Text_ImRockSmashDude:
 	.string "Woohoo!\p"
 	.string "I hear people call me the ROCK SMASH\n"
 	.string "GUY, but I find that sort of degrading.\p"
@@ -30,16 +26,15 @@ MauvilleCity_House1_Text_ImRockSmashDudeTakeThis:
 	.string "Here, let me tell you something!$"
 
 MauvilleCity_House1_Text_ExplainRockSmash:
-	.string "It's all about ROCK SMASH.\p"
-	.string "If you come across large boulders\n"
+	.string "It's all about the ROCK SMASH TM.\p"
+	.string "In battle, ROCK SMASH can lower\n"
+	.string "the target's DEFENSE.\p"
+	.string "And if you come across large boulders\n"
 	.string "that block your path…\p"
-	.string "Well, use ROCK SMASH and smash\n"
-	.string "them right out of your way!\p"
-	.string "Yes, sir! Smash rocks aside, I say!\n"
-	.string "Woohoo!$"
-
-MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock:
+	.string "Well, with the DYNAMO BADGE, any\n"
+	.string "POKéMON that can learn ROCK SMASH\l"
+	.string "can smash them right out of your way!\p"
 	.string "Oh, yes, if you smash a rock, a POKéMON\n"
 	.string "could come flying out of hiding.\p"
+	.string "Yes, sir! Smash rocks aside, I say!\n"
 	.string "Woohoo!$"
-

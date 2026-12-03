@@ -10,8 +10,40 @@ Route116_TunnelersRestHouse_EventScript_Tunneler1::
 	msgbox Route116_TunnelersRestHouse_Text_WeHadToStopBoring, MSGBOX_NPC
 	end
 
+@ Hack: gives TM129 Rock Smash once (FLAG_RECEIVED_HM_ROCK_SMASH, no longer
+@ used by the Mauville Rock Smash Dude). Before the Rusturf Tunnel is cleared
+@ he asks first (NO = ask again later); afterwards he just hands it over.
 Route116_TunnelersRestHouse_EventScript_Tunneler2::
-	msgbox Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, Route116_TunnelersRestHouse_EventScript_ExplainRockSmash
+	goto_if_set FLAG_RUSTURF_TUNNEL_OPENED, Route116_TunnelersRestHouse_EventScript_TunnelClearGiveRockSmash
+	msgbox Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf, MSGBOX_DEFAULT
+	msgbox Route116_TunnelersRestHouse_Text_GaveUpBoringWouldYouLikeToTry, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route116_TunnelersRestHouse_EventScript_DeclineRockSmash
+	goto Route116_TunnelersRestHouse_EventScript_GiveRockSmash
+	end
+
+Route116_TunnelersRestHouse_EventScript_TunnelClearGiveRockSmash::
+	msgbox Route116_TunnelersRestHouse_Text_TunnelClearYouCanHaveIt, MSGBOX_DEFAULT
+	goto Route116_TunnelersRestHouse_EventScript_GiveRockSmash
+	end
+
+Route116_TunnelersRestHouse_EventScript_GiveRockSmash::
+	giveitem ITEM_TM_ROCK_SMASH
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_HM_ROCK_SMASH
+	setflag FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY
+	goto Route116_TunnelersRestHouse_EventScript_ExplainRockSmash
+	end
+
+Route116_TunnelersRestHouse_EventScript_ExplainRockSmash::
+	msgbox Route116_TunnelersRestHouse_Text_ExplainRockSmash, MSGBOX_DEFAULT
+	release
+	end
+
+Route116_TunnelersRestHouse_EventScript_DeclineRockSmash::
+	release
 	end
 
 Route116_TunnelersRestHouse_EventScript_Tunneler3::
@@ -47,6 +79,23 @@ Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf:
 	.string "disturb POKéMON, and he'll avoid\l"
 	.string "harming the natural environment.\p"
 	.string "I wonder if he made it through yet.$"
+
+Route116_TunnelersRestHouse_Text_GaveUpBoringWouldYouLikeToTry:
+	.string "I gave up boring quite awhile ago.\p"
+	.string "Since you have POKéMON, would you\n"
+	.string "like to try?$"
+
+Route116_TunnelersRestHouse_Text_TunnelClearYouCanHaveIt:
+	.string "Oh, the TUNNEL is clear now?\p"
+	.string "I guess I don't have any use for\n"
+	.string "this then, so you can have it.$"
+
+Route116_TunnelersRestHouse_Text_ExplainRockSmash:
+	.string "That TM contains ROCK SMASH.\p"
+	.string "If you have the DYNAMO BADGE, any\n"
+	.string "POKéMON that can learn ROCK SMASH\l"
+	.string "can smash boulders in your way.\p"
+	.string "Have fun smashing rocks for me!$"
 
 Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel:
 	.string "To get to VERDANTURF without using\n"
