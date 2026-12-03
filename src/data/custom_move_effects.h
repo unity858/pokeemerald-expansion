@@ -152,6 +152,39 @@ const struct MoveEffectOverride gCustomMoveEffects[MOVES_COUNT] =
             "strikes in a single turn."),
     },
 
+    // Hack (not R.O.W.E.): the starter-exclusive beams become plain hits with
+    // no recharge turn and no other secondary effect (like Pokemon GO).
+    // Power 100 / accuracy 95 are in custom_move_stats.h. Vanilla effect is
+    // already EFFECT_HIT; only the MOVE_EFFECT_RECHARGE additional effect is
+    // removed, which every reader (battle, AI, Factory, TV) sees through
+    // GetMoveAdditionalEffectCount / GetMoveAdditionalEffectById.
+    [MOVE_BLAST_BURN] =
+    {
+        .effect = EFFECT_HIT,
+        CUSTOM_NO_ADDITIONAL_EFFECTS,
+        .description = COMPOUND_STRING(
+            "A powerful blast of fire\n"
+            "with no recharge needed."),
+    },
+
+    [MOVE_HYDRO_CANNON] =
+    {
+        .effect = EFFECT_HIT,
+        CUSTOM_NO_ADDITIONAL_EFFECTS,
+        .description = COMPOUND_STRING(
+            "A powerful blast of water\n"
+            "with no recharge needed."),
+    },
+
+    [MOVE_FRENZY_PLANT] =
+    {
+        .effect = EFFECT_HIT,
+        CUSTOM_NO_ADDITIONAL_EFFECTS,
+        .description = COMPOUND_STRING(
+            "A powerful plant attack\n"
+            "with no recharge needed."),
+    },
+
     // Jungle Healing's effect: heals HP and status of the user and allies.
     [MOVE_LIFE_DEW] =
     {

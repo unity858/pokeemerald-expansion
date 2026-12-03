@@ -68,11 +68,14 @@ const struct MoveStatOverride gCustomMoveStats[MOVES_COUNT] =
     [MOVE_MIST_BALL] = { .pp = 10 }, // PP 5->10
     [MOVE_NEEDLE_ARM] = { .power = 95 }, // Power 60->95
     [MOVE_POISON_FANG] = { .power = 75 }, // Power 50->75
+    [MOVE_BLAST_BURN] = { .power = 100, .accuracy = 95 }, // Power 150->100, Acc 90->95 (hack: no recharge in Custom mode, see custom_move_effects.h)
+    [MOVE_HYDRO_CANNON] = { .power = 100, .accuracy = 95 }, // Power 150->100, Acc 90->95 (hack: no recharge in Custom mode, see custom_move_effects.h)
     [MOVE_GRASS_WHISTLE] = { .accuracy = 60 }, // Acc 55->60
     [MOVE_SHADOW_PUNCH] = { .power = 80 }, // Power 60->80
     [MOVE_SAND_TOMB] = { .power = 50, .accuracy = 100 }, // Power 35->50, Acc 85->100
     [MOVE_MUDDY_WATER] = { .power = 95, .accuracy = 90 }, // Power 90->95, Acc 85->90
     [MOVE_DRAGON_CLAW] = { .power = 85 }, // Power 80->85
+    [MOVE_FRENZY_PLANT] = { .power = 100, .accuracy = 95 }, // Power 150->100, Acc 90->95 (hack: no recharge in Custom mode, see custom_move_effects.h)
     [MOVE_COVET] = { .type = TYPE_FAIRY }, // Normal->Fairy
     [MOVE_WATER_PULSE] = { .power = 70 }, // Power 60->70
     [MOVE_PSYCHO_BOOST] = { .accuracy = 100 }, // Acc 90->100
