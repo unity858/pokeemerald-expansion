@@ -161,7 +161,7 @@ const struct MoveEffectOverride gCustomMoveEffects[MOVES_COUNT] =
 
     // Hack (not R.O.W.E.): the starter-exclusive beams become plain hits with
     // no recharge turn and no other secondary effect (like Pokemon GO).
-    // Power 100 / accuracy 95 are in custom_move_stats.h. Vanilla effect is
+    // Power 120 / accuracy 95 are in custom_move_stats.h. Vanilla effect is
     // already EFFECT_HIT; only the MOVE_EFFECT_RECHARGE additional effect is
     // removed, which every reader (battle, AI, Factory, TV) sees through
     // GetMoveAdditionalEffectCount / GetMoveAdditionalEffectById.

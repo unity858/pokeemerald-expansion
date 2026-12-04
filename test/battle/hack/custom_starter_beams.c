@@ -3,7 +3,7 @@
 #include "test/battle.h"
 
 // Hack: in Custom data mode Blast Burn, Hydro Cannon and Frenzy Plant are
-// plain 100 power / 95 accuracy hits with no recharge turn
+// plain 120 power / 95 accuracy hits with no recharge turn
 // (src/data/custom_move_stats.h, src/data/custom_move_effects.h).
 // Vanilla mode keeps 150 power / 90 accuracy and the recharge turn.
 
@@ -28,7 +28,7 @@ TEST("Starter beams: Custom-mode stats and effects, Vanilla unchanged")
             EXPECT_EQ(GetMoveCategory(move), DAMAGE_CATEGORY_SPECIAL);
             if (custom)
             {
-                EXPECT_EQ(GetMovePower(move), 100);
+                EXPECT_EQ(GetMovePower(move), 120);
                 EXPECT_EQ(GetMoveAccuracy(move), 95);
                 EXPECT_EQ(GetMoveAdditionalEffectCount(move), 0);
                 EXPECT(!MoveHasAdditionalEffectSelf(move, MOVE_EFFECT_RECHARGE));
@@ -89,7 +89,7 @@ SINGLE_BATTLE_TEST("Starter beams: Vanilla mode still needs a recharge turn")
     }
 }
 
-SINGLE_BATTLE_TEST("Starter beams: Custom mode does less damage than Vanilla (100 vs 150 power)", s16 damage)
+SINGLE_BATTLE_TEST("Starter beams: Custom mode does less damage than Vanilla (120 vs 150 power)", s16 damage)
 {
     bool32 custom;
 
@@ -106,7 +106,7 @@ SINGLE_BATTLE_TEST("Starter beams: Custom mode does less damage than Vanilla (10
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.67), results[1].damage);
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(0.8), results[1].damage);
     }
 }
 
