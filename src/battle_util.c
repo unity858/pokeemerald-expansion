@@ -6548,6 +6548,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     enum BattleMoveEffects moveEffect = GetMoveEffect(move);
 
     uq4_12_t holdEffectModifier;
+    uq4_12_t signatureItemModifier;
     uq4_12_t modifier = UQ_4_12(1.0);
     u32 atkSide = GetBattlerSide(battlerAtk);
 
@@ -6802,6 +6803,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         holdEffectParamAtk = 100;
 
     holdEffectModifier = uq4_12_add(UQ_4_12(1.0), PercentToUQ4_12(holdEffectParamAtk));
+    // Hack: in Custom mode the legendaries' signature type items (Adamant/
+    // Lustrous/Griseous Orb and their Crystal/Globe/Core, Soul Dew, Silvally's
+    // Memories) boost by 30% instead of their holdEffectParam.
+    signatureItemModifier = IsCustomDataMode() ? UQ_4_12(1.3) : holdEffectModifier;
 
     // attacker's hold effect
     switch (ctx->holdEffects[ctx->battlerAtk])
@@ -6816,25 +6821,35 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     case HOLD_EFFECT_LUSTROUS_ORB:
         if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_PALKIA && (moveType == TYPE_WATER || moveType == TYPE_DRAGON))
-            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+            modifier = uq4_12_multiply(modifier, signatureItemModifier);
         break;
     case HOLD_EFFECT_ADAMANT_ORB:
         if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_DIALGA && (moveType == TYPE_STEEL || moveType == TYPE_DRAGON))
-            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+            modifier = uq4_12_multiply(modifier, signatureItemModifier);
         break;
     case HOLD_EFFECT_GRISEOUS_ORB:
         if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_GIRATINA && (moveType == TYPE_GHOST || moveType == TYPE_DRAGON))
-            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+            modifier = uq4_12_multiply(modifier, signatureItemModifier);
         break;
     case HOLD_EFFECT_SOUL_DEW:
         if ((gBattleMons[battlerAtk].species == SPECIES_LATIAS || gBattleMons[battlerAtk].species == SPECIES_LATIOS)
             && ((B_SOUL_DEW_BOOST >= GEN_7 && (moveType == TYPE_PSYCHIC || moveType == TYPE_DRAGON))
              || (B_SOUL_DEW_BOOST < GEN_7 && !(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) && IsBattleMoveSpecial(move))))
-            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+            modifier = uq4_12_multiply(modifier, signatureItemModifier);
+        break;
+    case HOLD_EFFECT_MEMORY:
+        // Vanilla mode (R.O.W.E. port): any holder, 1.2x (holdEffectParam).
+        // Custom mode: Silvally only, 1.3x.
+        if (moveType == GetItemSecondaryId(gBattleMons[battlerAtk].item))
+        {
+            if (!IsCustomDataMode())
+                modifier = uq4_12_multiply(modifier, holdEffectModifier);
+            else if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_SILVALLY)
+                modifier = uq4_12_multiply(modifier, signatureItemModifier);
+        }
         break;
     case HOLD_EFFECT_TYPE_POWER:
     case HOLD_EFFECT_PLATE:
-    case HOLD_EFFECT_MEMORY: // R.O.W.E.: Memories boost their type for any holder
         if (moveType == GetItemSecondaryId(gBattleMons[battlerAtk].item))
             modifier = uq4_12_multiply(modifier, holdEffectModifier);
         break;
