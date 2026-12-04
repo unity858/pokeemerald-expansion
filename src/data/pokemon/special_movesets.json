@@ -41,10 +41,13 @@
     ],
   "extraTutors":
     [
+      "MOVE_AQUA_TAIL",
       "MOVE_BLAST_BURN",
       "MOVE_BODY_PRESS",
       "MOVE_BODY_SLAM",
+      "MOVE_BOUNCE",
       "MOVE_BREAKING_SWIPE",
+      "MOVE_BUG_BITE",
       "MOVE_CLOSE_COMBAT",
       "MOVE_COUNTER",
       "MOVE_DARKEST_LARIAT",
@@ -55,6 +58,7 @@
       "MOVE_DRILL_RUN",
       "MOVE_DUAL_WINGBEAT",
       "MOVE_DYNAMIC_PUNCH",
+      "MOVE_ELECTROWEB",
       "MOVE_ENDURE",
       "MOVE_FIRE_FANG",
       "MOVE_FIRE_PLEDGE",
@@ -74,6 +78,7 @@
       "MOVE_ICE_PUNCH",
       "MOVE_ICY_WIND",
       "MOVE_KNOCK_OFF",
+      "MOVE_MAGIC_COAT",
       "MOVE_MEGA_KICK",
       "MOVE_MEGA_PUNCH",
       "MOVE_METRONOME",
@@ -88,6 +93,7 @@
       "MOVE_SIGNAL_BEAM",
       "MOVE_SNORE",
       "MOVE_SOFT_BOILED",
+      "MOVE_SOLAR_BLADE",
       "MOVE_STEEL_BEAM",
       "MOVE_STOMPING_TANTRUM",
       "MOVE_SUPERPOWER",
@@ -98,7 +104,8 @@
       "MOVE_TRIPLE_AXEL",
       "MOVE_VOLT_TACKLE",
       "MOVE_WATER_PLEDGE",
-      "MOVE_WHIRLPOOL"
+      "MOVE_WHIRLPOOL",
+      "MOVE_ZEN_HEADBUTT"
     ],
   "noTutorMoves":
     [

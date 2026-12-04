@@ -8,7 +8,7 @@
 // src/pokemon.c only when IsCustomDataMode() is TRUE. A species without an
 // entry (NULL) uses its official learnset for that category.
 //
-// Teachable moves R.O.W.E. had no TM/tutor for use the official rule: MOVE_ALLURING_VOICE, MOVE_DARKEST_LARIAT, MOVE_DRAINING_KISS, MOVE_FIRE_PLEDGE, MOVE_GRASS_PLEDGE, MOVE_HURRICANE, MOVE_MEGA_PUNCH, MOVE_PSYCHIC_NOISE, MOVE_ROCK_CLIMB, MOVE_TERA_BLAST, MOVE_WATER_PLEDGE
+// Teachable moves R.O.W.E. had no TM/tutor for use the official rule: MOVE_ALLURING_VOICE, MOVE_AQUA_TAIL, MOVE_BOUNCE, MOVE_BUG_BITE, MOVE_DARKEST_LARIAT, MOVE_DRAINING_KISS, MOVE_ELECTROWEB, MOVE_FIRE_PLEDGE, MOVE_GRASS_PLEDGE, MOVE_HURRICANE, MOVE_MAGIC_COAT, MOVE_MEGA_PUNCH, MOVE_PSYCHIC_NOISE, MOVE_ROCK_CLIMB, MOVE_SOLAR_BLADE, MOVE_TERA_BLAST, MOVE_WATER_PLEDGE, MOVE_ZEN_HEADBUTT
 //
 
 #ifndef LEVEL_UP_MOVE
@@ -21,10 +21,13 @@
 // Tutor-move relearner list in Custom mode: official tutors + R.O.W.E.'s tutor moves.
 const u16 gCustomTutorMoves[] =
 {
+    MOVE_AQUA_TAIL,
     MOVE_BLAST_BURN,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_BREAKING_SWIPE,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DARKEST_LARIAT,
@@ -35,6 +38,7 @@ const u16 gCustomTutorMoves[] =
     MOVE_DRILL_RUN,
     MOVE_DUAL_WINGBEAT,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_FIRE_PLEDGE,
@@ -54,6 +58,7 @@ const u16 gCustomTutorMoves[] =
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -68,6 +73,7 @@ const u16 gCustomTutorMoves[] =
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SOFT_BOILED,
+    MOVE_SOLAR_BLADE,
     MOVE_STEEL_BEAM,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
@@ -79,6 +85,7 @@ const u16 gCustomTutorMoves[] =
     MOVE_VOLT_TACKLE,
     MOVE_WATER_PLEDGE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE
 };
 
@@ -470,6 +477,7 @@ static const u16 sCustomSquirtleTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -489,6 +497,7 @@ static const u16 sCustomSquirtleTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_WATER_PLEDGE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -556,6 +565,8 @@ static const struct LevelUpMove sCustomCaterpieLevelUpLearnset[] = {
 static const u16 sCustomCaterpieTeachableLearnset[] = {
     MOVE_HIDDEN_POWER,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
 };
@@ -604,6 +615,8 @@ static const struct LevelUpMove sCustomWeedleLevelUpLearnset[] = {
 static const u16 sCustomWeedleTeachableLearnset[] = {
     MOVE_HIDDEN_POWER,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_UNAVAILABLE,
 };
 
@@ -677,9 +690,11 @@ static const u16 sCustomBeedrillTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
@@ -861,6 +876,7 @@ static const u16 sCustomRattataTeachableLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -948,6 +964,7 @@ static const u16 sCustomRaticateTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -1099,6 +1116,7 @@ static const u16 sCustomEkansTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -1183,6 +1201,7 @@ static const u16 sCustomArbokTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -1677,6 +1696,7 @@ static const u16 sCustomClefairyTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_WATER_PULSE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -1690,6 +1710,7 @@ static const u16 sCustomClefairyTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -1702,6 +1723,7 @@ static const u16 sCustomClefairyTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SOFT_BOILED,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -1789,6 +1811,7 @@ static const u16 sCustomClefableTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_WATER_PULSE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -1802,6 +1825,7 @@ static const u16 sCustomClefableTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -1814,6 +1838,7 @@ static const u16 sCustomClefableTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SOFT_BOILED,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -1885,6 +1910,7 @@ static const u16 sCustomVulpixTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -1960,6 +1986,7 @@ static const u16 sCustomNinetalesTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -2048,6 +2075,7 @@ static const u16 sCustomJigglypuffTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -2060,6 +2088,7 @@ static const u16 sCustomJigglypuffTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -2070,6 +2099,7 @@ static const u16 sCustomJigglypuffTeachableLearnset[] = {
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -2156,6 +2186,7 @@ static const u16 sCustomWigglytuffTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -2168,6 +2199,7 @@ static const u16 sCustomWigglytuffTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -2178,6 +2210,7 @@ static const u16 sCustomWigglytuffTeachableLearnset[] = {
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -2416,6 +2449,7 @@ static const u16 sCustomParasTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -2497,6 +2531,7 @@ static const u16 sCustomParasectTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -2553,6 +2588,7 @@ static const u16 sCustomVenonatTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_THIEF,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -2560,6 +2596,7 @@ static const u16 sCustomVenonatTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -2629,6 +2666,7 @@ static const u16 sCustomVenomothTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -2638,6 +2676,7 @@ static const u16 sCustomVenomothTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -3016,6 +3055,7 @@ static const u16 sCustomPsyduckTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -3033,6 +3073,7 @@ static const u16 sCustomPsyduckTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -3112,6 +3153,7 @@ static const u16 sCustomGolduckTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -3131,6 +3173,7 @@ static const u16 sCustomGolduckTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -3861,6 +3904,7 @@ static const u16 sCustomAlakazamTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -3871,6 +3915,7 @@ static const u16 sCustomAlakazamTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -4229,6 +4274,46 @@ static const struct LevelUpMove sCustomWeepinbellLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+static const u16 sCustomWeepinbellTeachableLearnset[] = {
+    MOVE_ATTRACT,
+    MOVE_BULLET_SEED,
+    MOVE_CONFIDE,
+    MOVE_CUT,
+    MOVE_ENERGY_BALL,
+    MOVE_FACADE,
+    MOVE_FRUSTRATION,
+    MOVE_GIGA_DRAIN,
+    MOVE_GRASS_KNOT,
+    MOVE_HIDDEN_POWER,
+    MOVE_INFESTATION,
+    MOVE_LEECH_LIFE,
+    MOVE_NATURE_POWER,
+    MOVE_POISON_JAB,
+    MOVE_PROTECT,
+    MOVE_REFLECT,
+    MOVE_REST,
+    MOVE_RETURN,
+    MOVE_SECRET_POWER,
+    MOVE_SLEEP_TALK,
+    MOVE_SLUDGE_BOMB,
+    MOVE_SOLAR_BEAM,
+    MOVE_SUBSTITUTE,
+    MOVE_SUNNY_DAY,
+    MOVE_SWORDS_DANCE,
+    MOVE_TERA_BLAST,
+    MOVE_THIEF,
+    MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_DOUBLE_EDGE,
+    MOVE_ENDURE,
+    MOVE_FLASH,
+    MOVE_KNOCK_OFF,
+    MOVE_MIMIC,
+    MOVE_SEED_BOMB,
+    MOVE_SNORE,
+    MOVE_UNAVAILABLE,
+};
+
 static const struct LevelUpMove sCustomVictreebelLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_LEAF_TORNADO),
     LEVEL_UP_MOVE( 1, MOVE_POWER_WHIP),
@@ -4292,6 +4377,7 @@ static const u16 sCustomVictreebelTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -4368,6 +4454,7 @@ static const u16 sCustomTentacoolTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
@@ -4452,6 +4539,7 @@ static const u16 sCustomTentacruelTeachableLearnset[] = {
     MOVE_FLIP_TURN,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
@@ -4819,6 +4907,7 @@ static const u16 sCustomRapidashTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_WILL_O_WISP,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
     MOVE_ENDURE,
@@ -4826,6 +4915,7 @@ static const u16 sCustomRapidashTeachableLearnset[] = {
     MOVE_HIGH_HORSEPOWER,
     MOVE_MIMIC,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_VOLT_TACKLE,
     MOVE_UNAVAILABLE,
@@ -4902,11 +4992,13 @@ static const u16 sCustomSlowpokeTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
@@ -4914,6 +5006,7 @@ static const u16 sCustomSlowpokeTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -5008,6 +5101,7 @@ static const u16 sCustomSlowbroTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
@@ -5019,6 +5113,7 @@ static const u16 sCustomSlowbroTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -5029,6 +5124,7 @@ static const u16 sCustomSlowbroTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -5089,8 +5185,10 @@ static const u16 sCustomMagnemiteTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_RECYCLE,
     MOVE_ROLLOUT,
@@ -5169,8 +5267,10 @@ static const u16 sCustomMagnetonTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_RECYCLE,
     MOVE_ROLLOUT,
@@ -5259,6 +5359,7 @@ static const u16 sCustomFarfetchdTeachableLearnset[] = {
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_UNAVAILABLE,
@@ -5448,6 +5549,7 @@ static const u16 sCustomSeelTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
@@ -5523,6 +5625,7 @@ static const u16 sCustomDewgongTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
@@ -5603,6 +5706,7 @@ static const u16 sCustomGrimerTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -5691,6 +5795,7 @@ static const u16 sCustomMukTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -6166,6 +6271,7 @@ static const u16 sCustomDrowzeeTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -6175,6 +6281,7 @@ static const u16 sCustomDrowzeeTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -6262,6 +6369,7 @@ static const u16 sCustomHypnoTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -6271,6 +6379,7 @@ static const u16 sCustomHypnoTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -6438,9 +6547,11 @@ static const u16 sCustomVoltorbTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_ROLLOUT,
     MOVE_SIGNAL_BEAM,
@@ -6527,10 +6638,12 @@ static const u16 sCustomElectrodeTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_ROLLOUT,
     MOVE_SIGNAL_BEAM,
@@ -6609,6 +6722,7 @@ static const u16 sCustomExeggcuteTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -6696,6 +6810,7 @@ static const u16 sCustomExeggutorTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -6890,6 +7005,7 @@ static const u16 sCustomHitmonleeTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -7244,6 +7360,7 @@ static const u16 sCustomRhyhornTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -7415,6 +7532,7 @@ static const u16 sCustomChanseyTeachableLearnset[] = {
     MOVE_SOFT_BOILED,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -7637,6 +7755,7 @@ static const u16 sCustomStaryuTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FLIP_TURN,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
@@ -7718,6 +7837,7 @@ static const u16 sCustomStarmieTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FLIP_TURN,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
@@ -7726,6 +7846,7 @@ static const u16 sCustomStarmieTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -7825,6 +7946,7 @@ static const u16 sCustomScytherTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -7929,6 +8051,7 @@ static const u16 sCustomJynxTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -7939,6 +8062,7 @@ static const u16 sCustomJynxTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -8007,6 +8131,7 @@ static const u16 sCustomElectabuzzTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -8168,6 +8293,7 @@ static const u16 sCustomPinsirTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -8265,6 +8391,7 @@ static const u16 sCustomTaurosTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_VOLT_TACKLE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -8361,7 +8488,9 @@ static const u16 sCustomGyaradosTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_ICE_FANG,
@@ -8441,6 +8570,7 @@ static const u16 sCustomLaprasTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
@@ -8454,6 +8584,7 @@ static const u16 sCustomLaprasTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -8594,6 +8725,7 @@ static const u16 sCustomVaporeonTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -8684,6 +8816,7 @@ static const u16 sCustomJolteonTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
@@ -9031,6 +9164,7 @@ static const u16 sCustomAerodactylTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_AQUA_TAIL,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_DUAL_WINGBEAT,
@@ -9168,6 +9302,7 @@ static const u16 sCustomSnorlaxTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -9550,6 +9685,7 @@ static const u16 sCustomDragoniteTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
@@ -9685,6 +9821,7 @@ static const u16 sCustomMewtwoTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_WATER_PULSE,
     MOVE_WILL_O_WISP,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -9695,6 +9832,7 @@ static const u16 sCustomMewtwoTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -9706,6 +9844,7 @@ static const u16 sCustomMewtwoTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -9863,9 +10002,12 @@ static const u16 sCustomMewTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_WILL_O_WISP,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_BREAKING_SWIPE,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DARKEST_LARIAT,
@@ -9875,6 +10017,7 @@ static const u16 sCustomMewTeachableLearnset[] = {
     MOVE_DRILL_RUN,
     MOVE_DUAL_WINGBEAT,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_FIRE_PLEDGE,
@@ -9893,6 +10036,7 @@ static const u16 sCustomMewTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -9907,6 +10051,7 @@ static const u16 sCustomMewTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SOFT_BOILED,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
@@ -9916,6 +10061,7 @@ static const u16 sCustomMewTeachableLearnset[] = {
     MOVE_TRIPLE_AXEL,
     MOVE_WATER_PLEDGE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -9972,10 +10118,12 @@ static const u16 sCustomChikoritaTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
     MOVE_GRASS_PLEDGE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_UNAVAILABLE,
 };
 
@@ -10039,10 +10187,12 @@ static const u16 sCustomBayleefTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
     MOVE_GRASS_PLEDGE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_UNAVAILABLE,
 };
 
@@ -10135,12 +10285,15 @@ static const u16 sCustomMeganiumTeachableLearnset[] = {
     MOVE_FRENZY_PLANT,
     MOVE_FURY_CUTTER,
     MOVE_GRASS_PLEDGE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10200,6 +10353,7 @@ static const u16 sCustomCyndaquilTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10266,6 +10420,7 @@ static const u16 sCustomQuilavaTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10366,6 +10521,7 @@ static const u16 sCustomTyphlosionTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10424,6 +10580,7 @@ static const u16 sCustomTotodileTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -10504,6 +10661,7 @@ static const u16 sCustomCroconawTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -10600,6 +10758,7 @@ static const u16 sCustomFeraligatrTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -10677,6 +10836,7 @@ static const u16 sCustomSentretTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -10763,6 +10923,7 @@ static const u16 sCustomFurretTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -10780,6 +10941,7 @@ static const u16 sCustomFurretTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10844,12 +11006,14 @@ static const u16 sCustomHoothootTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10922,12 +11086,14 @@ static const u16 sCustomNoctowlTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -10983,6 +11149,7 @@ static const u16 sCustomLedybaTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
@@ -11069,6 +11236,7 @@ static const u16 sCustomLedianTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DEFOG,
@@ -11146,7 +11314,10 @@ static const u16 sCustomSpinarakTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -11221,7 +11392,10 @@ static const u16 sCustomAriadosTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -11318,7 +11492,9 @@ static const u16 sCustomChinchouTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
@@ -11401,7 +11577,10 @@ static const u16 sCustomLanturnTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
@@ -11460,6 +11639,7 @@ static const u16 sCustomPichuTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MEGA_KICK,
@@ -11535,6 +11715,7 @@ static const u16 sCustomCleffaTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -11546,6 +11727,7 @@ static const u16 sCustomCleffaTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SOFT_BOILED,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -11600,6 +11782,7 @@ static const u16 sCustomIgglybuffTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -11608,6 +11791,7 @@ static const u16 sCustomIgglybuffTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -11689,6 +11873,7 @@ static const u16 sCustomTogepiTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -11700,6 +11885,7 @@ static const u16 sCustomTogepiTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SOFT_BOILED,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -11790,6 +11976,7 @@ static const u16 sCustomTogeticTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_HEAT_WAVE,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -11802,6 +11989,7 @@ static const u16 sCustomTogeticTeachableLearnset[] = {
     MOVE_SOFT_BOILED,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -11865,12 +12053,14 @@ static const u16 sCustomNatuTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -11951,6 +12141,7 @@ static const u16 sCustomMareepTeachableLearnset[] = {
     MOVE_BODY_SLAM,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
@@ -12019,6 +12210,7 @@ static const u16 sCustomFlaaffyTeachableLearnset[] = {
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -12109,6 +12301,7 @@ static const u16 sCustomAmpharosTeachableLearnset[] = {
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -12194,6 +12387,7 @@ static const u16 sCustomBellossomTeachableLearnset[] = {
     MOVE_MIMIC,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_UNAVAILABLE,
 };
 
@@ -12262,7 +12456,9 @@ static const u16 sCustomMarillTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
@@ -12355,7 +12551,9 @@ static const u16 sCustomAzumarillTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
@@ -12534,6 +12732,7 @@ static const u16 sCustomPolitoedTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -12607,6 +12806,7 @@ static const u16 sCustomHoppipTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -12706,6 +12906,7 @@ static const u16 sCustomJumpluffTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -12713,6 +12914,7 @@ static const u16 sCustomJumpluffTeachableLearnset[] = {
     MOVE_MIMIC,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_TAILWIND,
     MOVE_UNAVAILABLE,
 };
@@ -12911,6 +13113,7 @@ static const u16 sCustomYanmaTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -12976,6 +13179,7 @@ static const u16 sCustomWooperTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -13061,6 +13265,7 @@ static const u16 sCustomQuagsireTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -13156,11 +13361,13 @@ static const u16 sCustomEspeonTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -13412,6 +13619,7 @@ static const u16 sCustomSlowkingTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -13422,6 +13630,7 @@ static const u16 sCustomSlowkingTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -13432,6 +13641,7 @@ static const u16 sCustomSlowkingTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -13503,6 +13713,7 @@ static const u16 sCustomMisdreavusTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
@@ -13636,6 +13847,7 @@ static const u16 sCustomGirafarigTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
@@ -13643,6 +13855,7 @@ static const u16 sCustomGirafarigTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -13696,6 +13909,7 @@ static const u16 sCustomPinecoTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -13781,6 +13995,7 @@ static const u16 sCustomForretressTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -13874,6 +14089,7 @@ static const u16 sCustomDunsparceTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -13881,12 +14097,14 @@ static const u16 sCustomDunsparceTeachableLearnset[] = {
     MOVE_DRILL_RUN,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_PAIN_SPLIT,
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -13956,6 +14174,8 @@ static const u16 sCustomGligarTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -14276,6 +14496,8 @@ static const u16 sCustomQwilfishTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -14358,6 +14580,7 @@ static const u16 sCustomScizorTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -14470,6 +14693,7 @@ static const u16 sCustomHeracrossTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -15107,6 +15331,7 @@ static const u16 sCustomOctilleryTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -15165,6 +15390,7 @@ static const u16 sCustomDelibirdTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -15606,6 +15832,7 @@ static const u16 sCustomDonphanTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -15692,16 +15919,19 @@ static const u16 sCustomPorygon2TeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -15769,6 +15999,7 @@ static const u16 sCustomStantlerTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -15777,6 +16008,7 @@ static const u16 sCustomStantlerTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -15956,6 +16188,7 @@ static const u16 sCustomElekidTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -16175,6 +16408,7 @@ static const u16 sCustomBlisseyTeachableLearnset[] = {
     MOVE_SOFT_BOILED,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -16512,6 +16746,7 @@ static const u16 sCustomTyranitarTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
@@ -16624,6 +16859,7 @@ static const u16 sCustomLugiaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -16639,6 +16875,7 @@ static const u16 sCustomLugiaTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -16733,6 +16970,7 @@ static const u16 sCustomHoOhTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -16919,6 +17157,7 @@ static const u16 sCustomGrovyleTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_UNAVAILABLE,
@@ -17034,6 +17273,7 @@ static const u16 sCustomSceptileTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_UNAVAILABLE,
@@ -17129,6 +17369,7 @@ static const u16 sCustomCombuskenTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WILL_O_WISP,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -17237,6 +17478,7 @@ static const u16 sCustomBlazikenTeachableLearnset[] = {
     MOVE_WILL_O_WISP,
     MOVE_BLAST_BURN,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DEFOG,
@@ -17315,6 +17557,7 @@ static const u16 sCustomMudkipTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -17399,6 +17642,7 @@ static const u16 sCustomMarshtompTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -17500,6 +17744,7 @@ static const u16 sCustomSwampertTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
@@ -17738,6 +17983,8 @@ static const struct LevelUpMove sCustomSilcoonLevelUpLearnset[] = {
 };
 
 static const u16 sCustomSilcoonTeachableLearnset[] = {
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
 };
@@ -17796,8 +18043,10 @@ static const u16 sCustomBeautiflyTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MIMIC,
@@ -17862,8 +18111,10 @@ static const u16 sCustomDustoxTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MIMIC,
@@ -17980,6 +18231,7 @@ static const u16 sCustomLombreTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -18084,6 +18336,7 @@ static const u16 sCustomLudicoloTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -18238,6 +18491,7 @@ static const u16 sCustomNuzleafTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_UNAVAILABLE,
 };
@@ -18331,6 +18585,7 @@ static const u16 sCustomShiftryTeachableLearnset[] = {
     MOVE_WILL_O_WISP,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -18348,6 +18603,7 @@ static const u16 sCustomShiftryTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_UNAVAILABLE,
@@ -18659,6 +18915,7 @@ static const u16 sCustomRaltsTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -18669,6 +18926,7 @@ static const u16 sCustomRaltsTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -18748,6 +19006,7 @@ static const u16 sCustomKirliaTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -18759,6 +19018,7 @@ static const u16 sCustomKirliaTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -18854,6 +19114,7 @@ static const u16 sCustomGardevoirTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -18865,6 +19126,7 @@ static const u16 sCustomGardevoirTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -18914,6 +19176,7 @@ static const u16 sCustomSurskitTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -18999,6 +19262,7 @@ static const u16 sCustomMasquerainTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -19065,6 +19329,7 @@ static const u16 sCustomShroomishTeachableLearnset[] = {
     MOVE_MIMIC,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19148,6 +19413,7 @@ static const u16 sCustomBreloomTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19220,6 +19486,7 @@ static const u16 sCustomSlakothTeachableLearnset[] = {
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19302,6 +19569,7 @@ static const u16 sCustomVigorothTeachableLearnset[] = {
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19390,6 +19658,7 @@ static const u16 sCustomSlakingTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19476,6 +19745,7 @@ static const u16 sCustomNinjaskTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_DUAL_WINGBEAT,
@@ -19548,6 +19818,7 @@ static const u16 sCustomShedinjaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WILL_O_WISP,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -19697,6 +19968,7 @@ static const u16 sCustomMakuhitaTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19785,6 +20057,7 @@ static const u16 sCustomHariyamaTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -19868,6 +20141,7 @@ static const u16 sCustomNosepassTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_PAIN_SPLIT,
@@ -19952,6 +20226,7 @@ static const u16 sCustomSkittyTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -20009,6 +20284,7 @@ static const u16 sCustomDelcattyTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -20099,6 +20375,7 @@ static const u16 sCustomSableyeTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -20109,6 +20386,7 @@ static const u16 sCustomSableyeTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -20353,6 +20631,7 @@ static const u16 sCustomMedititeTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -20365,6 +20644,7 @@ static const u16 sCustomMedititeTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -20443,6 +20723,7 @@ static const u16 sCustomMedichamTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -20455,6 +20736,7 @@ static const u16 sCustomMedichamTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -20618,6 +20900,7 @@ static const u16 sCustomPlusleTeachableLearnset[] = {
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MEGA_KICK,
@@ -20730,6 +21013,7 @@ static const u16 sCustomVolbeatTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_WILL_O_WISP,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -20748,6 +21032,7 @@ static const u16 sCustomVolbeatTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -20821,6 +21106,7 @@ static const u16 sCustomIllumiseTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_WILL_O_WISP,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -20838,6 +21124,7 @@ static const u16 sCustomIllumiseTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21020,6 +21307,7 @@ static const u16 sCustomSwalotTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21117,6 +21405,7 @@ static const u16 sCustomSharpedoTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -21130,6 +21419,7 @@ static const u16 sCustomSharpedoTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_THUNDER_FANG,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21245,6 +21535,7 @@ static const u16 sCustomNumelTeachableLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_ROLLOUT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21321,6 +21612,7 @@ static const u16 sCustomCameruptTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21406,6 +21698,7 @@ static const u16 sCustomTorkoalTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21466,16 +21759,19 @@ static const u16 sCustomSpoinkTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_TRICK_ROOM,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21555,6 +21851,7 @@ static const u16 sCustomGrumpigTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_TRICK_ROOM,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
@@ -21564,6 +21861,7 @@ static const u16 sCustomGrumpigTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -21574,6 +21872,7 @@ static const u16 sCustomGrumpigTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21661,6 +21960,7 @@ static const u16 sCustomSpindaTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -21721,6 +22021,7 @@ static const u16 sCustomTrapinchTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
@@ -21808,6 +22109,7 @@ static const u16 sCustomVibravaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_DRACO_METEOR,
@@ -21920,6 +22222,7 @@ static const u16 sCustomFlygonTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_DRACO_METEOR,
@@ -22100,6 +22403,7 @@ static const u16 sCustomCacturneTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -22364,6 +22668,7 @@ static const u16 sCustomZangooseTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -22429,6 +22734,7 @@ static const u16 sCustomSeviperTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -22441,6 +22747,7 @@ static const u16 sCustomSeviperTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -22527,6 +22834,7 @@ static const u16 sCustomLunatoneTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
@@ -22535,6 +22843,7 @@ static const u16 sCustomLunatoneTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -22624,14 +22933,17 @@ static const u16 sCustomSolrockTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
     MOVE_ROLLOUT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -22689,6 +23001,8 @@ static const u16 sCustomBarboachTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
@@ -22696,6 +23010,7 @@ static const u16 sCustomBarboachTeachableLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -22774,6 +23089,8 @@ static const u16 sCustomWhiscashTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
@@ -22782,6 +23099,7 @@ static const u16 sCustomWhiscashTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -23164,6 +23482,7 @@ static const u16 sCustomAnorithTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
@@ -23244,7 +23563,9 @@ static const u16 sCustomArmaldoTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
@@ -23387,6 +23708,7 @@ static const u16 sCustomKecleonTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_U_TURN,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -23400,6 +23722,7 @@ static const u16 sCustomKecleonTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -23479,9 +23802,11 @@ static const u16 sCustomShuppetTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -23561,11 +23886,13 @@ static const u16 sCustomBanetteTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_METRONOME,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -23812,8 +24139,10 @@ static const u16 sCustomTropiusTeachableLearnset[] = {
     MOVE_OUTRAGE,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -23892,6 +24221,7 @@ static const u16 sCustomChimechoTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_RECYCLE,
     MOVE_ROLLOUT,
@@ -23899,6 +24229,7 @@ static const u16 sCustomChimechoTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -24092,6 +24423,7 @@ static const u16 sCustomSphealTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -24159,6 +24491,7 @@ static const u16 sCustomSealeoTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -24237,6 +24570,7 @@ static const u16 sCustomWalreinTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_DEFENSE_CURL,
@@ -24385,6 +24719,7 @@ static const u16 sCustomLuvdiscTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
@@ -24457,6 +24792,7 @@ static const u16 sCustomBagonTeachableLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -24529,6 +24865,7 @@ static const u16 sCustomShelgonTeachableLearnset[] = {
     MOVE_OUTRAGE,
     MOVE_ROLLOUT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -24656,6 +24993,7 @@ static const u16 sCustomMetangTeachableLearnset[] = {
     MOVE_STEEL_BEAM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -24749,6 +25087,7 @@ static const u16 sCustomMetagrossTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25066,6 +25405,7 @@ static const u16 sCustomLatiasTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
@@ -25073,6 +25413,7 @@ static const u16 sCustomLatiasTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25180,6 +25521,7 @@ static const u16 sCustomLatiosTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
@@ -25187,6 +25529,7 @@ static const u16 sCustomLatiosTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25305,6 +25648,7 @@ static const u16 sCustomGroudonTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25390,6 +25734,7 @@ static const u16 sCustomRayquazaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
     MOVE_DEFOG,
@@ -25513,6 +25858,7 @@ static const u16 sCustomDeoxysNormalTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
@@ -25520,6 +25866,7 @@ static const u16 sCustomDeoxysNormalTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25564,6 +25911,7 @@ static const u16 sCustomTurtwigTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25662,6 +26010,7 @@ static const u16 sCustomTorterraTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25733,6 +26082,7 @@ static const u16 sCustomChimcharTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25813,6 +26163,7 @@ static const u16 sCustomMonfernoTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -25906,6 +26257,7 @@ static const u16 sCustomInfernapeTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -26280,6 +26632,7 @@ static const u16 sCustomBidoofTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -26362,6 +26715,7 @@ static const u16 sCustomBibarelTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -26403,6 +26757,7 @@ static const u16 sCustomKricketotTeachableLearnset[] = {
     MOVE_INFESTATION,
     MOVE_LEECH_LIFE,
     MOVE_TERA_BLAST,
+    MOVE_BUG_BITE,
     MOVE_FURY_CUTTER,
     MOVE_MUD_SLAP,
     MOVE_SNORE,
@@ -26474,6 +26829,7 @@ static const u16 sCustomKricketuneTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
@@ -26482,6 +26838,7 @@ static const u16 sCustomKricketuneTeachableLearnset[] = {
     MOVE_KNOCK_OFF,
     MOVE_MUD_SLAP,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_UNAVAILABLE,
 };
 
@@ -26535,6 +26892,7 @@ static const u16 sCustomShinxTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_FLASH,
@@ -26626,6 +26984,7 @@ static const u16 sCustomLuxrayTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_FLASH,
@@ -26841,6 +27200,7 @@ static const u16 sCustomCranidosTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -26926,6 +27286,7 @@ static const u16 sCustomRampardosTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -27044,6 +27405,7 @@ static const u16 sCustomBastiodonTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
     MOVE_SNORE,
@@ -27114,6 +27476,8 @@ static const u16 sCustomWormadamPlantTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_THIEF,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_SEED_BOMB,
@@ -27178,7 +27542,9 @@ static const u16 sCustomMothimPlantTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MUD_SLAP,
@@ -27202,6 +27568,7 @@ static const struct LevelUpMove sCustomCombeeLevelUpLearnset[] = {
 static const u16 sCustomCombeeTeachableLearnset[] = {
     MOVE_BUG_BUZZ,
     MOVE_TERA_BLAST,
+    MOVE_BUG_BITE,
     MOVE_DUAL_WINGBEAT,
     MOVE_MUD_SLAP,
     MOVE_SNORE,
@@ -27272,6 +27639,7 @@ static const u16 sCustomVespiquenTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
@@ -27334,6 +27702,7 @@ static const u16 sCustomPachirisuTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_VOLT_SWITCH,
     MOVE_DEFENSE_CURL,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MUD_SLAP,
@@ -27396,6 +27765,7 @@ static const u16 sCustomBuizelTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
     MOVE_ICE_PUNCH,
@@ -27470,6 +27840,7 @@ static const u16 sCustomFloatzelTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
     MOVE_ICE_FANG,
@@ -27597,6 +27968,7 @@ static const u16 sCustomCherrimOvercastTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_UNAVAILABLE,
 };
 
@@ -27793,6 +28165,7 @@ static const u16 sCustomAmbipomTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATER_PULSE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -27881,6 +28254,7 @@ static const u16 sCustomDrifloonTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MUD_SLAP,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
@@ -27965,6 +28339,7 @@ static const u16 sCustomDrifblimTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MUD_SLAP,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
@@ -28036,12 +28411,14 @@ static const u16 sCustomBunearyTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MUD_SLAP,
@@ -28134,6 +28511,7 @@ static const u16 sCustomLopunnyTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_DEFENSE_CURL,
     MOVE_ENDURE,
@@ -28142,6 +28520,7 @@ static const u16 sCustomLopunnyTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MUD_SLAP,
@@ -28224,6 +28603,7 @@ static const u16 sCustomMismagiusTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
@@ -28499,11 +28879,13 @@ static const u16 sCustomChinglingTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_ROLLOUT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -28725,6 +29107,7 @@ static const u16 sCustomBronzorTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -28812,6 +29195,7 @@ static const u16 sCustomBronzongTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -28962,6 +29346,7 @@ static const u16 sCustomHappinyTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SEISMIC_TOSS,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -29268,6 +29653,7 @@ static const u16 sCustomGarchompTeachableLearnset[] = {
     MOVE_SWORDS_DANCE,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
     MOVE_DOUBLE_EDGE,
@@ -29374,6 +29760,7 @@ static const u16 sCustomMunchlaxTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -29445,6 +29832,7 @@ static const u16 sCustomRioluTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -29553,6 +29941,7 @@ static const u16 sCustomLucarioTeachableLearnset[] = {
     MOVE_STEEL_BEAM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -29747,6 +30136,8 @@ static const u16 sCustomSkorupiTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
@@ -29835,6 +30226,8 @@ static const u16 sCustomDrapionTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_FLASH,
@@ -29915,6 +30308,7 @@ static const u16 sCustomCroagunkTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DYNAMIC_PUNCH,
@@ -30006,6 +30400,7 @@ static const u16 sCustomToxicroakTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DYNAMIC_PUNCH,
@@ -30073,6 +30468,7 @@ static const u16 sCustomCarnivineTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_THIEF,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -30131,6 +30527,8 @@ static const u16 sCustomFinneonTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DEFOG,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -30196,6 +30594,8 @@ static const u16 sCustomLumineonTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DEFOG,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -30256,6 +30656,7 @@ static const u16 sCustomMantykeTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_MUD_SLAP,
@@ -30573,8 +30974,10 @@ static const u16 sCustomMagnezoneTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_BODY_PRESS,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_RECYCLE,
     MOVE_ROLLOUT,
@@ -30664,6 +31067,7 @@ static const u16 sCustomLickilickyTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
@@ -30685,6 +31089,7 @@ static const u16 sCustomLickilickyTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -30776,6 +31181,7 @@ static const u16 sCustomRhyperiorTeachableLearnset[] = {
     MOVE_THUNDER,
     MOVE_THUNDERBOLT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
@@ -30891,6 +31297,7 @@ static const u16 sCustomTangrowthTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_UNAVAILABLE,
 };
@@ -30972,6 +31379,7 @@ static const u16 sCustomElectivireTeachableLearnset[] = {
     MOVE_DARKEST_LARIAT,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -31165,6 +31573,7 @@ static const u16 sCustomTogekissTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_HEAT_WAVE,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -31177,6 +31586,7 @@ static const u16 sCustomTogekissTeachableLearnset[] = {
     MOVE_SOFT_BOILED,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -31236,6 +31646,7 @@ static const u16 sCustomYanmegaTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -31328,6 +31739,7 @@ static const u16 sCustomLeafeonTeachableLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_UNAVAILABLE,
 };
@@ -31394,6 +31806,7 @@ static const u16 sCustomGlaceonTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -31485,6 +31898,8 @@ static const u16 sCustomGliscorTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
@@ -31659,16 +32074,19 @@ static const u16 sCustomPorygonZTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -31791,6 +32209,7 @@ static const u16 sCustomGalladeTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -31799,9 +32218,11 @@ static const u16 sCustomGalladeTeachableLearnset[] = {
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -31884,6 +32305,7 @@ static const u16 sCustomProbopassTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_ICE_PUNCH,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_PAIN_SPLIT,
@@ -32140,6 +32562,7 @@ static const u16 sCustomRotomTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILL_O_WISP,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -32232,6 +32655,7 @@ static const u16 sCustomUxieTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_METRONOME,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
@@ -32239,6 +32663,7 @@ static const u16 sCustomUxieTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -32321,6 +32746,7 @@ static const u16 sCustomMespritTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_METRONOME,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
@@ -32328,6 +32754,7 @@ static const u16 sCustomMespritTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -32411,6 +32838,7 @@ static const u16 sCustomAzelfTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_METRONOME,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
@@ -32418,6 +32846,7 @@ static const u16 sCustomAzelfTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -32586,6 +33015,7 @@ static const u16 sCustomPalkiaTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
@@ -32674,6 +33104,7 @@ static const u16 sCustomHeatranTeachableLearnset[] = {
     MOVE_WILL_O_WISP,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_HEAT_WAVE,
@@ -32770,6 +33201,7 @@ static const u16 sCustomRegigigasTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -32848,6 +33280,7 @@ static const u16 sCustomGiratinaAlteredTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WILL_O_WISP,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
     MOVE_DEFOG,
@@ -32926,11 +33359,13 @@ static const u16 sCustomCresseliaTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -32978,6 +33413,7 @@ static const u16 sCustomPhioneTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_HEAL_BELL,
     MOVE_ICY_WIND,
@@ -32987,6 +33423,7 @@ static const u16 sCustomPhioneTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33047,6 +33484,7 @@ static const u16 sCustomManaphyTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
@@ -33057,6 +33495,7 @@ static const u16 sCustomManaphyTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33200,6 +33639,7 @@ static const u16 sCustomShayminLandTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33304,6 +33744,7 @@ static const u16 sCustomArceusNormalTeachableLearnset[] = {
     MOVE_WATER_PULSE,
     MOVE_WILL_O_WISP,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_DEFOG,
     MOVE_DRACO_METEOR,
     MOVE_ENDURE,
@@ -33312,6 +33753,7 @@ static const u16 sCustomArceusNormalTeachableLearnset[] = {
     MOVE_HEAT_WAVE,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
     MOVE_RECYCLE,
@@ -33321,6 +33763,7 @@ static const u16 sCustomArceusNormalTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33398,17 +33841,20 @@ static const u16 sCustomVictiniTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WILD_CHARGE,
     MOVE_WILL_O_WISP,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33462,6 +33908,7 @@ static const u16 sCustomSnivyTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_DEFOG,
     MOVE_FLASH,
     MOVE_GRASS_PLEDGE,
@@ -33553,6 +34000,7 @@ static const u16 sCustomSerperiorTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_DEFOG,
     MOVE_DRACO_METEOR,
     MOVE_FLASH,
@@ -33623,6 +34071,7 @@ static const u16 sCustomTepigTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33700,6 +34149,7 @@ static const u16 sCustomPigniteTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33785,6 +34235,7 @@ static const u16 sCustomEmboarTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
     MOVE_VOLT_TACKLE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -33840,6 +34291,7 @@ static const u16 sCustomOshawottTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_FURY_CUTTER,
     MOVE_ICY_WIND,
     MOVE_SNORE,
@@ -33940,6 +34392,7 @@ static const u16 sCustomSamurottTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_CLOSE_COMBAT,
     MOVE_DRILL_RUN,
     MOVE_FURY_CUTTER,
@@ -34000,8 +34453,10 @@ static const u16 sCustomPatratTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_THUNDERBOLT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -34072,6 +34527,7 @@ static const u16 sCustomWatchogTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
@@ -34081,6 +34537,7 @@ static const u16 sCustomWatchogTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -34728,6 +35185,7 @@ static const u16 sCustomPanpourTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
@@ -34790,6 +35248,7 @@ static const u16 sCustomSimipourTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
@@ -34864,10 +35323,12 @@ static const u16 sCustomMunnaTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -34938,10 +35399,12 @@ static const u16 sCustomMusharnaTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -35118,7 +35581,9 @@ static const u16 sCustomBlitzleTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HIGH_HORSEPOWER,
@@ -35180,7 +35645,9 @@ static const u16 sCustomZebstrikaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HIGH_HORSEPOWER,
@@ -35441,10 +35908,12 @@ static const u16 sCustomWoobatTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -35524,10 +35993,12 @@ static const u16 sCustomSwoobatTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -35757,6 +36228,7 @@ static const u16 sCustomAudinoTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_PAIN_SPLIT,
@@ -35764,6 +36236,7 @@ static const u16 sCustomAudinoTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -36034,6 +36507,7 @@ static const u16 sCustomTympoleTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
@@ -36091,6 +36565,7 @@ static const u16 sCustomPalpitoadTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
@@ -36169,6 +36644,7 @@ static const u16 sCustomSeismitoadTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
@@ -36251,6 +36727,7 @@ static const u16 sCustomThrohTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -36321,6 +36798,7 @@ static const u16 sCustomSawkTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -36351,8 +36829,11 @@ static const u16 sCustomSewaddleTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_SEED_BOMB,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -36430,10 +36911,13 @@ static const u16 sCustomLeavannyTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_SEED_BOMB,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -36485,6 +36969,7 @@ static const u16 sCustomVenipedeTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -36587,6 +37072,8 @@ static const u16 sCustomScolipedeTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
+    MOVE_BUG_BITE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -36856,6 +37343,7 @@ static const u16 sCustomLilligantTeachableLearnset[] = {
     MOVE_HEAL_BELL,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_UNAVAILABLE,
 };
 
@@ -36909,6 +37397,8 @@ static const u16 sCustomBasculinRedStripedTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATERFALL,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
@@ -36918,6 +37408,7 @@ static const u16 sCustomBasculinRedStripedTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -36980,6 +37471,7 @@ static const u16 sCustomSandileTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -37060,6 +37552,7 @@ static const u16 sCustomKrokorokTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -37158,6 +37651,7 @@ static const u16 sCustomKrookodileTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
@@ -37244,6 +37738,7 @@ static const u16 sCustomDarumakaTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37332,6 +37827,7 @@ static const u16 sCustomDarmanitanStandardTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37389,6 +37885,7 @@ static const u16 sCustomMaractusTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_GRASSY_GLIDE,
     MOVE_HYPER_VOICE,
@@ -37451,6 +37948,7 @@ static const u16 sCustomDwebbleTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
@@ -37519,11 +38017,13 @@ static const u16 sCustomCrustleTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
     MOVE_BODY_PRESS,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
     MOVE_KNOCK_OFF,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_UNAVAILABLE,
 };
@@ -37606,6 +38106,7 @@ static const u16 sCustomScraggyTeachableLearnset[] = {
     MOVE_MEGA_PUNCH,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37695,6 +38196,7 @@ static const u16 sCustomScraftyTeachableLearnset[] = {
     MOVE_OUTRAGE,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37771,10 +38273,12 @@ static const u16 sCustomSigilyphTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAT_WAVE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37835,8 +38339,10 @@ static const u16 sCustomYamaskTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37910,8 +38416,10 @@ static const u16 sCustomCofagrigusTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -37974,6 +38482,7 @@ static const u16 sCustomTirtougaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
@@ -37981,6 +38490,7 @@ static const u16 sCustomTirtougaTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38049,6 +38559,7 @@ static const u16 sCustomCarracostaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
@@ -38057,6 +38568,7 @@ static const u16 sCustomCarracostaTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38120,6 +38632,8 @@ static const u16 sCustomArchenTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
@@ -38128,6 +38642,7 @@ static const u16 sCustomArchenTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38197,6 +38712,8 @@ static const u16 sCustomArcheopsTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
@@ -38206,6 +38723,7 @@ static const u16 sCustomArcheopsTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38396,6 +38914,7 @@ static const u16 sCustomZoruaTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
@@ -38480,6 +38999,7 @@ static const u16 sCustomZoroarkTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
@@ -38545,6 +39065,7 @@ static const u16 sCustomMinccinoTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_AQUA_TAIL,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_KNOCK_OFF,
@@ -38612,6 +39133,7 @@ static const u16 sCustomCinccinoTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_AQUA_TAIL,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_KNOCK_OFF,
@@ -38694,9 +39216,11 @@ static const u16 sCustomGothitaTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38803,9 +39327,11 @@ static const u16 sCustomGothitelleTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38873,10 +39399,12 @@ static const u16 sCustomSolosisTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_ROLLOUT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -38996,6 +39524,7 @@ static const u16 sCustomReuniclusTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_PUNCH,
     MOVE_PAIN_SPLIT,
     MOVE_ROLLOUT,
@@ -39003,6 +39532,7 @@ static const u16 sCustomReuniclusTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -39169,6 +39699,7 @@ static const u16 sCustomVanilliteTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -39256,6 +39787,7 @@ static const u16 sCustomVanilluxeTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -39306,10 +39838,13 @@ static const u16 sCustomDeerlingSpringTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_FLASH,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -39369,11 +39904,14 @@ static const u16 sCustomSawsbuckSpringTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_FLASH,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -39432,6 +39970,7 @@ static const u16 sCustomEmolgaTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_KNOCK_OFF,
@@ -39488,6 +40027,7 @@ static const u16 sCustomKarrablastTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
@@ -39563,6 +40103,7 @@ static const u16 sCustomEscavalierTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
@@ -39758,6 +40299,7 @@ static const u16 sCustomFrillishTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
@@ -39835,6 +40377,7 @@ static const u16 sCustomJellicentTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
@@ -39899,12 +40442,15 @@ static const u16 sCustomAlomomolaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -39963,6 +40509,9 @@ static const u16 sCustomJoltikTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_X_SCISSOR,
+    MOVE_BOUNCE,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
@@ -40036,6 +40585,9 @@ static const u16 sCustomGalvantulaTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_X_SCISSOR,
+    MOVE_BOUNCE,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
@@ -40235,6 +40787,7 @@ static const u16 sCustomKlinkTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -40333,6 +40886,7 @@ static const u16 sCustomKlinklangTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_DRILL_RUN,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -40408,6 +40962,9 @@ static const u16 sCustomEelektrikTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
+    MOVE_ELECTROWEB,
     MOVE_FLASH,
     MOVE_KNOCK_OFF,
     MOVE_SIGNAL_BEAM,
@@ -40481,6 +41038,9 @@ static const u16 sCustomEelektrossTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WATERFALL,
     MOVE_WILD_CHARGE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
+    MOVE_ELECTROWEB,
     MOVE_FIRE_FANG,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -40493,6 +41053,7 @@ static const u16 sCustomEelektrossTeachableLearnset[] = {
     MOVE_THUNDER_FANG,
     MOVE_THUNDER_PUNCH,
     MOVE_VOLT_TACKLE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -40561,10 +41122,12 @@ static const u16 sCustomElgyemTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -40643,10 +41206,12 @@ static const u16 sCustomBeheeyemTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -40860,6 +41425,7 @@ static const u16 sCustomAxewTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BREAKING_SWIPE,
     MOVE_COUNTER,
     MOVE_DRACO_METEOR,
@@ -40935,6 +41501,7 @@ static const u16 sCustomFraxureTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BREAKING_SWIPE,
     MOVE_COUNTER,
     MOVE_DRACO_METEOR,
@@ -41023,6 +41590,7 @@ static const u16 sCustomHaxorusTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BREAKING_SWIPE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
@@ -41265,6 +41833,7 @@ static const u16 sCustomCryogonalTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_TRIPLE_AXEL,
@@ -41314,6 +41883,7 @@ static const u16 sCustomShelmetTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_MUD_SLAP,
@@ -41381,6 +41951,7 @@ static const u16 sCustomAccelgorTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_KNOCK_OFF,
@@ -41451,6 +42022,9 @@ static const u16 sCustomStunfiskTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -41524,6 +42098,7 @@ static const u16 sCustomMienfooTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_ENDURE,
     MOVE_KNOCK_OFF,
@@ -41606,6 +42181,7 @@ static const u16 sCustomMienshaoTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_ENDURE,
     MOVE_KNOCK_OFF,
@@ -41689,6 +42265,7 @@ static const u16 sCustomDruddigonTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DRACO_METEOR,
     MOVE_DUAL_WINGBEAT,
@@ -41777,6 +42354,7 @@ static const u16 sCustomGolettTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MUD_SLAP,
@@ -41879,6 +42457,7 @@ static const u16 sCustomGolurkTeachableLearnset[] = {
     MOVE_HIGH_HORSEPOWER,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MUD_SLAP,
@@ -41888,6 +42467,7 @@ static const u16 sCustomGolurkTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42105,6 +42685,7 @@ static const u16 sCustomBouffalantTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_VOLT_TACKLE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42166,6 +42747,7 @@ static const u16 sCustomRuffletTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42239,6 +42821,7 @@ static const u16 sCustomBraviaryTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42463,6 +43046,7 @@ static const u16 sCustomHeatmorTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WILL_O_WISP,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_HEAT_WAVE,
@@ -42531,6 +43115,7 @@ static const u16 sCustomDurantTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
     MOVE_SNORE,
@@ -42594,6 +43179,7 @@ static const u16 sCustomDeinoTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TORMENT,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DRACO_METEOR,
     MOVE_ENDURE,
@@ -42604,6 +43190,7 @@ static const u16 sCustomDeinoTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42721,6 +43308,7 @@ static const u16 sCustomHydreigonTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_TRI_ATTACK,
     MOVE_U_TURN,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
     MOVE_DEFOG,
@@ -42737,6 +43325,7 @@ static const u16 sCustomHydreigonTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_TAILWIND,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42789,11 +43378,13 @@ static const u16 sCustomLarvestaTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WILD_CHARGE,
     MOVE_WILL_O_WISP,
+    MOVE_BUG_BITE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_HEAT_WAVE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42879,6 +43470,7 @@ static const u16 sCustomVolcaronaTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WILD_CHARGE,
     MOVE_WILL_O_WISP,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DOUBLE_EDGE,
     MOVE_DUAL_WINGBEAT,
@@ -42887,6 +43479,7 @@ static const u16 sCustomVolcaronaTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -42954,12 +43547,14 @@ static const u16 sCustomCobalionTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_X_SCISSOR,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_ENDURE,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43034,6 +43629,7 @@ static const u16 sCustomTerrakionTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43101,14 +43697,17 @@ static const u16 sCustomVirizionTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_GRASSY_GLIDE,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43269,6 +43868,7 @@ static const u16 sCustomThundurusIncarnateTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
     MOVE_ICY_WIND,
@@ -43276,6 +43876,7 @@ static const u16 sCustomThundurusIncarnateTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43363,6 +43964,7 @@ static const u16 sCustomReshiramTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43451,6 +44053,7 @@ static const u16 sCustomZekromTeachableLearnset[] = {
     MOVE_TAILWIND,
     MOVE_THUNDER_FANG,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43619,6 +44222,7 @@ static const u16 sCustomKyuremTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43685,6 +44289,8 @@ static const u16 sCustomKeldeoOrdinaryTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
@@ -43774,10 +44380,12 @@ static const u16 sCustomMeloettaAriaTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43856,14 +44464,18 @@ static const u16 sCustomGenesectTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FURY_CUTTER,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -43941,6 +44553,7 @@ static const u16 sCustomChespinTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -44057,6 +44670,7 @@ static const u16 sCustomChesnaughtTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -44115,6 +44729,7 @@ static const u16 sCustomFennekinTeachableLearnset[] = {
     MOVE_FIRE_PLEDGE,
     MOVE_FOUL_PLAY,
     MOVE_HEAT_WAVE,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
 };
@@ -44179,9 +44794,11 @@ static const u16 sCustomBraixenTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FOUL_PLAY,
     MOVE_HEAT_WAVE,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -44264,10 +44881,12 @@ static const u16 sCustomDelphoxTeachableLearnset[] = {
     MOVE_FIRE_PUNCH,
     MOVE_FOUL_PLAY,
     MOVE_HEAT_WAVE,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -44322,6 +44941,7 @@ static const u16 sCustomFroakieTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ICY_WIND,
     MOVE_SNORE,
     MOVE_WATER_PLEDGE,
@@ -44382,6 +45002,7 @@ static const u16 sCustomFrogadierTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_SNORE,
@@ -44463,6 +45084,7 @@ static const u16 sCustomGreninjaTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_HYDRO_CANNON,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
@@ -44533,6 +45155,7 @@ static const u16 sCustomBunnelbyTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_ENDURE,
     MOVE_MUD_SLAP,
@@ -44617,6 +45240,7 @@ static const u16 sCustomDiggersbyTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
@@ -44840,6 +45464,7 @@ static const u16 sCustomTalonflameTeachableLearnset[] = {
 
 static const u16 sCustomScatterbugIcySnowTeachableLearnset[] = {
     MOVE_TERA_BLAST,
+    MOVE_BUG_BITE,
     MOVE_UNAVAILABLE,
 };
 
@@ -44854,6 +45479,8 @@ static const struct LevelUpMove sCustomSpewpaIcySnowLevelUpLearnset[] = {
 static const u16 sCustomSpewpaIcySnowTeachableLearnset[] = {
     MOVE_PROTECT,
     MOVE_TERA_BLAST,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_UNAVAILABLE,
 };
 
@@ -44915,7 +45542,9 @@ static const u16 sCustomVivillonIcySnowTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_FLASH,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -45024,6 +45653,7 @@ static const u16 sCustomPyroarTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WILD_CHARGE,
     MOVE_WILL_O_WISP,
+    MOVE_BOUNCE,
     MOVE_FIRE_FANG,
     MOVE_HEAT_WAVE,
     MOVE_HYPER_VOICE,
@@ -45078,6 +45708,7 @@ static const u16 sCustomFlabebeRedTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -45152,6 +45783,7 @@ static const u16 sCustomFlorgesRedTeachableLearnset[] = {
     MOVE_DEFOG,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -45215,6 +45847,7 @@ static const u16 sCustomSkiddoTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45282,6 +45915,7 @@ static const u16 sCustomGogoatTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_ROLLOUT,
@@ -45289,6 +45923,7 @@ static const u16 sCustomGogoatTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45369,6 +46004,7 @@ static const u16 sCustomPanchamTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45475,6 +46111,7 @@ static const u16 sCustomPangoroTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45511,6 +46148,7 @@ static const u16 sCustomFurfrouNaturalTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_MIMIC,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45571,10 +46209,12 @@ static const u16 sCustomEspurrTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45656,10 +46296,12 @@ static const u16 sCustomMeowsticMTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45716,6 +46358,7 @@ static const u16 sCustomHonedgeTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STEEL_BEAM,
     MOVE_UNAVAILABLE,
 };
@@ -45741,6 +46384,44 @@ static const struct LevelUpMove sCustomDoubladeLevelUpLearnset[] = {
     LEVEL_UP_MOVE(50, MOVE_SWORDS_DANCE),
     LEVEL_UP_MOVE(53, MOVE_SACRED_SWORD),
     LEVEL_UP_END
+};
+
+static const u16 sCustomDoubladeTeachableLearnset[] = {
+    MOVE_AERIAL_ACE,
+    MOVE_ATTRACT,
+    MOVE_BRICK_BREAK,
+    MOVE_BRUTAL_SWING,
+    MOVE_CONFIDE,
+    MOVE_CUT,
+    MOVE_FACADE,
+    MOVE_FALSE_SWIPE,
+    MOVE_FLASH_CANNON,
+    MOVE_FRUSTRATION,
+    MOVE_GYRO_BALL,
+    MOVE_HIDDEN_POWER,
+    MOVE_PROTECT,
+    MOVE_RAIN_DANCE,
+    MOVE_REFLECT,
+    MOVE_REST,
+    MOVE_RETURN,
+    MOVE_ROCK_SLIDE,
+    MOVE_ROCK_SMASH,
+    MOVE_SECRET_POWER,
+    MOVE_SHADOW_CLAW,
+    MOVE_SHOCK_WAVE,
+    MOVE_SLEEP_TALK,
+    MOVE_SUBSTITUTE,
+    MOVE_SWORDS_DANCE,
+    MOVE_TERA_BLAST,
+    MOVE_TOXIC,
+    MOVE_CLOSE_COMBAT,
+    MOVE_ENDURE,
+    MOVE_FURY_CUTTER,
+    MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
+    MOVE_STEEL_BEAM,
+    MOVE_ZEN_HEADBUTT,
+    MOVE_UNAVAILABLE,
 };
 
 static const struct LevelUpMove sCustomAegislashShieldLevelUpLearnset[] = {
@@ -45801,7 +46482,9 @@ static const u16 sCustomAegislashShieldTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STEEL_BEAM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -45861,6 +46544,7 @@ static const u16 sCustomSpritzeeTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
 };
@@ -45933,6 +46617,7 @@ static const u16 sCustomAromatisseTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_METRONOME,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -45992,6 +46677,7 @@ static const u16 sCustomSwirlixTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
 };
@@ -46057,6 +46743,7 @@ static const u16 sCustomSlurpuffTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_METRONOME,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -46126,6 +46813,7 @@ static const u16 sCustomInkayTeachableLearnset[] = {
     MOVE_KNOCK_OFF,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -46204,6 +46892,7 @@ static const u16 sCustomMalamarTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -46438,6 +47127,8 @@ static const u16 sCustomSkrelpTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
     MOVE_ICY_WIND,
@@ -46508,6 +47199,8 @@ static const u16 sCustomDragalgeTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_DRACO_METEOR,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
@@ -46568,6 +47261,8 @@ static const u16 sCustomClauncherTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
     MOVE_ICY_WIND,
@@ -46642,6 +47337,8 @@ static const u16 sCustomClawitzerTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
     MOVE_ICY_WIND,
@@ -46708,6 +47405,7 @@ static const u16 sCustomHelioptileTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MUD_SLAP,
@@ -46788,6 +47486,7 @@ static const u16 sCustomHelioliskTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_BREAKING_SWIPE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_FLASH,
@@ -46870,6 +47569,7 @@ static const u16 sCustomTyruntTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -46954,6 +47654,7 @@ static const u16 sCustomTyrantrumTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -47026,6 +47727,7 @@ static const u16 sCustomAmauraTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -47033,6 +47735,7 @@ static const u16 sCustomAmauraTeachableLearnset[] = {
     MOVE_ICY_WIND,
     MOVE_OUTRAGE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -47118,6 +47821,7 @@ static const u16 sCustomAurorusTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -47125,6 +47829,7 @@ static const u16 sCustomAurorusTeachableLearnset[] = {
     MOVE_ICY_WIND,
     MOVE_OUTRAGE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -47200,6 +47905,7 @@ static const u16 sCustomSylveonTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_HEAL_BELL,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_SNORE,
@@ -47277,6 +47983,7 @@ static const u16 sCustomHawluchaTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
     MOVE_BODY_PRESS,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
@@ -47289,6 +47996,7 @@ static const u16 sCustomHawluchaTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -47349,6 +48057,7 @@ static const u16 sCustomDedenneTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_RECYCLE,
@@ -47419,6 +48128,7 @@ static const u16 sCustomCarbinkTeachableLearnset[] = {
     MOVE_BODY_PRESS,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_UNAVAILABLE,
@@ -47613,6 +48323,7 @@ static const u16 sCustomGoodraTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
@@ -47689,6 +48400,7 @@ static const u16 sCustomKlefkiTeachableLearnset[] = {
     MOVE_DEFOG,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
@@ -47759,6 +48471,7 @@ static const u16 sCustomPhantumpTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
     MOVE_GRASSY_GLIDE,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
@@ -47844,6 +48557,7 @@ static const u16 sCustomTrevenantTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
     MOVE_GRASSY_GLIDE,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
@@ -47914,6 +48628,7 @@ static const u16 sCustomPumpkabooAverageTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_GRASSY_GLIDE,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
@@ -47995,6 +48710,7 @@ static const u16 sCustomGourgeistAverageTeachableLearnset[] = {
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
     MOVE_GRASSY_GLIDE,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
@@ -48394,6 +49110,7 @@ static const u16 sCustomXerneasNeutralTeachableLearnset[] = {
     MOVE_OUTRAGE,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -48473,6 +49190,7 @@ static const u16 sCustomYveltalTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -48552,6 +49270,7 @@ static const u16 sCustomZygarde50TeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -48711,10 +49430,12 @@ static const u16 sCustomHoopaConfinedTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -48960,6 +49681,7 @@ static const u16 sCustomDecidueyeTeachableLearnset[] = {
     MOVE_KNOCK_OFF,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
     MOVE_UNAVAILABLE,
@@ -49186,6 +49908,7 @@ static const u16 sCustomPopplioTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
     MOVE_HYPER_VOICE,
@@ -49282,11 +50005,13 @@ static const u16 sCustomPrimarinaTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
     MOVE_HYDRO_CANNON,
     MOVE_HYPER_VOICE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_TRIPLE_AXEL,
     MOVE_WATER_PLEDGE,
@@ -49458,6 +50183,7 @@ static const u16 sCustomYungoosTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -49518,6 +50244,7 @@ static const u16 sCustomGumshoosTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_FANG,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -49564,6 +50291,8 @@ static const u16 sCustomGrubbinTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_MUD_SLAP,
     MOVE_SNORE,
@@ -49658,7 +50387,9 @@ static const u16 sCustomVikavoltTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DUAL_WINGBEAT,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_MUD_SLAP,
     MOVE_SIGNAL_BEAM,
@@ -49720,6 +50451,7 @@ static const u16 sCustomCrabrawlerTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -49788,6 +50520,7 @@ static const u16 sCustomCrabominableTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -49896,6 +50629,7 @@ static const u16 sCustomCutieflyTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
@@ -49969,6 +50703,7 @@ static const u16 sCustomRibombeeTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
@@ -50030,6 +50765,7 @@ static const u16 sCustomRockruffTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -50102,6 +50838,7 @@ static const u16 sCustomLycanrocMiddayTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -50152,6 +50889,7 @@ static const u16 sCustomWishiwashiSoloTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLIP_TURN,
@@ -50211,6 +50949,7 @@ static const u16 sCustomMareanieTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -50273,6 +51012,7 @@ static const u16 sCustomToxapexTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -50456,8 +51196,10 @@ static const u16 sCustomDewpiderTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -50520,8 +51262,10 @@ static const u16 sCustomAraquanidTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -50571,6 +51315,7 @@ static const u16 sCustomFomantisTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
@@ -50640,6 +51385,7 @@ static const u16 sCustomLurantisTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_ENDURE,
     MOVE_FURY_CUTTER,
@@ -50648,6 +51394,7 @@ static const u16 sCustomLurantisTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SUPERPOWER,
     MOVE_UNAVAILABLE,
 };
@@ -50700,6 +51447,7 @@ static const u16 sCustomMorelullTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SEED_BOMB,
     MOVE_SIGNAL_BEAM,
@@ -50762,6 +51510,7 @@ static const u16 sCustomShiinoticTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SEED_BOMB,
     MOVE_SIGNAL_BEAM,
@@ -50975,6 +51724,7 @@ static const u16 sCustomStuffulTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51054,6 +51804,7 @@ static const u16 sCustomBewearTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51096,10 +51847,12 @@ static const u16 sCustomBounsweetTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_GRASSY_GLIDE,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51152,12 +51905,14 @@ static const u16 sCustomSteeneeTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_GRASSY_GLIDE,
     MOVE_KNOCK_OFF,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51220,13 +51975,16 @@ static const u16 sCustomTsareenaTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_GRASSY_GLIDE,
     MOVE_KNOCK_OFF,
     MOVE_MEGA_KICK,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51297,6 +52055,7 @@ static const u16 sCustomComfeyTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_GRASSY_GLIDE,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
@@ -51372,10 +52131,12 @@ static const u16 sCustomOranguruTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51444,6 +52205,7 @@ static const u16 sCustomPassimianTeachableLearnset[] = {
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_KNOCK_OFF,
     MOVE_MEGA_KICK,
@@ -51555,6 +52317,7 @@ static const u16 sCustomGolisopodTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_DEFENSE_CURL,
     MOVE_DRILL_RUN,
@@ -51759,6 +52522,7 @@ static const u16 sCustomTypeNullTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
@@ -51851,6 +52615,7 @@ static const u16 sCustomSilvallyNormalTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_ICE_FANG,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_OUTRAGE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -51859,6 +52624,7 @@ static const u16 sCustomSilvallyNormalTeachableLearnset[] = {
     MOVE_TAILWIND,
     MOVE_THUNDER_FANG,
     MOVE_WATER_PLEDGE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51923,6 +52689,7 @@ static const u16 sCustomMiniorMeteorRedTeachableLearnset[] = {
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -51978,6 +52745,7 @@ static const u16 sCustomKomalaTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -52106,12 +52874,15 @@ static const u16 sCustomTogedemaruTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_DEFENSE_CURL,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_ROLLOUT,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -52243,7 +53014,9 @@ static const u16 sCustomBruxishTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_AQUA_TAIL,
     MOVE_ICE_FANG,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
@@ -52408,6 +53181,7 @@ static const u16 sCustomDhelmiseTeachableLearnset[] = {
     MOVE_KNOCK_OFF,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_WHIRLPOOL,
     MOVE_UNAVAILABLE,
 };
@@ -52468,6 +53242,7 @@ static const u16 sCustomJangmoOTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_COUNTER,
     MOVE_DRACO_METEOR,
     MOVE_ENDURE,
@@ -52541,6 +53316,7 @@ static const u16 sCustomHakamoOTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DRACO_METEOR,
@@ -52631,6 +53407,7 @@ static const u16 sCustomKommoOTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BREAKING_SWIPE,
     MOVE_CLOSE_COMBAT,
@@ -52727,6 +53504,7 @@ static const u16 sCustomTapuKokoTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
     MOVE_SNORE,
@@ -52806,6 +53584,7 @@ static const u16 sCustomTapuLeleTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
 };
@@ -52894,6 +53673,7 @@ static const u16 sCustomTapuBuluTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -52969,6 +53749,7 @@ static const u16 sCustomTapuFiniTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
     MOVE_UNAVAILABLE,
@@ -53065,6 +53846,7 @@ static const u16 sCustomSolgaleoTeachableLearnset[] = {
     MOVE_STEEL_BEAM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -53138,6 +53920,7 @@ static const u16 sCustomLunalaTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_HEAT_WAVE,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
@@ -53211,8 +53994,10 @@ static const u16 sCustomNihilegoTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -53273,6 +54058,8 @@ static const u16 sCustomBuzzwoleTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DARKEST_LARIAT,
@@ -53347,8 +54134,11 @@ static const u16 sCustomPheromosaTeachableLearnset[] = {
     MOVE_TORMENT,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_DRILL_RUN,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
     MOVE_ICY_WIND,
@@ -53417,7 +54207,9 @@ static const u16 sCustomXurkitreeTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
@@ -53491,6 +54283,7 @@ static const u16 sCustomCelesteelaTeachableLearnset[] = {
     MOVE_STEEL_BEAM,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -53546,6 +54339,7 @@ static const u16 sCustomKartanaTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_KNOCK_OFF,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STEEL_BEAM,
     MOVE_TAILWIND,
     MOVE_UNAVAILABLE,
@@ -53797,6 +54591,7 @@ static const u16 sCustomMagearnaTeachableLearnset[] = {
     MOVE_TRI_ATTACK,
     MOVE_VOLT_SWITCH,
     MOVE_DEFENSE_CURL,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_HEAL_BELL,
     MOVE_PAIN_SPLIT,
@@ -53804,6 +54599,7 @@ static const u16 sCustomMagearnaTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -53874,6 +54670,7 @@ static const u16 sCustomMarshadowTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_WILL_O_WISP,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_ENDURE,
@@ -53888,6 +54685,7 @@ static const u16 sCustomMarshadowTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -54073,12 +54871,14 @@ static const u16 sCustomStakatakaTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_HIGH_HORSEPOWER,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_RECYCLE,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -54144,9 +54944,11 @@ static const u16 sCustomBlacephalonTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_HEAT_WAVE,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_PAIN_SPLIT,
     MOVE_RECYCLE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -54216,7 +55018,9 @@ static const u16 sCustomZeraoraTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_ICE_PUNCH,
@@ -54356,6 +55160,7 @@ static const u16 sCustomGrookeyTeachableLearnset[] = {
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
     MOVE_UNAVAILABLE,
 };
@@ -54446,6 +55251,7 @@ static const u16 sCustomRillaboomTeachableLearnset[] = {
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
@@ -54487,6 +55293,7 @@ static const u16 sCustomScorbunnyTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -54520,6 +55327,7 @@ static const u16 sCustomRabootTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -54580,6 +55388,7 @@ static const u16 sCustomCinderaceTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_BLAST_BURN,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
@@ -54590,6 +55399,7 @@ static const u16 sCustomCinderaceTeachableLearnset[] = {
     MOVE_MEGA_KICK,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -54613,6 +55423,7 @@ static const u16 sCustomSobbleTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_SNORE,
     MOVE_SWIFT,
@@ -54657,6 +55468,7 @@ static const u16 sCustomDrizzileTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_ENDURE,
     MOVE_SNORE,
     MOVE_SWIFT,
@@ -54713,6 +55525,7 @@ static const u16 sCustomInteleonTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_BREAKING_SWIPE,
     MOVE_ENDURE,
     MOVE_HYDRO_CANNON,
@@ -55011,6 +55824,7 @@ static const u16 sCustomDottlerTeachableLearnset[] = {
     MOVE_BODY_PRESS,
     MOVE_ENDURE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -55045,7 +55859,9 @@ static const u16 sCustomOrbeetleTeachableLearnset[] = {
     MOVE_U_TURN,
     MOVE_BODY_PRESS,
     MOVE_ENDURE,
+    MOVE_MAGIC_COAT,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -55228,6 +56044,7 @@ static const u16 sCustomDubwoolTeachableLearnset[] = {
     MOVE_WILD_CHARGE,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
@@ -55235,6 +56052,7 @@ static const u16 sCustomDubwoolTeachableLearnset[] = {
     MOVE_GRASSY_GLIDE,
     MOVE_MEGA_KICK,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -55751,6 +56569,7 @@ static const u16 sCustomAppletunTeachableLearnset[] = {
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -55841,6 +56660,7 @@ static const u16 sCustomSandacondaTeachableLearnset[] = {
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -55930,6 +56750,7 @@ static const u16 sCustomArrokudaTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATERFALL,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
@@ -55977,6 +56798,7 @@ static const u16 sCustomBarraskewdaTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_WATERFALL,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
@@ -56070,6 +56892,7 @@ static const u16 sCustomToxtricityAmpedTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_HYPER_VOICE,
@@ -56098,6 +56921,7 @@ static const u16 sCustomSizzlipedeTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
     MOVE_DEFENSE_CURL,
     MOVE_ENDURE,
     MOVE_HEAT_WAVE,
@@ -56133,6 +56957,7 @@ static const u16 sCustomCentiskorchTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WILL_O_WISP,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_DEFENSE_CURL,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
@@ -56834,6 +57659,7 @@ static const u16 sCustomSirfetchdTeachableLearnset[] = {
     MOVE_GRASSY_GLIDE,
     MOVE_KNOCK_OFF,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SUPERPOWER,
     MOVE_UNAVAILABLE,
 };
@@ -56896,6 +57722,7 @@ static const u16 sCustomMrRimeTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_METRONOME,
@@ -56906,6 +57733,7 @@ static const u16 sCustomMrRimeTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_TRIPLE_AXEL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -56950,6 +57778,7 @@ static const u16 sCustomRunerigusTeachableLearnset[] = {
     MOVE_BODY_PRESS,
     MOVE_ENDURE,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57062,6 +57891,7 @@ static const u16 sCustomFalinksTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_SNORE,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57084,6 +57914,7 @@ static const u16 sCustomPincurchinTeachableLearnset[] = {
     MOVE_THUNDERBOLT,
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -57106,6 +57937,7 @@ static const u16 sCustomSnomTeachableLearnset[] = {
     MOVE_SUBSTITUTE,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
     MOVE_ENDURE,
     MOVE_ICY_WIND,
     MOVE_SNORE,
@@ -57164,6 +57996,7 @@ static const u16 sCustomFrosmothTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
     MOVE_U_TURN,
+    MOVE_BUG_BITE,
     MOVE_DEFOG,
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
@@ -57250,6 +58083,7 @@ static const u16 sCustomEiscueIceTeachableLearnset[] = {
     MOVE_ICY_WIND,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57301,6 +58135,7 @@ static const u16 sCustomIndeedeeMTeachableLearnset[] = {
     MOVE_METRONOME,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57348,6 +58183,7 @@ static const u16 sCustomMorpekoFullBellyTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_FANG,
     MOVE_FOUL_PLAY,
@@ -57395,6 +58231,7 @@ static const u16 sCustomCufantTeachableLearnset[] = {
     MOVE_STEEL_BEAM,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57461,6 +58298,7 @@ static const u16 sCustomCopperajahTeachableLearnset[] = {
     MOVE_STEEL_BEAM,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57616,6 +58454,7 @@ static const u16 sCustomDracovishTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57648,6 +58487,7 @@ static const u16 sCustomArctovishTeachableLearnset[] = {
     MOVE_ICY_WIND,
     MOVE_SNORE,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -57918,6 +58758,7 @@ static const u16 sCustomZacianHeroTeachableLearnset[] = {
     MOVE_HYPER_VOICE,
     MOVE_ICE_FANG,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STEEL_BEAM,
     MOVE_SWIFT,
     MOVE_THUNDER_FANG,
@@ -58083,6 +58924,7 @@ static const u16 sCustomKubfuTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SUPERPOWER,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58156,6 +58998,7 @@ static const u16 sCustomUrshifuSingleStrikeTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58222,6 +59065,7 @@ static const u16 sCustomZarudeTeachableLearnset[] = {
     MOVE_MEGA_PUNCH,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
@@ -58272,6 +59116,8 @@ static const u16 sCustomRegielekiTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_SNORE,
     MOVE_SWIFT,
@@ -58363,6 +59209,7 @@ static const u16 sCustomGlastrierTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58474,7 +59321,9 @@ static const u16 sCustomCalyrexTeachableLearnset[] = {
     MOVE_METRONOME,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58524,6 +59373,7 @@ static const u16 sCustomWyrdeerTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
@@ -58533,6 +59383,7 @@ static const u16 sCustomWyrdeerTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58576,6 +59427,7 @@ static const u16 sCustomKleavorTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_X_SCISSOR,
+    MOVE_BUG_BITE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DEFOG,
@@ -58720,6 +59572,7 @@ static const u16 sCustomRattataAlolaTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_ICY_WIND,
     MOVE_SNORE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58794,6 +59647,7 @@ static const u16 sCustomRaticateAlolaTeachableLearnset[] = {
     MOVE_KNOCK_OFF,
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -58880,9 +59734,11 @@ static const u16 sCustomRaichuAlolaTeachableLearnset[] = {
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DYNAMIC_PUNCH,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -58961,6 +59817,7 @@ static const u16 sCustomSandshrewAlolaTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -59047,6 +59904,7 @@ static const u16 sCustomSandslashAlolaTeachableLearnset[] = {
     MOVE_THIEF,
     MOVE_TOXIC,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
@@ -59123,6 +59981,7 @@ static const u16 sCustomVulpixAlolaTeachableLearnset[] = {
     MOVE_SUBSTITUTE,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
@@ -59131,6 +59990,7 @@ static const u16 sCustomVulpixAlolaTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -59197,6 +60057,7 @@ static const u16 sCustomNinetalesAlolaTeachableLearnset[] = {
     MOVE_SUBSTITUTE,
     MOVE_TERA_BLAST,
     MOVE_TOXIC,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
@@ -59205,6 +60066,7 @@ static const u16 sCustomNinetalesAlolaTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -59572,6 +60434,7 @@ static const u16 sCustomGeodudeAlolaTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_ROLLOUT,
@@ -59654,6 +60517,7 @@ static const u16 sCustomGravelerAlolaTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_ROLLOUT,
@@ -59751,6 +60615,7 @@ static const u16 sCustomGolemAlolaTeachableLearnset[] = {
     MOVE_COUNTER,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FIRE_PUNCH,
     MOVE_MEGA_PUNCH,
@@ -59828,6 +60693,7 @@ static const u16 sCustomGrimerAlolaTeachableLearnset[] = {
     MOVE_PAIN_SPLIT,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -59909,6 +60775,7 @@ static const u16 sCustomMukAlolaTeachableLearnset[] = {
     MOVE_RECYCLE,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60006,6 +60873,7 @@ static const u16 sCustomExeggutorAlolaTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60200,11 +61068,13 @@ static const u16 sCustomPonytaGalarTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_HIGH_HORSEPOWER,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60235,12 +61105,14 @@ static const u16 sCustomRapidashGalarTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WILD_CHARGE,
     MOVE_BODY_SLAM,
+    MOVE_BOUNCE,
     MOVE_DOUBLE_EDGE,
     MOVE_DRILL_RUN,
     MOVE_ENDURE,
     MOVE_HIGH_HORSEPOWER,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60298,6 +61170,7 @@ static const u16 sCustomSlowpokeGalarTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60390,6 +61263,7 @@ static const u16 sCustomSlowbroGalarTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60452,6 +61326,7 @@ static const u16 sCustomFarfetchdGalarTeachableLearnset[] = {
     MOVE_FURY_CUTTER,
     MOVE_KNOCK_OFF,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_SUPERPOWER,
     MOVE_UNAVAILABLE,
 };
@@ -60624,6 +61499,7 @@ static const u16 sCustomZapdosGalarTeachableLearnset[] = {
     MOVE_TAUNT,
     MOVE_TERA_BLAST,
     MOVE_U_TURN,
+    MOVE_BOUNCE,
     MOVE_CLOSE_COMBAT,
     MOVE_COUNTER,
     MOVE_DUAL_WINGBEAT,
@@ -60789,6 +61665,7 @@ static const u16 sCustomSlowkingGalarTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -60950,6 +61827,7 @@ static const u16 sCustomDarumakaGalarTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_MEGA_PUNCH,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61029,6 +61907,7 @@ static const u16 sCustomDarmanitanGalarStandardTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_MEGA_PUNCH,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61069,6 +61948,7 @@ static const u16 sCustomYamaskGalarTeachableLearnset[] = {
     MOVE_TRICK_ROOM,
     MOVE_WILL_O_WISP,
     MOVE_ENDURE,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61123,6 +62003,7 @@ static const u16 sCustomStunfiskGalarTeachableLearnset[] = {
     MOVE_THUNDER_WAVE,
     MOVE_TOXIC,
     MOVE_WATER_PULSE,
+    MOVE_BOUNCE,
     MOVE_COUNTER,
     MOVE_ENDURE,
     MOVE_FOUL_PLAY,
@@ -61193,6 +62074,7 @@ static const u16 sCustomTyphlosionHisuiTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61260,6 +62142,7 @@ static const u16 sCustomSamurottHisuiTeachableLearnset[] = {
     MOVE_WATERFALL,
     MOVE_WATER_PULSE,
     MOVE_X_SCISSOR,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_SLAM,
     MOVE_DRILL_RUN,
     MOVE_ENDURE,
@@ -61325,6 +62208,7 @@ static const u16 sCustomLilligantHisuiTeachableLearnset[] = {
     MOVE_MIMIC,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_TRIPLE_AXEL,
     MOVE_UNAVAILABLE,
 };
@@ -61385,6 +62269,7 @@ static const u16 sCustomBraviaryHisuiTeachableLearnset[] = {
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61685,6 +62570,7 @@ static const u16 sCustomDeoxysAttackTeachableLearnset[] = {
     MOVE_DOUBLE_EDGE,
     MOVE_ENDURE,
     MOVE_FLASH,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -61695,6 +62581,7 @@ static const u16 sCustomDeoxysAttackTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61782,6 +62669,7 @@ static const u16 sCustomDeoxysDefenseTeachableLearnset[] = {
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -61791,6 +62679,7 @@ static const u16 sCustomDeoxysDefenseTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61879,6 +62768,7 @@ static const u16 sCustomDeoxysSpeedTeachableLearnset[] = {
     MOVE_ICE_PUNCH,
     MOVE_ICY_WIND,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_MEGA_KICK,
     MOVE_MEGA_PUNCH,
     MOVE_MIMIC,
@@ -61890,6 +62780,7 @@ static const u16 sCustomDeoxysSpeedTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -61951,6 +62842,8 @@ static const u16 sCustomWormadamSandyTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_THIEF,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_MUD_SLAP,
@@ -62014,6 +62907,8 @@ static const u16 sCustomWormadamTrashTeachableLearnset[] = {
     MOVE_TERA_BLAST,
     MOVE_THIEF,
     MOVE_TOXIC,
+    MOVE_BUG_BITE,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_SIGNAL_BEAM,
@@ -62080,6 +62975,7 @@ static const u16 sCustomRotomHeatTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILL_O_WISP,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -62150,6 +63046,7 @@ static const u16 sCustomRotomWashTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILL_O_WISP,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -62221,6 +63118,7 @@ static const u16 sCustomRotomFrostTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILL_O_WISP,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -62315,6 +63213,7 @@ static const u16 sCustomRotomMowTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WILL_O_WISP,
     MOVE_DEFOG,
+    MOVE_ELECTROWEB,
     MOVE_ENDURE,
     MOVE_FLASH,
     MOVE_FOUL_PLAY,
@@ -62377,6 +63276,7 @@ static const u16 sCustomShayminSkyTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -62460,6 +63360,7 @@ static const u16 sCustomKyuremWhiteTeachableLearnset[] = {
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -62536,6 +63437,7 @@ static const u16 sCustomFloetteEternalTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_FLASH,
     MOVE_HEAL_BELL,
+    MOVE_MAGIC_COAT,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
     MOVE_UNAVAILABLE,
@@ -62645,10 +63547,12 @@ static const u16 sCustomHoopaUnboundTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_ICE_PUNCH,
     MOVE_KNOCK_OFF,
+    MOVE_MAGIC_COAT,
     MOVE_RECYCLE,
     MOVE_SIGNAL_BEAM,
     MOVE_SNORE,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -62729,6 +63633,7 @@ static const u16 sCustomLycanrocMidnightTeachableLearnset[] = {
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_FANG,
     MOVE_THUNDER_PUNCH,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -62807,6 +63712,7 @@ static const u16 sCustomLycanrocDuskTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_THUNDER_FANG,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -62886,6 +63792,7 @@ static const u16 sCustomIndeedeeFTeachableLearnset[] = {
     MOVE_METRONOME,
     MOVE_SNORE,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -62962,6 +63869,7 @@ static const u16 sCustomUrshifuRapidStrikeTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -63051,9 +63959,11 @@ static const u16 sCustomCalyrexIceTeachableLearnset[] = {
     MOVE_OUTRAGE,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SUPERPOWER,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -63138,8 +64048,10 @@ static const u16 sCustomCalyrexShadowTeachableLearnset[] = {
     MOVE_METRONOME,
     MOVE_SEED_BOMB,
     MOVE_SNORE,
+    MOVE_SOLAR_BLADE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -63268,6 +64180,7 @@ static const u16 sCustomFarigirafTeachableLearnset[] = {
     MOVE_FOUL_PLAY,
     MOVE_HIGH_HORSEPOWER,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_RECYCLE,
@@ -63275,6 +64188,7 @@ static const u16 sCustomFarigirafTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_SWIFT,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -63333,6 +64247,7 @@ static const u16 sCustomDudunsparceTwoSegmentTeachableLearnset[] = {
     MOVE_VOLT_SWITCH,
     MOVE_WATER_PULSE,
     MOVE_WILD_CHARGE,
+    MOVE_AQUA_TAIL,
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
@@ -63343,6 +64258,7 @@ static const u16 sCustomDudunsparceTwoSegmentTeachableLearnset[] = {
     MOVE_DUAL_WINGBEAT,
     MOVE_ENDURE,
     MOVE_HYPER_VOICE,
+    MOVE_MAGIC_COAT,
     MOVE_MIMIC,
     MOVE_MUD_SLAP,
     MOVE_OUTRAGE,
@@ -63351,6 +64267,7 @@ static const u16 sCustomDudunsparceTwoSegmentTeachableLearnset[] = {
     MOVE_SNORE,
     MOVE_STOMPING_TANTRUM,
     MOVE_TAILWIND,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -63406,6 +64323,7 @@ static const u16 sCustomKingambitTeachableLearnset[] = {
     MOVE_MIMIC,
     MOVE_SNORE,
     MOVE_STEEL_BEAM,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -63439,6 +64357,7 @@ static const u16 sCustomDipplinTeachableLearnset[] = {
     MOVE_TOXIC,
     MOVE_U_TURN,
     MOVE_BODY_SLAM,
+    MOVE_BUG_BITE,
     MOVE_DEFENSE_CURL,
     MOVE_DRACO_METEOR,
     MOVE_ENDURE,
@@ -63614,6 +64533,7 @@ static const u16 sCustomHydrappleTeachableLearnset[] = {
     MOVE_BODY_PRESS,
     MOVE_BODY_SLAM,
     MOVE_BREAKING_SWIPE,
+    MOVE_BUG_BITE,
     MOVE_DEFENSE_CURL,
     MOVE_DOUBLE_EDGE,
     MOVE_DRACO_METEOR,
@@ -63679,6 +64599,7 @@ static const u16 sCustomUrshifuRapidStrikeGmaxTeachableLearnset[] = {
     MOVE_SWIFT,
     MOVE_THUNDER_PUNCH,
     MOVE_WHIRLPOOL,
+    MOVE_ZEN_HEADBUTT,
     MOVE_UNAVAILABLE,
 };
 
@@ -68845,7 +69766,7 @@ const u16 *const gCustomTeachableLearnsets[NUM_SPECIES] =
     [SPECIES_MACHOKE] = sCustomMachokeTeachableLearnset,
     [SPECIES_MACHAMP] = sCustomMachampTeachableLearnset,
     [SPECIES_BELLSPROUT] = sCustomBellsproutTeachableLearnset,
-    [SPECIES_WEEPINBELL] = sCustomBellsproutTeachableLearnset,
+    [SPECIES_WEEPINBELL] = sCustomWeepinbellTeachableLearnset,
     [SPECIES_VICTREEBEL] = sCustomVictreebelTeachableLearnset,
     [SPECIES_TENTACOOL] = sCustomTentacoolTeachableLearnset,
     [SPECIES_TENTACRUEL] = sCustomTentacruelTeachableLearnset,
@@ -69376,7 +70297,7 @@ const u16 *const gCustomTeachableLearnsets[NUM_SPECIES] =
     [SPECIES_ESPURR] = sCustomEspurrTeachableLearnset,
     [SPECIES_MEOWSTIC_M] = sCustomMeowsticMTeachableLearnset,
     [SPECIES_HONEDGE] = sCustomHonedgeTeachableLearnset,
-    [SPECIES_DOUBLADE] = sCustomHonedgeTeachableLearnset,
+    [SPECIES_DOUBLADE] = sCustomDoubladeTeachableLearnset,
     [SPECIES_AEGISLASH_SHIELD] = sCustomAegislashShieldTeachableLearnset,
     [SPECIES_SPRITZEE] = sCustomSpritzeeTeachableLearnset,
     [SPECIES_AROMATISSE] = sCustomAromatisseTeachableLearnset,
