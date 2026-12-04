@@ -12,6 +12,8 @@
 #include "pokemon.h"
 #include "sprite.h"
 #include "util.h"
+#include "event_data.h"
+#include "constants/flags.h"
 #include "test_runner.h"
 
 #include "data/gimmicks.h"
@@ -33,9 +35,61 @@ void AssignUsableGimmicks(void)
     }
 }
 
+// R.O.W.E.: the player earns each battle gimmick from a gym leader, so opposing
+// Pokemon may only use a gimmick once the player has at least that many badges.
+#define OPPONENT_TERA_MIN_BADGES    5 // Norman gives the Tera Orb
+#define OPPONENT_MEGA_MIN_BADGES    6 // Winona gives the Mega Ring
+#define OPPONENT_Z_MOVE_MIN_BADGES  8 // Juan gives the Z-Power Ring
+
+static u32 CountPlayerBadges(void)
+{
+    u32 count = 0;
+    for (u32 flag = FLAG_BADGE01_GET; flag <= FLAG_BADGE08_GET; flag++)
+    {
+        if (FlagGet(flag))
+            count++;
+    }
+    return count;
+}
+
+// R.O.W.E.: returns whether the player's badge count stops an opposing battler from using a gimmick.
+// Only affects B_SIDE_OPPONENT (incl. the second opponent in double/multi battles); the player
+// and an in-game partner keep their own item-based gating. Link battles are exempt, because the
+// opposing side is another player and each console would otherwise read its own badge flags.
+static bool32 IsGimmickBadgeLockedForOpponent(enum BattlerId battler, enum Gimmick gimmick)
+{
+    u32 minBadges;
+
+    if (TESTING)
+        return FALSE;
+    if (GetBattlerSide(battler) != B_SIDE_OPPONENT)
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+        return FALSE;
+
+    switch (gimmick)
+    {
+    case GIMMICK_TERA:
+        minBadges = OPPONENT_TERA_MIN_BADGES;
+        break;
+    case GIMMICK_MEGA:
+        minBadges = OPPONENT_MEGA_MIN_BADGES;
+        break;
+    case GIMMICK_Z_MOVE:
+        minBadges = OPPONENT_Z_MOVE_MIN_BADGES;
+        break;
+    default:
+        return FALSE;
+    }
+
+    return CountPlayerBadges() < minBadges;
+}
+
 // Returns whether a battler is able to use a gimmick. Checks consumption and gimmick specific functions.
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
+    if (IsGimmickBadgeLockedForOpponent(battler, gimmick))
+        return FALSE;
     return gGimmicksInfo[gimmick].CanActivate != NULL && gGimmicksInfo[gimmick].CanActivate(battler);
 }
 
