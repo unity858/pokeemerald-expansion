@@ -1011,7 +1011,9 @@ static void CB2_GiveStarter(void)
 
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
-    ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    // Hack: Birch's-bag starter is always level 10. ScriptGiveMon doesn't go through
+    // level scaling (GetStaticMonLevel), so no difficulty setting changes it.
+    ScriptGiveMon(starterMon, 10, ITEM_NONE);
     ResetTasks();
     PlayBattleBGM();
     SetMainCallback2(CB2_StartFirstBattle);
