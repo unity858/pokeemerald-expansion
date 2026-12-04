@@ -36,7 +36,7 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_GYRO_BALL
 	.2byte ITEM_TM_SWORDS_DANCE
 	.2byte ITEM_TM_BULLDOZE
-	.2byte ITEM_TM_FROST_BREATH
+	.2byte ITEM_TM_THROAT_CHOP
 	.2byte ITEM_TM_X_SCISSOR
 	.2byte ITEM_TM_DRAGON_TAIL
 	.2byte ITEM_TM_POISON_JAB

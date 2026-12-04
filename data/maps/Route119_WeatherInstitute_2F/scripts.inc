@@ -121,6 +121,22 @@ Route119_WeatherInstitute_2F_EventScript_ReceivedCastformFanfare::
 Route119_WeatherInstitute_2F_EventScript_ExplainCastform::
 	msgbox Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_CASTFORM
+	call Route119_WeatherInstitute_2F_EventScript_GiveWeatherBall
+	release
+	end
+
+@ Hack: TM130 Weather Ball comes with Castform. If the bag is full, the
+@ scientist offers it again on the next talk (also for saves that already have Castform).
+Route119_WeatherInstitute_2F_EventScript_GiveWeatherBall::
+	msgbox Route119_WeatherInstitute_2F_Text_TakeWeatherBall, MSGBOX_DEFAULT
+	giveitem ITEM_TM_WEATHER_BALL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_TM_WEATHER_BALL
+	msgbox Route119_WeatherInstitute_2F_Text_ExplainWeatherBall, MSGBOX_DEFAULT
+	return
+
+Route119_WeatherInstitute_2F_EventScript_GiveWeatherBall2::
+	call Route119_WeatherInstitute_2F_EventScript_GiveWeatherBall
 	release
 	end
 
@@ -199,8 +215,9 @@ Route119_WeatherInstitute_2F_Movement_ScientistApproachPlayer:
 Route119_WeatherInstitute_2F_EventScript_WeatherScientist::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_CASTFORM, Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather
-	goto Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
+	goto_if_unset FLAG_RECEIVED_CASTFORM, Route119_WeatherInstitute_2F_EventScript_ReceiveCastform
+	goto_if_unset FLAG_RECEIVED_TM_WEATHER_BALL, Route119_WeatherInstitute_2F_EventScript_GiveWeatherBall2
+	goto Route119_WeatherInstitute_2F_EventScript_ScientistMentionWeather
 	end
 
 Route119_WeatherInstitute_2F_Text_Grunt2Intro:
@@ -296,6 +313,15 @@ Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather:
 	.string "to the weather conditions.\p"
 	.string "There're plenty of them in the\n"
 	.string "INSTITUTE--go ahead and take it.$"
+
+Route119_WeatherInstitute_2F_Text_TakeWeatherBall:
+	.string "Oh, and please take this TM, too.\n"
+	.string "It goes well with CASTFORM.$"
+
+Route119_WeatherInstitute_2F_Text_ExplainWeatherBall:
+	.string "That TM130 contains WEATHER BALL.\p"
+	.string "Its type and power change with the\n"
+	.string "weather, just like CASTFORM's shape.$"
 
 Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous:
 	.string "I've been researching rain for many\n"
