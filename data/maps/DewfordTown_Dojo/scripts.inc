@@ -2,7 +2,7 @@ DewfordTown_Dojo_MapScripts::
 	.byte 0
 
 @ ---------------------------------------------------------------------------
-@ Shop counter (1,3): Nature Mints, Ability Capsule, Iron Pill.
+@ Shop counter (1,3): Nature Mints, Ability Capsule, Iron Pill, Macho Brace, Power items.
 @ ---------------------------------------------------------------------------
 DewfordTown_Dojo_EventScript_MartClerk::
 	lock
@@ -39,6 +39,13 @@ DewfordTown_Dojo_Pokemart:
 	.2byte ITEM_SERIOUS_MINT
 	.2byte ITEM_ABILITY_CAPSULE
 	.2byte ITEM_IRON_PILL
+	.2byte ITEM_MACHO_BRACE
+	.2byte ITEM_POWER_WEIGHT
+	.2byte ITEM_POWER_BRACER
+	.2byte ITEM_POWER_BELT
+	.2byte ITEM_POWER_LENS
+	.2byte ITEM_POWER_BAND
+	.2byte ITEM_POWER_ANKLET
 	pokemartlistend
 
 @ ---------------------------------------------------------------------------
@@ -186,6 +193,62 @@ DewfordTown_Dojo_EventScript_TrainingPartnerDone::
 	end
 
 @ ---------------------------------------------------------------------------
+@ Platform (7,2): free EV reset. Sets one chosen EV of a party POKeMON to 0.
+@ VAR_0x8005 holds the stat id: 0 HP, 1 Atk, 2 Def, 3 Speed, 4 SpAtk, 5 SpDef
+@ (same order as the EV data). Specials in src/field_specials.c.
+@ ---------------------------------------------------------------------------
+DewfordTown_Dojo_EventScript_EvResetter::
+	lock
+	faceplayer
+	msgbox DewfordTown_Dojo_Text_EvResetIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_Dojo_EventScript_EvResetDecline
+	msgbox DewfordTown_Dojo_Text_EvResetWhichMon, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, DewfordTown_Dojo_EventScript_EvResetDecline
+	specialvar VAR_RESULT, DewfordDojo_CanHyperTrainMon
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_Dojo_EventScript_EvResetEgg
+	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	message DewfordTown_Dojo_Text_EvResetWhichStat
+	waitmessage
+	dynmultipush DewfordTown_Dojo_Text_StatHP, 0
+	dynmultipush DewfordTown_Dojo_Text_StatAtk, 1
+	dynmultipush DewfordTown_Dojo_Text_StatDef, 2
+	dynmultipush DewfordTown_Dojo_Text_StatSpAtk, 4
+	dynmultipush DewfordTown_Dojo_Text_StatSpDef, 5
+	dynmultipush DewfordTown_Dojo_Text_StatSpeed, 3
+	dynmultipush gText_Cancel, 6
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	closemessage
+	goto_if_ge VAR_RESULT, 6, DewfordTown_Dojo_EventScript_EvResetDecline
+	copyvar VAR_0x8005, VAR_RESULT
+	specialvar VAR_RESULT, DewfordDojo_GetSelectedEv
+	goto_if_eq VAR_RESULT, 0, DewfordTown_Dojo_EventScript_EvResetAlreadyZero
+	msgbox DewfordTown_Dojo_Text_EvResetConfirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_Dojo_EventScript_EvResetDecline
+	special DewfordDojo_ResetSelectedEv
+	msgbox DewfordTown_Dojo_Text_EvResetStart, MSGBOX_DEFAULT
+	playse SE_M_DETECT
+	waitse
+	msgbox DewfordTown_Dojo_Text_EvResetDone, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Dojo_EventScript_EvResetAlreadyZero::
+	msgbox DewfordTown_Dojo_Text_EvResetAlreadyZero, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Dojo_EventScript_EvResetEgg::
+	msgbox DewfordTown_Dojo_Text_EvResetEgg, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Dojo_EventScript_EvResetDecline::
+	msgbox DewfordTown_Dojo_Text_EvResetDecline, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------------------
 @ Texts
 @ ---------------------------------------------------------------------------
 DewfordTown_Dojo_Text_AbilityPatchIntro:
@@ -297,3 +360,62 @@ DewfordTown_Dojo_Text_TrainingPartnerDecline:
 DewfordTown_Dojo_Text_TrainingPartnerComeBackTomorrow:
 	.string "My POKéMON need to rest after our\n"
 	.string "training. Come back tomorrow!$"
+
+DewfordTown_Dojo_Text_EvResetIntro:
+	.string "Training builds up a POKéMON's\n"
+	.string "base stats, its Effort Values.\p"
+	.string "But sometimes it trains the wrong\n"
+	.string "thing! I can wipe one stat's effort\l"
+	.string "clean so you can start over.\p"
+	.string "It's free! Want me to give it a try?$"
+
+DewfordTown_Dojo_Text_EvResetWhichMon:
+	.string "Which POKéMON should I work with?$"
+
+DewfordTown_Dojo_Text_EvResetEgg:
+	.string "That's an Egg! It hasn't done any\n"
+	.string "training yet.$"
+
+DewfordTown_Dojo_Text_EvResetWhichStat:
+	.string "Which of {STR_VAR_1}'s stats\n"
+	.string "should I reset?$"
+
+DewfordTown_Dojo_Text_StatHP:
+	.string "HP$"
+
+DewfordTown_Dojo_Text_StatAtk:
+	.string "Attack$"
+
+DewfordTown_Dojo_Text_StatDef:
+	.string "Defense$"
+
+DewfordTown_Dojo_Text_StatSpAtk:
+	.string "Sp. Atk$"
+
+DewfordTown_Dojo_Text_StatSpDef:
+	.string "Sp. Def$"
+
+DewfordTown_Dojo_Text_StatSpeed:
+	.string "Speed$"
+
+DewfordTown_Dojo_Text_EvResetAlreadyZero:
+	.string "Hmm… {STR_VAR_1} hasn't put any\n"
+	.string "effort into {STR_VAR_2} yet.\p"
+	.string "There's nothing for me to reset!$"
+
+DewfordTown_Dojo_Text_EvResetConfirm:
+	.string "Reset all of {STR_VAR_1}'s effort\n"
+	.string "in {STR_VAR_2}?$"
+
+DewfordTown_Dojo_Text_EvResetStart:
+	.string "All right, {STR_VAR_1}!\n"
+	.string "Shake it all out!$"
+
+DewfordTown_Dojo_Text_EvResetDone:
+	.string "{STR_VAR_1}'s {STR_VAR_2} effort is\n"
+	.string "back to zero!\p"
+	.string "Come back anytime you need a\n"
+	.string "fresh start!$"
+
+DewfordTown_Dojo_Text_EvResetDecline:
+	.string "No? Come back anytime!$"

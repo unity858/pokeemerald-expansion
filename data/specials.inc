@@ -660,3 +660,5 @@ gSpecials::
 	def_special DewfordDojo_CanHyperTrainMon
 	def_special DewfordDojo_IsPerfectIvMode
 	def_special DewfordDojo_HyperTrainMon
+	def_special DewfordDojo_GetSelectedEv
+	def_special DewfordDojo_ResetSelectedEv

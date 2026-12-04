@@ -50,6 +50,7 @@
 #include "sound.h"
 #include "starter_choose.h"
 #include "string_util.h"
+#include "battle_message.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
@@ -6087,4 +6088,28 @@ bool8 DewfordDojo_HyperTrainMon(void)
     }
     CalculateMonStats(mon);
     return TRUE;
+}
+
+// Dewford Dojo EV reset (free). VAR_0x8004 = party slot, VAR_0x8005 = stat (STAT_HP..STAT_SPDEF;
+// the EV data fields are in the same order). Buffers the stat name into gStringVar2 and returns
+// the stat's current EV.
+u16 DewfordDojo_GetSelectedEv(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= NUM_STATS)
+        return 0;
+    StringCopy(gStringVar2, gStatNamesTable[gSpecialVar_0x8005]);
+    return GetMonData(mon, MON_DATA_HP_EV + gSpecialVar_0x8005);
+}
+
+void DewfordDojo_ResetSelectedEv(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    u8 zero = 0;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= NUM_STATS)
+        return;
+    SetMonData(mon, MON_DATA_HP_EV + gSpecialVar_0x8005, &zero);
+    CalculateMonStats(mon);
 }
