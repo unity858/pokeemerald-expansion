@@ -69,6 +69,10 @@ DewfordTown_EventScript_HallSign::
 	msgbox DewfordTown_Text_HallSign, MSGBOX_SIGN
 	end
 
+DewfordTown_EventScript_DojoSign::
+	msgbox DewfordTown_Text_DojoSign, MSGBOX_SIGN
+	end
+
 DewfordTown_EventScript_OldRodFisherman::
 	lock
 	faceplayer
@@ -644,6 +648,10 @@ DewfordTown_Text_GymSign:
 DewfordTown_Text_HallSign:
 	.string "DEWFORD HALL\n"
 	.string "“Everyone's information exchange!”$"
+
+DewfordTown_Text_DojoSign:
+	.string "Dewford Dojo\n"
+	.string "Sporting goods for POKéMON!$"
 
 Route104_Text_LandedInDewfordDeliverLetter:
 	.string "MR. BRINEY: Ahoy!\n"

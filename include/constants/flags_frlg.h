@@ -2657,7 +2657,7 @@
 #define FLAG_UNUSED_0x920                           0
 #define FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY     0
 #define FLAG_DAILY_SECRET_BASE                      0
-#define FLAG_UNUSED_0x923                           0
+#define FLAG_DAILY_DEWFORD_DOJO_BATTLE              0
 #define FLAG_UNUSED_0x924                           0
 #define FLAG_UNUSED_0x925                           0
 #define FLAG_UNUSED_0x926                           0

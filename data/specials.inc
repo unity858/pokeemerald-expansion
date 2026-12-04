@@ -657,3 +657,6 @@ gSpecials::
 	def_special OathWoods_BufferMoveToForget
 	def_special OathWoods_TeachSecretSword
 	def_special IsPlayerPartyAndPokemonStorageFull
+	def_special DewfordDojo_CanHyperTrainMon
+	def_special DewfordDojo_IsPerfectIvMode
+	def_special DewfordDojo_HyperTrainMon

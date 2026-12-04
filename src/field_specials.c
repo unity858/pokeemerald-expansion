@@ -33,6 +33,7 @@
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "mystery_gift.h"
+#include "new_game_options.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokeblock.h"
@@ -6032,6 +6033,58 @@ bool8 OathWoods_TeachSecretSword(void)
         return FALSE;
     species = SPECIES_KELDEO_RESOLUTE;
     SetMonData(mon, MON_DATA_SPECIES, &species);
+    CalculateMonStats(mon);
+    return TRUE;
+}
+
+// Dewford Dojo Hyper Training (1 Bottle Cap): every IV of the Pokémon in party slot VAR_0x8004
+// becomes 31, except Attack, which becomes VAR_0x8005 (31, or 0 for special attackers).
+// The real IVs are written and the hyper-trained bits are cleared (a set bit would read the
+// stat as 31 and undo an Attack IV of 0).
+
+// Eggs (and empty / invalid slots) can't be trained.
+bool8 DewfordDojo_CanHyperTrainMon(void)
+{
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return FALSE;
+    return GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
+        && GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES) != SPECIES_NONE;
+}
+
+// Perfect IV Mode reads every IV as 31, so training would change nothing.
+bool8 DewfordDojo_IsPerfectIvMode(void)
+{
+    return IsPerfectIvMode();
+}
+
+// Returns FALSE (and changes nothing) if the IVs already are what training would give them.
+bool8 DewfordDojo_HyperTrainMon(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    u8 targets[NUM_STATS];
+    bool32 changed = FALSE;
+    u32 i;
+
+    for (i = 0; i < NUM_STATS; i++)
+        targets[i] = MAX_PER_STAT_IVS;
+    targets[STAT_ATK] = (gSpecialVar_0x8005 == 0) ? 0 : MAX_PER_STAT_IVS;
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u32 iv = GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i) ? MAX_PER_STAT_IVS
+                                                                 : GetMonData(mon, MON_DATA_HP_IV + i);
+        if (iv != targets[i])
+            changed = TRUE;
+    }
+    if (!changed)
+        return FALSE;
+
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        bool8 notTrained = FALSE;
+        SetMonData(mon, MON_DATA_HP_IV + i, &targets[i]);
+        SetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i, &notTrained);
+    }
     CalculateMonStats(mon);
     return TRUE;
 }

@@ -11608,24 +11608,28 @@ Level: 35
 Tera Type: Poison
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
-=== TRAINER_GRUNT_UNUSED ===
-Name: GRUNT
-Class: Team Magma
-Pic: Aqua Grunt F
+/* Dewford Dojo daily training battle (ex-TRAINER_GRUNT_UNUSED slot, ID 568).
+   PLACEHOLDER party: 3x Riolu. Levels are overwritten by level scaling. */
+=== TRAINER_DEWFORD_DOJO_BATTLE_GIRL ===
+Name: KIMIKO
+Class: Battle Girl
+Pic: Battle Girl
 Gender: Female
-Music: Aqua
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wailmer
-Level: 31
-Tera Type: Water
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Riolu
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
-Zubat
-Level: 31
-Tera Type: Poison
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Riolu
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Riolu
+Level: 15
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT
