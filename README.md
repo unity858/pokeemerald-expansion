@@ -11,7 +11,7 @@ New areas in Hoenn:
 - **Meteor Falls 2F**, reached by ladder from Meteor Falls 1F, with an exit onto the mountain peak of Route 115.
 - **Scorched Slab B1F, B2F and B3F**, new lower floors below Scorched Slab.
 - **Northwest Taiga**, a snowy forest reached from the north end of Route 115.
-- **Dewford Dojo**, a new house in the southern part of Dewford Town (room ported from R.O.W.E.'s Battle Mart). Training NPCs are coming.
+- **Dewford Dojo**, a new house in the southern part of Dewford Town (room ported from R.O.W.E.'s Battle Mart), with Pokémon training services: a shop selling all 21 Nature Mints, the Ability Capsule and the Iron Pill; an Ability Patch for 2 Yellow Shards (repeatable); Hyper Training for a Bottle Cap (all IVs become 31, Attack 31 or 0 by choice); and a Battle Girl who gives one training battle per day.
 
 Expanded areas in Hoenn:
 - **Route 115** extends 30 tiles north, with forest, a pond and a mountain peak that is only reached through Meteor Falls 2F. The mountain is redrawn across Routes 114 and 115.
