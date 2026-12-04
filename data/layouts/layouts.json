@@ -9498,7 +9498,7 @@
     {
       "id": "LAYOUT_DEWFORD_TOWN_DOJO",
       "name": "DewfordTown_Dojo_Layout",
-      "width": 8,
+      "width": 12,
       "height": 9,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_BattleArena",
