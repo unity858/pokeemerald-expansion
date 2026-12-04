@@ -13,45 +13,35 @@ SINGLE_BATTLE_TEST("Snow Cloak prevents damage from hail")
     }
 }
 
-SINGLE_BATTLE_TEST("Snow Cloak increases evasion during hail")
+// Hack (evasion clause, all data modes): Snow Cloak no longer raises evasion
+// in hail or snow; it only keeps the hail immunity.
+SINGLE_BATTLE_TEST("Snow Cloak doesn't increase evasion during hail or snow")
 {
-    PASSES_RANDOMLY(4, 5, RNG_ACCURACY);
+    enum Move weatherMove;
+    PARAMETRIZE { weatherMove = MOVE_HAIL; }
+    PARAMETRIZE { weatherMove = MOVE_SNOWSCAPE; }
+    PASSES_RANDOMLY(5, 5, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_POUND) == 100);
         PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, weatherMove); }
+        TURN { MOVE(opponent, MOVE_POUND); }
+    } SCENE {
+        HP_BAR(player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Snow Cloak's holder takes no hail damage")
+{
+    GIVEN {
+        PLAYER(SPECIES_WYNAUT) { Ability(ABILITY_SNOW_CLOAK); } // not Ice type
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_HAIL); }
-        TURN { MOVE(opponent, MOVE_POUND); }
+        TURN {}
     } SCENE {
-        HP_BAR(player);
-    }
-}
-
-SINGLE_BATTLE_TEST("Snow Cloak doesn't increase evasion if Cloud Nine/Air Lock is on the field")
-{
-    PASSES_RANDOMLY(10, 10, RNG_ACCURACY);
-    GIVEN {
-        PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
-        OPPONENT(SPECIES_GOLDUCK) { Ability(ABILITY_CLOUD_NINE); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_HAIL); MOVE(opponent, MOVE_SCRATCH); }
-    } SCENE {
-        HP_BAR(player);
-    }
-}
-
-SINGLE_BATTLE_TEST("Snow Cloak increases evasion during snow")
-{
-    PASSES_RANDOMLY(4, 5, RNG_ACCURACY);
-    GIVEN {
-        ASSUME(GetMoveAccuracy(MOVE_POUND) == 100);
-        PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(opponent, MOVE_SNOWSCAPE); }
-        TURN { MOVE(opponent, MOVE_POUND); }
-    } SCENE {
-        HP_BAR(player);
+        NONE_OF { HP_BAR(player); }
     }
 }

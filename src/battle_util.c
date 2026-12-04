@@ -10705,14 +10705,8 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     // Target's ability
     switch (cv->abilities[battlerDef])
     {
-    case ABILITY_SAND_VEIL:
-        if (attackerWeather & B_WEATHER_SANDSTORM)
-            calc = (calc * 80) / 100; // 1.2 sand veil loss
-        break;
-    case ABILITY_SNOW_CLOAK:
-        if (attackerWeather & B_WEATHER_ICY_ANY)
-            calc = (calc * 80) / 100; // 1.2 snow cloak loss
-        break;
+    // Hack (evasion clause): Sand Veil and Snow Cloak give no evasion boost
+    // (they keep their weather-damage immunity, battle_end_turn.c).
     case ABILITY_TANGLED_FEET:
         if (gBattleMons[battlerDef].volatiles.confusionTimer)
             calc = (calc * 50) / 100; // 1.5 tangled feet loss

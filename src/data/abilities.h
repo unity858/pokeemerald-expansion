@@ -65,8 +65,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SAND_VEIL] =
     {
         .name = _("Sand Veil"),
-        .description = COMPOUND_STRING("Ups evasion in a sandstorm."),
-        .aiRating = 3,
+        // Hack (evasion clause): no evasion boost, only the sandstorm immunity.
+        .description = COMPOUND_STRING("Immune to sandstorm damage."),
+        .aiRating = 1,
         .breakable = TRUE,
     },
 
@@ -643,15 +644,9 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_SNOW_CLOAK] =
     {
         .name = _("Snow Cloak"),
-        .description = COMPOUND_STRING(
-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
-            "Boosts evasion in hail."),
-        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
-            "Boosts evasion in snow."),
-        #else
-            "Ups evasion in hail or snow."),
-        #endif
-        .aiRating = 3,
+        // Hack (evasion clause): no evasion boost, only the hail immunity.
+        .description = COMPOUND_STRING("Immune to hail damage."),
+        .aiRating = 1,
         .breakable = TRUE,
     },
 
