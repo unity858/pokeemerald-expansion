@@ -55,6 +55,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
 	setflag FLAG_SYS_POKENAV_GET
 	setflag FLAG_RECEIVED_POKENAV
 	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
+	call RustboroCity_DevonCorp_3F_EventScript_GiveTM
 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -149,6 +150,7 @@ RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:
 RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	lock
 	faceplayer
+	goto_if_unset FLAG_RECEIVED_MR_STONE_TM, RustboroCity_DevonCorp_3F_EventScript_RetryTM
 	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
 	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
 	msgbox RustboroCity_DevonCorp_3F_Text_CountingOnYou, MSGBOX_DEFAULT
@@ -167,6 +169,20 @@ RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
+	release
+	end
+
+@ Hack: TM73 Thunder Wave comes with the Letter and the POKeNAV. The cutscene
+@ goes on even if the bag is full; then Mr. Stone gives it when talked to.
+RustboroCity_DevonCorp_3F_EventScript_GiveTM::
+	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneTakeThisTM, MSGBOX_DEFAULT
+	giveitem ITEM_TM_THUNDER_WAVE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_MR_STONE_TM
+	return
+
+RustboroCity_DevonCorp_3F_EventScript_RetryTM::
+	call RustboroCity_DevonCorp_3F_EventScript_GiveTM
 	release
 	end
 
@@ -241,6 +257,10 @@ RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis:
 
 RustboroCity_DevonCorp_3F_Text_ReceivedPokenav:
 	.string "{PLAYER} received a POKéNAV.$"
+
+RustboroCity_DevonCorp_3F_Text_MrStoneTakeThisTM:
+	.string "MR. STONE: And this TM, too!\n"
+	.string "A great PRESIDENT is never stingy!$"
 
 RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp:
 	.string "MR. STONE: That device…\p"

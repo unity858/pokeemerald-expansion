@@ -4,6 +4,7 @@ SlateportCity_PokemonFanClub_MapScripts::
 SlateportCity_PokemonFanClub_EventScript_Chairman::
 	lock
 	faceplayer
+	goto_if_unset FLAG_RECEIVED_FAN_CLUB_TMS, SlateportCity_PokemonFanClub_EventScript_ChairmanGiveTMs
 	goto_if_unset FLAG_ENTERED_CONTEST, SlateportCity_PokemonFanClub_EventScript_ChairmanNotEnteredContest
 	call_if_unset FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN, SlateportCity_PokemonFanClub_EventScript_MeetChairman
 	switch VAR_SLATEPORT_FAN_CLUB_STATE
@@ -181,6 +182,27 @@ SlateportCity_PokemonFanClub_EventScript_ChairmanEnterContest::
 	release
 	end
 
+@ Hack: the Chairman gives TM27 Return and TM21 Frustration on the first talk
+@ (they used to come from his younger brother in Pacifidlog). Each TM is skipped
+@ if already owned, so a retry after a full bag gives only what's missing.
+SlateportCity_PokemonFanClub_EventScript_ChairmanGiveTMs::
+	call_if_unset FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN, SlateportCity_PokemonFanClub_EventScript_MeetChairman
+	msgbox SlateportCity_PokemonFanClub_Text_ChairmanTakeTheseTMs, MSGBOX_DEFAULT
+	checkitem ITEM_TM_RETURN
+	goto_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_ChairmanGiveFrustration
+	giveitem ITEM_TM_RETURN
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+SlateportCity_PokemonFanClub_EventScript_ChairmanGiveFrustration::
+	checkitem ITEM_TM_FRUSTRATION
+	goto_if_eq VAR_RESULT, TRUE, SlateportCity_PokemonFanClub_EventScript_ChairmanExplainTMs
+	giveitem ITEM_TM_FRUSTRATION
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+SlateportCity_PokemonFanClub_EventScript_ChairmanExplainTMs::
+	setflag FLAG_RECEIVED_FAN_CLUB_TMS
+	msgbox SlateportCity_PokemonFanClub_Text_ChairmanExplainTMs, MSGBOX_DEFAULT
+	release
+	end
+
 SlateportCity_PokemonFanClub_EventScript_MeetChairman::
 	msgbox SlateportCity_PokemonFanClub_Text_MeetChairman, MSGBOX_DEFAULT
 	setflag FLAG_MET_SLATEPORT_FANCLUB_CHAIRMAN
@@ -251,6 +273,20 @@ SlateportCity_PokemonFanClub_EventScript_Azumarill::
 	waitmoncry
 	release
 	end
+
+SlateportCity_PokemonFanClub_Text_ChairmanTakeTheseTMs:
+	.string "As the CHAIRMAN, I welcome every\n"
+	.string "fellow lover of POKéMON.\p"
+	.string "Here! Take these TMs as a token of\n"
+	.string "our FAN CLUB's friendship!$"
+
+SlateportCity_PokemonFanClub_Text_ChairmanExplainTMs:
+	.string "If a POKéMON likes you a lot, RETURN's\n"
+	.string "power is enhanced.\p"
+	.string "If it doesn't like you, FRUSTRATION's\n"
+	.string "power goes up.\p"
+	.string "Naturally, my POKéMON adore me.\n"
+	.string "Er-hem!$"
 
 SlateportCity_PokemonFanClub_Text_MeetChairman:
 	.string "Er-hem! I am the CHAIRMAN of the\n"

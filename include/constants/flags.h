@@ -67,9 +67,9 @@
 #define FLAG_IS_NEW_GAME_PLUS 0x2D // Set by NewGameInitData when the game was started with NEW GAME+ (src/new_game_plus.c); cleared with the other flags by a normal new game
 #define FLAG_MELOETTA_CONTEST_PENDING 0x2E // Set when a contest ends (ContestHall_EventScript_SetExitWarp), read and cleared on arriving in the Lilycove Contest Lobby: Meloetta may appear
 #define FLAG_RECEIVED_TM_WEATHER_BALL 0x2F // TM130 Weather Ball given by the Weather Institute scientist (with Castform)
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
+#define FLAG_RECEIVED_FAN_CLUB_TMS 0x30 // TM27 Return + TM21 Frustration given by the Slateport Fan Club Chairman
+#define FLAG_RECEIVED_STERN_TM 0x31 // TM03 Water Pulse given by Capt. Stern after the Oceanic Museum grunts
+#define FLAG_RECEIVED_MR_STONE_TM 0x32 // TM73 Thunder Wave given by Mr. Stone with the Letter and PokeNav
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag
 #define FLAG_UNUSED_0x034    0x34 // Unused Flag
 #define FLAG_UNUSED_0x035    0x35 // Unused Flag
@@ -1230,7 +1230,7 @@
 #define FLAG_ITEM_CAVE_OF_ORIGIN_1F_TM_POWER_GEM                    0x498
 #define FLAG_ITEM_NORTHWEST_TAIGA_TM_FROST_BREATH                   0x499
 #define FLAG_ITEM_ROUTE_119_TM_ACROBATICS                           0x49A
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
+#define FLAG_ITEM_MT_PYRE_EXTERIOR_TM_WILL_O_WISP                   0x49B
 #define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
 #define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
 #define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag

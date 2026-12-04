@@ -29,7 +29,6 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_THUNDER
 	.2byte ITEM_TM_BLIZZARD
 	.2byte ITEM_TM_HYPER_BEAM
-	.2byte ITEM_TM_ENERGY_BALL
 	.2byte ITEM_TM_BRUTAL_SWING
 	.2byte ITEM_TM_EMBARGO
 	.2byte ITEM_TM_PAYBACK

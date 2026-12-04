@@ -4,6 +4,7 @@ SlateportCity_OceanicMuseum_2F_MapScripts::
 SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	lock
 	faceplayer
+	goto_if_set FLAG_DELIVERED_DEVON_GOODS, SlateportCity_OceanicMuseum_2F_EventScript_SternRetryTM
 	msgbox SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts, MSGBOX_DEFAULT
 	closemessage
 	playbgm MUS_ENCOUNTER_AQUA, TRUE
@@ -68,6 +69,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs, MSGBOX_DEFAULT
 	setvar VAR_0x8004, ITEM_DEVON_PARTS
 	call Common_EventScript_PlayerHandedOverTheItem
+	call SlateportCity_OceanicMuseum_2F_EventScript_SternGiveTM
 	msgbox SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -76,6 +78,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	special HealPlayerParty
 	callnative UpdateFollowingPokemon
 	removeobject LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN
+	call_if_unset FLAG_RECEIVED_STERN_TM, SlateportCity_OceanicMuseum_2F_EventScript_SternStaysForTM
 	setflag FLAG_HIDE_ROUTE_110_TEAM_AQUA
 	call_if_eq VAR_REGISTER_BIRCH_STATE, 0, SlateportCity_OceanicMuseum_2F_EventScript_ReadyRegisterBirch
 	setflag FLAG_DELIVERED_DEVON_GOODS
@@ -83,6 +86,33 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
 	setflag FLAG_HIDE_RUSTBORO_CITY_DEVON_CORP_3F_EMPLOYEE
 	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1
 	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+@ Hack: TM03 Water Pulse from Capt. Stern after the grunts. The cutscene goes on
+@ even if the bag is full; then Stern stays in the museum (his hide flag is
+@ cleared again) and gives the TM when talked to.
+SlateportCity_OceanicMuseum_2F_EventScript_SternGiveTM::
+	msgbox SlateportCity_OceanicMuseum_2F_Text_SternTakeThisTM, MSGBOX_DEFAULT
+	giveitem ITEM_TM_WATER_PULSE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_STERN_TM
+	msgbox SlateportCity_OceanicMuseum_2F_Text_SternExplainWaterPulse, MSGBOX_DEFAULT
+	return
+
+SlateportCity_OceanicMuseum_2F_EventScript_SternStaysForTM::
+	clearflag FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_2F_CAPTAIN_STERN
+	return
+
+SlateportCity_OceanicMuseum_2F_EventScript_SternRetryTM::
+	call SlateportCity_OceanicMuseum_2F_EventScript_SternGiveTM
+	goto_if_unset FLAG_RECEIVED_STERN_TM, SlateportCity_OceanicMuseum_2F_EventScript_SternRetryEnd
+	msgbox SlateportCity_OceanicMuseum_2F_Text_SternOffToExpedition, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_OCEANIC_MUSEUM_2F_CAPT_STERN
+	fadescreen FADE_FROM_BLACK
+SlateportCity_OceanicMuseum_2F_EventScript_SternRetryEnd::
 	release
 	end
 
@@ -350,6 +380,19 @@ SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs:
 	.string "Thank you for saving us!\p"
 	.string "Oh, yes, I almost forgot that you\n"
 	.string "even brought the parts from DEVON!$"
+
+SlateportCity_OceanicMuseum_2F_Text_SternTakeThisTM:
+	.string "CAPT. STERN: Please, take this TM as\n"
+	.string "my thanks.$"
+
+SlateportCity_OceanicMuseum_2F_Text_SternExplainWaterPulse:
+	.string "That TM03 contains WATER PULSE.\p"
+	.string "It strikes with pulsing waves that\n"
+	.string "may leave the target confused.$"
+
+SlateportCity_OceanicMuseum_2F_Text_SternOffToExpedition:
+	.string "CAPT. STERN: Now I really must get\n"
+	.string "ready for our expedition!$"
 
 SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo:
 	.string "CAPT. STERN: Whoops!\n"
