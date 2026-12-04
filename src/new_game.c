@@ -321,6 +321,12 @@ static void EnableStartingFeatures(void)
 #if I_EXP_SHARE_ITEM >= GEN_6
     FlagSet(I_EXP_SHARE_FLAG);
 #endif
+
+    // Old Rod in the bag from the start. The Dewford fisherman who used to hand it out
+    // now gives Lure Balls instead (still tracked by FLAG_RECEIVED_OLD_ROD).
+    // Checked first so a New Game+ bag that kept its Old Rod doesn't get a second one.
+    if (!CheckBagHasItem(ITEM_OLD_ROD, 1))
+        AddBagItem(ITEM_OLD_ROD, 1);
 }
 
 static void ResetDexNav(void)

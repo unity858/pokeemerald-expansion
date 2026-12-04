@@ -82,9 +82,11 @@ DewfordTown_EventScript_OldRodFisherman::
 	goto_if_eq VAR_RESULT, NO, DewfordTown_EventScript_NotGettingItchToFish
 	end
 
+@ The player starts with the Old Rod (src/new_game.c), so this fisherman gives
+@ 10 Lure Balls instead. FLAG_RECEIVED_OLD_ROD now means "got the Lure Balls".
 DewfordTown_EventScript_GiveOldRod::
-	msgbox DewfordTown_Text_GiveYouOneOfMyRods, MSGBOX_DEFAULT
-	giveitem ITEM_OLD_ROD
+	msgbox DewfordTown_Text_GiveYouSomeLureBalls, MSGBOX_DEFAULT
+	giveitem ITEM_LURE_BALL, 10
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_OLD_ROD
 	msgbox DewfordTown_Text_ThrowInFishingAdvice, MSGBOX_DEFAULT
@@ -703,10 +705,13 @@ DewfordTown_Text_GettingItchToFish:
 	.string "This is a renowned fishing spot.\n"
 	.string "Are you getting the itch to fish?$"
 
-DewfordTown_Text_GiveYouOneOfMyRods:
+DewfordTown_Text_GiveYouSomeLureBalls:
 	.string "I hear you, and I like what\n"
 	.string "you're saying!\p"
-	.string "I'll give you one of my fishing RODS.$"
+	.string "You've already got a ROD, I see.\n"
+	.string "Then you'll want some of these!\p"
+	.string "LURE BALLS work great on POKéMON\n"
+	.string "you hook with a fishing ROD.$"
 
 DewfordTown_Text_ThrowInFishingAdvice:
 	.string "And, as an added bonus, I'll even throw\n"
