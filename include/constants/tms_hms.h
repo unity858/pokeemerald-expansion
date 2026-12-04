@@ -4,7 +4,7 @@
 // A TM's number is its position in FOREACH_TM: TM01-TM120 (R.O.W.E.),
 // TM121 Dive, TM122 Tera Blast, TM123 Rock Climb, TM124 Psychic Noise,
 // TM125 Alluring Voice, TM126 Hurricane, TM127 Cut, TM128 Strength,
-// TM129 Rock Smash.
+// TM129 Rock Smash, TM130 Weather Ball, TM131 Terrain Pulse, TM132 Throat Chop.
 #define FOREACH_TM(F) \
     F(FOCUS_PUNCH) \
     F(DRAGON_CLAW) \
@@ -134,7 +134,10 @@
     F(HURRICANE) \
     F(CUT) \
     F(STRENGTH) \
-    F(ROCK_SMASH)
+    F(ROCK_SMASH) \
+    F(WEATHER_BALL) \
+    F(TERRAIN_PULSE) \
+    F(THROAT_CHOP)
 
 // HMs are removed; field moves are usable based on learnsets (see field_move.c).
 #define FOREACH_HM(F)

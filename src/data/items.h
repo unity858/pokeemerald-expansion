@@ -14030,6 +14030,48 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_TMHM,
     },
 
+    [ITEM_TM_WEATHER_BALL] =
+    {
+        .name = ITEM_NAME("TM130"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "The move's type\n"
+            "and power change\n"
+            "with the weather."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_TERRAIN_PULSE] =
+    {
+        .name = ITEM_NAME("TM131"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "The move's type\n"
+            "and power change\n"
+            "with the terrain."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
+    [ITEM_TM_THROAT_CHOP] =
+    {
+        .name = ITEM_NAME("TM132"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "Chops the throat,\n"
+            "stopping sound\n"
+            "moves for 2 turns."),
+        .importance = I_REUSABLE_TMS,
+        .pocket = POCKET_TM_HM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_TMHM,
+    },
+
     [ITEM_HM01] = // HM removed; slot kept so item IDs don't shift
     {
         .name = gQuestionMarksItemName,
