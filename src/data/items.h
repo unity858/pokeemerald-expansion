@@ -8541,20 +8541,14 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Lax Incense"),
         .price = (I_PRICE >= GEN_7) ? 5000 : 9600,
-        .holdEffect = HOLD_EFFECT_EVASION_UP,
-    #if I_LAX_INCENSE_BOOST >= GEN_4
-        .holdEffectParam = 10,
+        // Hack (evasion clause): no effect in battle; still makes
+        // Wobbuffet eggs hatch as Wynaut (src/daycare.c).
+        .holdEffect = HOLD_EFFECT_NONE,
+        .holdEffectParam = 0,
         .description = COMPOUND_STRING(
-            "A held item that\n"
-            "cuts the\n"
-            "foe's accuracy."),
-    #else
-        .holdEffectParam = 5,
-        .description = COMPOUND_STRING(
-            "A hold item that\n"
-            "slightly cuts the\n"
-            "foe's accuracy."),
-    #endif
+            "An incense used\n"
+            "for breeding. No\n"
+            "effect in battle."),
         .pocket = POCKET_POWER_UP,
         .sortType = ITEM_TYPE_INCENSE,
         .type = ITEM_USE_BAG_MENU,
