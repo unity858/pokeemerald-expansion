@@ -9516,6 +9516,17 @@
       "border_filepath": "data/layouts/GraniteCave_DiancieRoom/border.bin",
       "blockdata_filepath": "data/layouts/GraniteCave_DiancieRoom/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE106_1",
+      "name": "Route106_1_Layout",
+      "width": 37,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Route106_1/border.bin",
+      "blockdata_filepath": "data/layouts/Route106_1/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

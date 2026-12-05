@@ -25,6 +25,11 @@
       "direction": "down"
     },
     {
+      "map": "MAP_ROUTE106_1",
+      "offset": 10,
+      "direction": "down"
+    },
+    {
       "map": "MAP_ROUTE137",
       "offset": -35,
       "direction": "right"
