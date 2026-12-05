@@ -29,7 +29,6 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_THUNDER
 	.2byte ITEM_TM_BLIZZARD
 	.2byte ITEM_TM_HYPER_BEAM
-	.2byte ITEM_TM_BRUTAL_SWING
 	.2byte ITEM_TM_EMBARGO
 	.2byte ITEM_TM_PAYBACK
 	.2byte ITEM_TM_GYRO_BALL
@@ -40,7 +39,6 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_DRAGON_TAIL
 	.2byte ITEM_TM_POISON_JAB
 	.2byte ITEM_TM_SLEEP_TALK
-	.2byte ITEM_TM_FLASH_CANNON
 	.2byte ITEM_TM_NATURE_POWER
 	.2byte ITEM_TM_DARK_PULSE
 	.2byte ITEM_TM_SLUDGE_WAVE
