@@ -78,6 +78,7 @@ MauvilleCity_Gym_EventScript_Wattson::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveTMs2
+	goto_if_unset FLAG_RECEIVED_LUCKY_EGG_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_GiveLuckyEggLate
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
 	release
@@ -99,6 +100,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	special MauvilleGymDeactivatePuzzle
 	special DrawWholeMapView
 	playse SE_UNLOCK
+	call MauvilleCity_Gym_EventScript_GiveLuckyEgg
 	call MauvilleCity_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
@@ -130,7 +132,26 @@ MauvilleCity_Gym_EventScript_ExplainTMs::
 	return
 
 MauvilleCity_Gym_EventScript_GiveTMs2::
+	call MauvilleCity_Gym_EventScript_GiveLuckyEgg
 	call MauvilleCity_Gym_EventScript_GiveTMs
+	release
+	end
+
+@ Hack: Lucky Egg, given before the TMs. Tracked by a flag rather than by ownership
+@ because it is a held item (it may be on a POKéMON or obtained elsewhere). Old saves
+@ that beat the leader before this was added get it when they talk to the leader again.
+MauvilleCity_Gym_EventScript_GiveLuckyEgg::
+	goto_if_set FLAG_RECEIVED_LUCKY_EGG_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_GiveLuckyEggEnd
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_LUCKY_EGG_MAUVILLE_GYM
+	msgbox MauvilleCity_Gym_Text_ExplainLuckyEgg, MSGBOX_DEFAULT
+MauvilleCity_Gym_EventScript_GiveLuckyEggEnd::
+	return
+
+MauvilleCity_Gym_EventScript_GiveLuckyEggLate::
+	msgbox MauvilleCity_Gym_Text_LuckyEggLate, MSGBOX_DEFAULT
+	call MauvilleCity_Gym_EventScript_GiveLuckyEgg
 	release
 	end
 
@@ -430,3 +451,15 @@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	.string "Come see me with two or more\n"
 	.string "POKéMON, all right?$"
 
+
+MauvilleCity_Gym_Text_ExplainLuckyEgg:
+	.string "Wahahahah! That LUCKY EGG is\n"
+	.string "charged with good fortune!\p"
+	.string "A POKéMON holding it earns more\n"
+	.string "EXP. Points from battles.\p"
+	.string "Your POKéMON will grow up\n"
+	.string "in a flash!$"
+
+MauvilleCity_Gym_Text_LuckyEggLate:
+	.string "Wahahahah! Oh, I nearly forgot…\n"
+	.string "Take this along, too!$"

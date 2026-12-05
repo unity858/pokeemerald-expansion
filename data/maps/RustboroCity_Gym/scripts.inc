@@ -6,6 +6,7 @@ RustboroCity_Gym_EventScript_Roxanne::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneRematch
 	goto_if_unset FLAG_RECEIVED_TM_ROCK_TOMB, RustboroCity_Gym_EventScript_GiveTMs2
+	goto_if_unset FLAG_RECEIVED_LUCKY_EGG_RUSTBORO_GYM, RustboroCity_Gym_EventScript_GiveLuckyEggLate
 	msgbox RustboroCity_Gym_Text_RoxannePostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -43,7 +44,26 @@ RustboroCity_Gym_EventScript_ExplainTMs::
 	return
 
 RustboroCity_Gym_EventScript_GiveTMs2::
+	call RustboroCity_Gym_EventScript_GiveLuckyEgg
 	call RustboroCity_Gym_EventScript_GiveTMs
+	release
+	end
+
+@ Hack: Lucky Egg, given before the TMs. Tracked by a flag rather than by ownership
+@ because it is a held item (it may be on a POKéMON or obtained elsewhere). Old saves
+@ that beat the leader before this was added get it when they talk to the leader again.
+RustboroCity_Gym_EventScript_GiveLuckyEgg::
+	goto_if_set FLAG_RECEIVED_LUCKY_EGG_RUSTBORO_GYM, RustboroCity_Gym_EventScript_GiveLuckyEggEnd
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_LUCKY_EGG_RUSTBORO_GYM
+	msgbox RustboroCity_Gym_Text_ExplainLuckyEgg, MSGBOX_DEFAULT
+RustboroCity_Gym_EventScript_GiveLuckyEggEnd::
+	return
+
+RustboroCity_Gym_EventScript_GiveLuckyEggLate::
+	msgbox RustboroCity_Gym_Text_LuckyEggLate, MSGBOX_DEFAULT
+	call RustboroCity_Gym_EventScript_GiveLuckyEgg
 	release
 	end
 
@@ -297,3 +317,15 @@ RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	.string "You only have one POKéMON with you?\p"
 	.string "Please return with at least one more\n"
 	.string "POKéMON.$"
+
+RustboroCity_Gym_Text_ExplainLuckyEgg:
+	.string "That LUCKY EGG is a little gift\n"
+	.string "from me.\p"
+	.string "A POKéMON holding it earns more\n"
+	.string "EXP. Points from battles.\p"
+	.string "Use it to help your POKéMON\n"
+	.string "grow even stronger!$"
+
+RustboroCity_Gym_Text_LuckyEggLate:
+	.string "Oh, I nearly forgot…\n"
+	.string "Please accept this, too.$"

@@ -137,6 +137,7 @@ DewfordTown_Gym_EventScript_Brawly::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveTMs2
+	goto_if_unset FLAG_RECEIVED_LUCKY_EGG_DEWFORD_GYM, DewfordTown_Gym_EventScript_GiveLuckyEggLate
 	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -153,6 +154,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 2
 	call Common_EventScript_SetGymTrainers
+	call DewfordTown_Gym_EventScript_GiveLuckyEgg
 	call DewfordTown_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
@@ -186,7 +188,26 @@ DewfordTown_Gym_EventScript_ExplainTMs::
 	return
 
 DewfordTown_Gym_EventScript_GiveTMs2::
+	call DewfordTown_Gym_EventScript_GiveLuckyEgg
 	call DewfordTown_Gym_EventScript_GiveTMs
+	release
+	end
+
+@ Hack: Lucky Egg, given before the TMs. Tracked by a flag rather than by ownership
+@ because it is a held item (it may be on a POKéMON or obtained elsewhere). Old saves
+@ that beat the leader before this was added get it when they talk to the leader again.
+DewfordTown_Gym_EventScript_GiveLuckyEgg::
+	goto_if_set FLAG_RECEIVED_LUCKY_EGG_DEWFORD_GYM, DewfordTown_Gym_EventScript_GiveLuckyEggEnd
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_LUCKY_EGG_DEWFORD_GYM
+	msgbox DewfordTown_Gym_Text_ExplainLuckyEgg, MSGBOX_DEFAULT
+DewfordTown_Gym_EventScript_GiveLuckyEggEnd::
+	return
+
+DewfordTown_Gym_EventScript_GiveLuckyEggLate::
+	msgbox DewfordTown_Gym_Text_LuckyEggLate, MSGBOX_DEFAULT
+	call DewfordTown_Gym_EventScript_GiveLuckyEgg
 	release
 	end
 
@@ -468,3 +489,15 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	.string "that can battle.\p"
 	.string "I'm sorry, but I'd like you to come back\n"
 	.string "with at least two POKéMON.$"
+
+DewfordTown_Gym_Text_ExplainLuckyEgg:
+	.string "That LUCKY EGG is a great training\n"
+	.string "partner!\p"
+	.string "A POKéMON holding it gets more\n"
+	.string "EXP. Points from every battle.\p"
+	.string "Train hard, ride the big wave,\n"
+	.string "and grow strong!$"
+
+DewfordTown_Gym_Text_LuckyEggLate:
+	.string "Whoa, hold on!\n"
+	.string "I've got something else for you!$"

@@ -58,6 +58,7 @@ MossdeepCity_Gym_EventScript_TateAndLiza::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaRematch
 	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveTMs2
+	goto_if_unset FLAG_RECEIVED_LUCKY_EGG_MOSSDEEP_GYM, MossdeepCity_Gym_EventScript_GiveLuckyEggLate
 	msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -82,6 +83,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	setvar VAR_MOSSDEEP_CITY_STATE, 1
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
 	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
+	call MossdeepCity_Gym_EventScript_GiveLuckyEgg
 	call MossdeepCity_Gym_EventScript_GiveTMs
 	closemessage
 	delay 30
@@ -112,7 +114,26 @@ MossdeepCity_Gym_EventScript_ExplainTMs::
 	return
 
 MossdeepCity_Gym_EventScript_GiveTMs2::
+	call MossdeepCity_Gym_EventScript_GiveLuckyEgg
 	call MossdeepCity_Gym_EventScript_GiveTMs
+	release
+	end
+
+@ Hack: Lucky Egg, given before the TMs. Tracked by a flag rather than by ownership
+@ because it is a held item (it may be on a POKéMON or obtained elsewhere). Old saves
+@ that beat the leader before this was added get it when they talk to the leader again.
+MossdeepCity_Gym_EventScript_GiveLuckyEgg::
+	goto_if_set FLAG_RECEIVED_LUCKY_EGG_MOSSDEEP_GYM, MossdeepCity_Gym_EventScript_GiveLuckyEggEnd
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_LUCKY_EGG_MOSSDEEP_GYM
+	msgbox MossdeepCity_Gym_Text_ExplainLuckyEgg, MSGBOX_DEFAULT
+MossdeepCity_Gym_EventScript_GiveLuckyEggEnd::
+	return
+
+MossdeepCity_Gym_EventScript_GiveLuckyEggLate::
+	msgbox MossdeepCity_Gym_Text_LuckyEggLate, MSGBOX_DEFAULT
+	call MossdeepCity_Gym_EventScript_GiveLuckyEgg
 	release
 	end
 
@@ -662,3 +683,15 @@ MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons:
 	.string "LIZA: You brought just one POKéMON!\p"
 	.string "TATE: We need you to bring at least…\n"
 	.string "LIZA: Two POKéMON when you come back.$"
+
+MossdeepCity_Gym_Text_ExplainLuckyEgg:
+	.string "TATE: That LUCKY EGG makes a\n"
+	.string "POKéMON holding it…\p"
+	.string "LIZA: …earn more EXP. Points\n"
+	.string "from battles.\p"
+	.string "TATE: We saw that you would…\n"
+	.string "LIZA: …put it to good use!$"
+
+MossdeepCity_Gym_Text_LuckyEggLate:
+	.string "TATE: Hehehe… We nearly forgot…\n"
+	.string "LIZA: …to give you this, too!$"

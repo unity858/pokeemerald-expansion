@@ -48,6 +48,7 @@ LavaridgeTown_Gym_1F_EventScript_Flannery::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_Gym_1F_EventScript_FlanneryRematch
 	goto_if_unset FLAG_RECEIVED_TM_OVERHEAT, LavaridgeTown_Gym_1F_EventScript_GiveTMs2
+	goto_if_unset FLAG_RECEIVED_LUCKY_EGG_LAVARIDGE_GYM, LavaridgeTown_Gym_1F_EventScript_GiveLuckyEggLate
 	msgbox LavaridgeTown_Gym_1F_Text_FlanneryPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -66,6 +67,7 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	call Common_EventScript_SetGymTrainers
 	setflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
 	setvar VAR_LAVARIDGE_TOWN_STATE, 1
+	call LavaridgeTown_Gym_1F_EventScript_GiveLuckyEgg
 	call LavaridgeTown_Gym_1F_EventScript_GiveTMs
 	closemessage
 	delay 30
@@ -96,7 +98,26 @@ LavaridgeTown_Gym_1F_EventScript_ExplainTMs::
 	return
 
 LavaridgeTown_Gym_1F_EventScript_GiveTMs2::
+	call LavaridgeTown_Gym_1F_EventScript_GiveLuckyEgg
 	call LavaridgeTown_Gym_1F_EventScript_GiveTMs
+	release
+	end
+
+@ Hack: Lucky Egg, given before the TMs. Tracked by a flag rather than by ownership
+@ because it is a held item (it may be on a POKéMON or obtained elsewhere). Old saves
+@ that beat the leader before this was added get it when they talk to the leader again.
+LavaridgeTown_Gym_1F_EventScript_GiveLuckyEgg::
+	goto_if_set FLAG_RECEIVED_LUCKY_EGG_LAVARIDGE_GYM, LavaridgeTown_Gym_1F_EventScript_GiveLuckyEggEnd
+	giveitem ITEM_LUCKY_EGG
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_LUCKY_EGG_LAVARIDGE_GYM
+	msgbox LavaridgeTown_Gym_1F_Text_ExplainLuckyEgg, MSGBOX_DEFAULT
+LavaridgeTown_Gym_1F_EventScript_GiveLuckyEggEnd::
+	return
+
+LavaridgeTown_Gym_1F_EventScript_GiveLuckyEggLate::
+	msgbox LavaridgeTown_Gym_1F_Text_LuckyEggLate, MSGBOX_DEFAULT
+	call LavaridgeTown_Gym_1F_EventScript_GiveLuckyEgg
 	release
 	end
 
@@ -406,3 +427,15 @@ LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
 	.string "that can battle?\p"
 	.string "I hate to say this, but when you come\n"
 	.string "see me, bring at least two POKéMON.$"
+
+LavaridgeTown_Gym_1F_Text_ExplainLuckyEgg:
+	.string "That LUCKY EGG… It's fresh from\n"
+	.string "the hot springs! Just kidding!\p"
+	.string "A POKéMON holding it earns more\n"
+	.string "EXP. Points from battles.\p"
+	.string "Let it help your team's passion\n"
+	.string "burn even hotter!$"
+
+LavaridgeTown_Gym_1F_Text_LuckyEggLate:
+	.string "Oh! I-I almost forgot!\n"
+	.string "Please take this, too!$"

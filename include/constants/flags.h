@@ -74,11 +74,11 @@
 #define FLAG_RECEIVED_CONTEST_HALL_BARD_TM 0x34 // TM125 Alluring Voice given by the bard in the Lilycove Contest Hall
 #define FLAG_RECEIVED_MAUVILLE_BULK_UP_TM 0x35 // TM08 Bulk Up given by the ex-Rollout tutor in Mauville City
 #define FLAG_RECEIVED_FORTREE_DREAM_EATER_TM 0x36 // TM85 Dream Eater given by the ex-Sleep Talk tutor in Fortree House 2
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
+#define FLAG_RECEIVED_LUCKY_EGG_RUSTBORO_GYM 0x37 // Lucky Egg given by Roxanne (gym reward)
+#define FLAG_RECEIVED_LUCKY_EGG_DEWFORD_GYM 0x38 // Lucky Egg given by Brawly (gym reward)
+#define FLAG_RECEIVED_LUCKY_EGG_MAUVILLE_GYM 0x39 // Lucky Egg given by Wattson (gym reward)
+#define FLAG_RECEIVED_LUCKY_EGG_LAVARIDGE_GYM 0x3A // Lucky Egg given by Flannery (gym reward)
+#define FLAG_RECEIVED_LUCKY_EGG_MOSSDEEP_GYM 0x3B // Lucky Egg given by Tate & Liza (gym reward)
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
