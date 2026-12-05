@@ -27,6 +27,11 @@ Moves listed in bannedMoves in src/data/pokemon/special_movesets.json are
 never teachable and never offered as tutor moves (they're also kept out of
 TMs, tutors and level-up/egg learnsets by hand).
 
+linkedTeachables in special_movesets.json: a species that can learn any move of
+a group gets every TM/tutor move of the group (e.g. Jump Kick <-> High Jump
+Kick). extraTeachables: hand-picked extra TM/tutor moves per species (exact
+species name). Both are mirrored in Custom mode by make_custom_learnsets.py.
+
 Moves listed in noTutorMoves (Flash, Cut, Strength, Rock Smash, and moves that
 are already TMs such as Thunder Wave or Substitute) are never put in
 gTutorMoves, so no tutor or Move Nurse offers them. They stay in teachable
@@ -143,6 +148,17 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
         for move, names in special_movesets.get("levelUpToTeachable", {}).items():
             if any(species_upper == n or species_upper.startswith(n + "_") for n in names) and move in tms + tutors:
                 repo_species_teachables = list(repo_species_teachables) + [move]
+        # linkedTeachables / extraTeachables (special_movesets.json): a species
+        # that can learn one move of a group by any method gets the whole group;
+        # extraTeachables adds hand-picked moves. Only TM/tutor moves count.
+        if teaching_type != "ALL_TEACHABLES":
+            wanted = set(repo_species_teachables)
+            learn_set = set(all_learnables.get(species_upper, [])) | wanted
+            for group in special_movesets.get("linkedTeachables", []):
+                if learn_set & set(group):
+                    wanted |= set(group)
+            wanted |= set(special_movesets.get("extraTeachables", {}).get(species_upper, []))
+            repo_species_teachables = [m for m in dict.fromkeys(tms + tutors) if m in wanted]
         repo_species_teachables = list(dict.fromkeys(repo_species_teachables))
         new += "\n".join([
             f"    {joinpat.join(chain(repo_species_teachables, ('MOVE_UNAVAILABLE',)))},",

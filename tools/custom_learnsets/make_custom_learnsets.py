@@ -74,6 +74,12 @@ data is used (NULL entry = official learnset).
     Kadabra, Alakazam, Volbeat, Morelull, Shiinotic): the move is removed from
     those species' level-up lists (and their forms') and made
     TM/tutor compatible instead, before rule 2.
+ 9. special_movesets.json: extraTeachables (both modes) and
+    customExtraTeachables (Custom only) add hand-picked TM/tutor moves to a
+    species (before rule 2, so evolutions inherit them); linkedTeachables
+    groups (e.g. Jump Kick / High Jump Kick): a species that learns one move
+    of a group by level-up, egg or teachable gets the group's TM/tutor moves
+    (after rule 2). Applied to fully official species too.
 """
 
 import argparse
@@ -783,11 +789,32 @@ def build(repo, rowe):
         learn |= set(repo.off_egg[repo.first_of_chain(s)])
         return learn & set(HM_MOVES)
 
+    # rule 9 (special_movesets.json): extraTeachables (both modes; Vanilla's
+    # copy is already in off_teach), customExtraTeachables (Custom only) and
+    # linkedTeachables groups.
+    with open("src/data/pokemon/special_movesets.json") as f:
+        sm = json.load(f)
+    extra_teach = collections.defaultdict(set)
+    for key in ("extraTeachables", "customExtraTeachables"):
+        for name, moves in sm.get(key, {}).items():
+            if "SPECIES_" + name not in repo.species_id:
+                die(f"{key}: unknown species {name}")
+            extra_teach["SPECIES_" + name] |= set(moves)
+    linked = [set(g) for g in sm.get("linkedTeachables", [])]
+
+    def link_teach(s, cur):
+        known = set(cur) | {m for _, m in lvl[s]} | set(egg[s]) | set(egg[repo.first_of_chain(s)])
+        for g in linked:
+            if known & g:
+                cur |= g & teach_universe
+
     def final(s):
         if s in teach:
             return teach[s]
         if s not in custom_any and s not in inherit_fb:
-            teach[s] = off_teach[s]
+            cur = set(off_teach[s]) | (extra_teach.get(s, set()) & teach_universe)
+            link_teach(s, cur)
+            teach[s] = cur
             src["tm"][s] = src["tutor"][s] = "official"
             return teach[s]
         if s in visiting:
@@ -816,6 +843,8 @@ def build(repo, rowe):
             cur.add(mv)
             added_hm[mv] += 1
             added_hm_list.append((s, mv))
+        # rule 9: extraTeachables / customExtraTeachables, before rule 2
+        cur |= extra_teach.get(s, set()) & teach_universe
         # rule 2
         p = teach_prevo(repo, s)
         if p is not None:
@@ -827,6 +856,8 @@ def build(repo, rowe):
                 kind = "TM" if mv in tm_set else "tutor"
                 added2[kind] += 1
                 added2_list.append((s, mv, p))
+        # rule 9: linkedTeachables
+        link_teach(s, cur)
         visiting.discard(s)
         teach[s] = cur
         return cur
@@ -847,8 +878,11 @@ def build(repo, rowe):
     stats["TM duplicates removed"] = dup_tm
     stats["tutor duplicates removed"] = dup_tutor
 
+    # fully official species whose teachables rule 9 changed (emitted like inherit_fb)
+    rule9_changed = {s for s in repo.order if s not in custom_any and s not in inherit_fb
+                     and teach[s] != off_teach[s]}
     fb_changed = sorted((s for s in inherit_fb if teach[s] != off_teach[s]), key=repo.species_id.get)
-    return dict(inherit_fb=inherit_fb, fb_changed=fb_changed, added_hm=added_hm,
+    return dict(rule9_changed=rule9_changed, inherit_fb=inherit_fb, fb_changed=fb_changed, added_hm=added_hm,
                 added_hm_list=added_hm_list, vanilla_hm=vanilla_hm, stats=stats, lvl=lvl, egg=egg, teach=teach, src=src, custom_tutors=custom_tutors,
                 tm_set=tm_set, tutor_class=tutor_class, not_in_rowe=not_in_rowe, added1=added1,
                 added1_list=added1_list, added2=added2, added2_list=added2_list, g2=g2,
@@ -878,7 +912,7 @@ def emit(repo, res, out_path, rowe_root):
     lvl_seen, teach_seen, egg_seen = {}, {}, {}
     sizes = collections.Counter()
     for s in repo.order:
-        if s not in res["custom_any"] and s not in res["inherit_fb"]:
+        if s not in res["custom_any"] and s not in res["inherit_fb"] and s not in res["rule9_changed"]:
             continue
         L = res["lvl"][s]
         if L != repo.off_lvl[s]:
@@ -992,7 +1026,7 @@ def verify(repo, res, out_path):
         if missing_hm:
             fails.append(f"HM superset: {s} misses {sorted(missing_hm)}")
         if s not in res["custom_any"]:
-            if s in L or s in E or (s in T and s not in res["inherit_fb"]):
+            if s in L or s in E or (s in T and s not in res["inherit_fb"] and s not in res["rule9_changed"]):
                 fails.append(f"{s} has no R.O.W.E. data but has Custom entries")
             if s not in res["inherit_fb"]:
                 continue
@@ -1018,6 +1052,19 @@ def verify(repo, res, out_path):
             fails.append(f"{s} teachable duplicate")
         if s in E and len(E[s]) != len(set(E[s])):
             fails.append(f"{s} egg duplicate")
+    # rule 9
+    with open("src/data/pokemon/special_movesets.json") as f:
+        sm = json.load(f)
+    for key in ("extraTeachables", "customExtraTeachables"):
+        for name, moves in sm.get(key, {}).items():
+            miss = set(moves) & universe - teach("SPECIES_" + name)
+            if miss:
+                fails.append(f"rule 9: {name} misses {key} {sorted(miss)}")
+    for g in map(set, sm.get("linkedTeachables", [])):
+        for s in repo.order:
+            known = teach(s) | {m for _, m in lvl(s)} | set(eggs(s)) | set(eggs(repo.first_of_chain(s)))
+            if known & g and not (g & universe) <= teach(s):
+                fails.append(f"rule 9: {s} learns one of {sorted(g)} but misses {sorted(g & universe - teach(s))}")
     if len(tutors) != len(set(tutors)):
         fails.append("gCustomTutorMoves duplicate")
     return fails, lvl, teach, eggs, L, T, E, tutors

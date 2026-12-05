@@ -72,11 +72,13 @@
       "MOVE_HEAL_BELL",
       "MOVE_HEAT_WAVE",
       "MOVE_HIGH_HORSEPOWER",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_HYDRO_CANNON",
       "MOVE_HYPER_VOICE",
       "MOVE_ICE_FANG",
       "MOVE_ICE_PUNCH",
       "MOVE_ICY_WIND",
+      "MOVE_JUMP_KICK",
       "MOVE_KNOCK_OFF",
       "MOVE_MAGIC_COAT",
       "MOVE_MEGA_KICK",
@@ -127,6 +129,27 @@
   "levelUpToTeachable":
     {
       "MOVE_FLASH": ["KADABRA", "ALAKAZAM", "VOLBEAT", "MORELULL", "SHIINOTIC"]
+    },
+  "_linkedTeachablesComment":
+    [
+      "linkedTeachables: groups of moves learned together. A species (or form) that can learn any",
+      "move of a group by any method (official learnables data, level-up, egg, teachable, and in",
+      "Custom mode its R.O.W.E. data) also gets every other move of the group as a teachable move,",
+      "in both data modes (make_teachables.py and make_custom_learnsets.py). List the pre-Gen VI",
+      "alias names too (e.g. MOVE_HI_JUMP_KICK), since the official learnables data uses them for",
+      "older games; only moves that are TMs or tutor moves are added.",
+      "extraTeachables: SPECIES name (without SPECIES_, exact match) -> moves made teachable in both",
+      "modes. customExtraTeachables: the same, Custom (R.O.W.E.) mode only."
+    ],
+  "linkedTeachables":
+    [
+      ["MOVE_JUMP_KICK", "MOVE_HIGH_JUMP_KICK", "MOVE_HI_JUMP_KICK"]
+    ],
+  "extraTeachables":
+    {
+    },
+  "customExtraTeachables":
+    {
     },
   "_bannedMovesComment":
     [
