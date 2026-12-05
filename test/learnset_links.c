@@ -69,3 +69,22 @@ TEST("Jump Kick and High Jump Kick learners can learn the other one as a teachab
     SetCustomMode(FALSE);
     EXPECT_EQ(failures, 0);
 }
+
+TEST("Rapidash, Galarian Rapidash and Cinderace can learn Jump Kick and High Jump Kick in both data modes")
+{
+    bool32 custom = FALSE;
+    enum Species species = SPECIES_NONE;
+
+    PARAMETRIZE { custom = FALSE; species = SPECIES_RAPIDASH; }
+    PARAMETRIZE { custom = FALSE; species = SPECIES_RAPIDASH_GALAR; }
+    PARAMETRIZE { custom = FALSE; species = SPECIES_CINDERACE; }
+#ifdef FLAG_CUSTOM_DATA_MODE
+    PARAMETRIZE { custom = TRUE; species = SPECIES_RAPIDASH; }
+    PARAMETRIZE { custom = TRUE; species = SPECIES_RAPIDASH_GALAR; }
+    PARAMETRIZE { custom = TRUE; species = SPECIES_CINDERACE; }
+#endif
+    SetCustomMode(custom);
+    EXPECT(CanLearnTeachableMove(species, MOVE_JUMP_KICK));
+    EXPECT(CanLearnTeachableMove(species, MOVE_HIGH_JUMP_KICK));
+    SetCustomMode(FALSE);
+}

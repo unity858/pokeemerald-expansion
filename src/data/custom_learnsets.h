@@ -61630,6 +61630,8 @@ static const u16 sCustomRapidashGalarTeachableLearnset[] = {
     MOVE_DRILL_RUN,
     MOVE_ENDURE,
     MOVE_HIGH_HORSEPOWER,
+    MOVE_HIGH_JUMP_KICK,
+    MOVE_JUMP_KICK,
     MOVE_SNORE,
     MOVE_SWIFT,
     MOVE_ZEN_HEADBUTT,
