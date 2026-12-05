@@ -88,3 +88,14 @@ TEST("Rapidash, Galarian Rapidash and Cinderace can learn Jump Kick and High Jum
     EXPECT(CanLearnTeachableMove(species, MOVE_HIGH_JUMP_KICK));
     SetCustomMode(FALSE);
 }
+
+#ifdef FLAG_CUSTOM_DATA_MODE
+TEST("Delphox can learn Thunderbolt, Ice Beam and Aura Sphere in Custom mode")
+{
+    SetCustomMode(TRUE);
+    EXPECT(CanLearnTeachableMove(SPECIES_DELPHOX, MOVE_THUNDERBOLT));
+    EXPECT(CanLearnTeachableMove(SPECIES_DELPHOX, MOVE_ICE_BEAM));
+    EXPECT(CanLearnTeachableMove(SPECIES_DELPHOX, MOVE_AURA_SPHERE));
+    SetCustomMode(FALSE);
+}
+#endif

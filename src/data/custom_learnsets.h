@@ -45213,6 +45213,7 @@ static const struct LevelUpMove sCustomDelphoxLevelUpLearnset[] = {
 
 static const u16 sCustomDelphoxTeachableLearnset[] = {
     MOVE_ATTRACT,
+    MOVE_AURA_SPHERE,
     MOVE_CALM_MIND,
     MOVE_CONFIDE,
     MOVE_CUT,
@@ -45227,6 +45228,7 @@ static const u16 sCustomDelphoxTeachableLearnset[] = {
     MOVE_GRASS_KNOT,
     MOVE_HIDDEN_POWER,
     MOVE_HYPER_BEAM,
+    MOVE_ICE_BEAM,
     MOVE_IRON_TAIL,
     MOVE_LIGHT_SCREEN,
     MOVE_MYSTICAL_FIRE,
@@ -45252,6 +45254,7 @@ static const u16 sCustomDelphoxTeachableLearnset[] = {
     MOVE_SUNNY_DAY,
     MOVE_TERA_BLAST,
     MOVE_THIEF,
+    MOVE_THUNDERBOLT,
     MOVE_TOXIC,
     MOVE_TRICK_ROOM,
     MOVE_WILL_O_WISP,

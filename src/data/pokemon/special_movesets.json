@@ -153,6 +153,7 @@
     },
   "customExtraTeachables":
     {
+      "DELPHOX": ["MOVE_THUNDERBOLT", "MOVE_ICE_BEAM", "MOVE_AURA_SPHERE"]
     },
   "_bannedMovesComment":
     [
