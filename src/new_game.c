@@ -327,6 +327,11 @@ static void EnableStartingFeatures(void)
     // Checked first so a New Game+ bag that kept its Old Rod doesn't get a second one.
     if (!CheckBagHasItem(ITEM_OLD_ROD, 1))
         AddBagItem(ITEM_OLD_ROD, 1);
+
+    // Escape Rope in the bag from the start. With I_KEY_ESCAPE_ROPE >= GEN_8 it is a
+    // reusable Key Item (not consumed on use), so one copy lasts the whole game.
+    if (!CheckBagHasItem(ITEM_ESCAPE_ROPE, 1))
+        AddBagItem(ITEM_ESCAPE_ROPE, 1);
 }
 
 static void ResetDexNav(void)
