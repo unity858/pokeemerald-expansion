@@ -50,7 +50,7 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_CHARIZARD] = { .abilities[1] = ABILITY_SOLAR_POWER }, // Slot 2: None->Solar Power
     [SPECIES_SQUIRTLE] = { .abilities[1] = ABILITY_RAIN_DISH }, // Slot 2: None->Rain Dish
     [SPECIES_WARTORTLE] = { .abilities[1] = ABILITY_RAIN_DISH }, // Slot 2: None->Rain Dish
-    [SPECIES_BLASTOISE] = { .abilities[1] = ABILITY_MEGA_LAUNCHER }, // Slot 2: None->Mega Launcher
+    [SPECIES_BLASTOISE] = { .abilities[1] = ABILITY_RAIN_DISH }, // Slot 2: None->Rain Dish (hack: = hidden ability; R.O.W.E. Mega Launcher)
     [SPECIES_CATERPIE] = { .abilities[1] = ABILITY_RUN_AWAY }, // Slot 2: None->Run Away
     [SPECIES_BUTTERFREE] = { .baseSpeed = 80, .baseSpAttack = 95, .abilities[1] = ABILITY_TINTED_LENS }, // Spe 70->80, SpA 90->95, Slot 2: None->Tinted Lens
     [SPECIES_BEEDRILL] = { .abilities[1] = ABILITY_ANGER_POINT }, // Slot 2: None->Anger Point
@@ -133,7 +133,7 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_MEGANIUM] = { .abilities[1] = ABILITY_TRIAGE, .abilities[2] = ABILITY_TRIAGE }, // Slot 2: None->Triage, Hidden: Leaf Guard->Triage
     [SPECIES_CYNDAQUIL] = { .abilities[1] = ABILITY_FLASH_FIRE }, // Slot 2: None->Flash Fire
     [SPECIES_QUILAVA] = { .abilities[1] = ABILITY_FLASH_FIRE }, // Slot 2: None->Flash Fire
-    [SPECIES_TYPHLOSION] = { .abilities[1] = ABILITY_FLASH_FIRE, .abilities[2] = ABILITY_FRISK }, // Slot 2: None->Flash Fire, Hidden: Flash Fire->Frisk
+    [SPECIES_TYPHLOSION] = { .abilities[1] = ABILITY_FRISK, .abilities[2] = ABILITY_FRISK }, // Slot 2: None->Frisk (hack: = hidden ability; R.O.W.E. Flash Fire), Hidden: Flash Fire->Frisk
     [SPECIES_TOTODILE] = { .abilities[1] = ABILITY_SHEER_FORCE }, // Slot 2: None->Sheer Force
     [SPECIES_CROCONAW] = { .abilities[1] = ABILITY_SHEER_FORCE }, // Slot 2: None->Sheer Force
     [SPECIES_FERALIGATR] = { .abilities[1] = ABILITY_SHEER_FORCE }, // Slot 2: None->Sheer Force
@@ -225,11 +225,14 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_SUICUNE] = { .abilities[1] = ABILITY_WATER_ABSORB }, // Slot 2: None->Water Absorb
     [SPECIES_TYRANITAR] = { .itemCommon = ITEM_SMOOTH_ROCK }, // Common None→Smooth Rock
     [SPECIES_TREECKO] = { .baseAttack = 65, .baseSpAttack = 45, .abilities[1] = ABILITY_UNBURDEN }, // Atk 45->65, SpA 65->45, Slot 2: None->Unburden
-    [SPECIES_GROVYLE] = { .abilities[1] = ABILITY_LIGHTNING_ROD, .types[1] = TYPE_DRAGON }, // Slot 2: None->Lightning Rod, Type2 Grass→Dragon
-    [SPECIES_SCEPTILE] = { .baseSpAttack = 110, .abilities[1] = ABILITY_LIGHTNING_ROD, .types[1] = TYPE_DRAGON }, // SpA 105->110, Slot 2: None->Lightning Rod, Type2 Grass→Dragon
-    [SPECIES_MUDKIP] = { .baseAttack = 75, .baseSpAttack = 45, .abilities[1] = ABILITY_SWIFT_SWIM }, // Atk 70->75, SpA 50->45, Slot 2: None->Swift Swim
-    [SPECIES_MARSHTOMP] = { .baseAttack = 90, .baseSpAttack = 55, .abilities[1] = ABILITY_SWIFT_SWIM }, // Atk 85->90, SpA 60->55, Slot 2: None->Swift Swim
-    [SPECIES_SWAMPERT] = { .baseAttack = 120, .baseSpeed = 70, .baseSpAttack = 65, .abilities[1] = ABILITY_SWIFT_SWIM }, // Atk 110->120, Spe 60->70, SpA 85->65, Slot 2: None->Swift Swim
+    [SPECIES_GROVYLE] = { .abilities[1] = ABILITY_UNBURDEN, .types[1] = TYPE_DRAGON }, // Slot 2: None->Unburden (hack: = hidden ability; R.O.W.E. Lightning Rod), Type2 Grass→Dragon
+    [SPECIES_SCEPTILE] = { .baseSpAttack = 110, .abilities[1] = ABILITY_UNBURDEN, .types[1] = TYPE_DRAGON }, // SpA 105->110, Slot 2: None->Unburden (hack: = hidden ability; R.O.W.E. Lightning Rod), Type2 Grass→Dragon
+    [SPECIES_TORCHIC] = { .abilities[1] = ABILITY_SPEED_BOOST }, // Slot 2: None->Speed Boost (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_COMBUSKEN] = { .abilities[1] = ABILITY_SPEED_BOOST }, // Slot 2: None->Speed Boost (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_BLAZIKEN] = { .abilities[1] = ABILITY_SPEED_BOOST }, // Slot 2: None->Speed Boost (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_MUDKIP] = { .baseAttack = 75, .baseSpAttack = 45, .abilities[1] = ABILITY_DAMP }, // Atk 70->75, SpA 50->45, Slot 2: None->Damp (hack: = hidden ability; R.O.W.E. Swift Swim)
+    [SPECIES_MARSHTOMP] = { .baseAttack = 90, .baseSpAttack = 55, .abilities[1] = ABILITY_DAMP }, // Atk 85->90, SpA 60->55, Slot 2: None->Damp (hack: = hidden ability; R.O.W.E. Swift Swim)
+    [SPECIES_SWAMPERT] = { .baseAttack = 120, .baseSpeed = 70, .baseSpAttack = 65, .abilities[1] = ABILITY_DAMP }, // Atk 110->120, Spe 60->70, SpA 85->65, Slot 2: None->Damp (hack: = hidden ability; R.O.W.E. Swift Swim)
     [SPECIES_SWAMPERT_MEGA] = { .baseAttack = 160, .baseSpAttack = 85 }, // Atk 150->160, SpA 95->85
     [SPECIES_POOCHYENA] = { .itemRare = ITEM_PECHA_BERRY }, // Rare None→Pecha Berry
     [SPECIES_MIGHTYENA] = { .baseAttack = 110, .itemRare = ITEM_PECHA_BERRY }, // Atk 90->110, Rare None→Pecha Berry
@@ -334,6 +337,9 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_CHIMCHAR] = { .abilities[1] = ABILITY_IRON_FIST }, // Slot 2: None->Iron Fist
     [SPECIES_MONFERNO] = { .abilities[1] = ABILITY_IRON_FIST }, // Slot 2: None->Iron Fist
     [SPECIES_INFERNAPE] = { .abilities[1] = ABILITY_IRON_FIST }, // Slot 2: None->Iron Fist
+    [SPECIES_PIPLUP] = { .abilities[1] = ABILITY_COMPETITIVE }, // Slot 2: None->Competitive (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_PRINPLUP] = { .abilities[1] = ABILITY_COMPETITIVE }, // Slot 2: None->Competitive (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_EMPOLEON] = { .abilities[1] = ABILITY_COMPETITIVE }, // Slot 2: None->Competitive (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
     [SPECIES_STARLY] = { .abilities[1] = ABILITY_RECKLESS, .itemRare = ITEM_YACHE_BERRY }, // Slot 2: None->Reckless, Rare None→Yache Berry
     [SPECIES_STARAVIA] = { .abilities[1] = ABILITY_RECKLESS, .itemRare = ITEM_YACHE_BERRY }, // Slot 2: None->Reckless, Rare None→Yache Berry
     [SPECIES_STARAPTOR] = { .abilities[1] = ABILITY_RECKLESS, .itemRare = ITEM_YACHE_BERRY }, // Slot 2: None->Reckless, Rare None→Yache Berry
@@ -461,6 +467,9 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_CRYOGONAL] = { .abilities[1] = ABILITY_SNOW_CLOAK, .abilities[2] = ABILITY_SLUSH_RUSH }, // Slot 2: None->Snow Cloak, Hidden: None->Slush Rush
     [SPECIES_STUNFISK] = { .itemRare = ITEM_YELLOW_SHARD }, // Rare Soft Sand→Yellow Shard
     [SPECIES_STUNFISK_GALAR] = { .abilities[0] = ABILITY_ROUGH_SKIN }, // Slot 1: Mimicry->Rough Skin
+    [SPECIES_TYPHLOSION_HISUI] = { .abilities[1] = ABILITY_FRISK }, // Slot 2: None->Frisk (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_SAMUROTT_HISUI] = { .abilities[1] = ABILITY_SHARPNESS }, // Slot 2: None->Sharpness (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_DECIDUEYE_HISUI] = { .abilities[1] = ABILITY_SCRAPPY }, // Slot 2: None->Scrappy (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
     [SPECIES_HEATMOR] = { .itemRare = ITEM_FLAME_ORB }, // Rare None→Flame Orb
     [SPECIES_DEINO] = { .abilities[2] = ABILITY_REGENERATOR }, // Hidden: None->Regenerator
     [SPECIES_ZWEILOUS] = { .abilities[2] = ABILITY_REGENERATOR }, // Hidden: None->Regenerator
@@ -472,12 +481,12 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_LANDORUS_INCARNATE] = { .baseSpAttack = 120, .abilities[1] = ABILITY_SHEER_FORCE }, // SpA 115->120, Slot 2: None->Sheer Force
     [SPECIES_KELDEO_ORDINARY] = { .abilities[0] = ABILITY_SHARPNESS }, // Slot 1: Justified->Sharpness
     [SPECIES_KELDEO_RESOLUTE] = { .abilities[0] = ABILITY_SHARPNESS }, // Slot 1: Justified->Sharpness
-    [SPECIES_CHESPIN] = { .abilities[1] = ABILITY_SHELL_ARMOR }, // Slot 2: None->Shell Armor
-    [SPECIES_QUILLADIN] = { .abilities[1] = ABILITY_SHELL_ARMOR }, // Slot 2: None->Shell Armor
-    [SPECIES_CHESNAUGHT] = { .abilities[1] = ABILITY_SHELL_ARMOR }, // Slot 2: None->Shell Armor
-    [SPECIES_FENNEKIN] = { .abilities[1] = ABILITY_MAGIC_GUARD }, // Slot 2: None->Magic Guard
-    [SPECIES_BRAIXEN] = { .abilities[1] = ABILITY_MAGIC_GUARD }, // Slot 2: None->Magic Guard
-    [SPECIES_DELPHOX] = { .abilities[1] = ABILITY_MAGIC_GUARD }, // Slot 2: None->Magic Guard
+    [SPECIES_CHESPIN] = { .abilities[1] = ABILITY_BULLETPROOF }, // Slot 2: None->Bulletproof (hack: = hidden ability; R.O.W.E. Shell Armor)
+    [SPECIES_QUILLADIN] = { .abilities[1] = ABILITY_BULLETPROOF }, // Slot 2: None->Bulletproof (hack: = hidden ability; R.O.W.E. Shell Armor)
+    [SPECIES_CHESNAUGHT] = { .abilities[1] = ABILITY_BULLETPROOF }, // Slot 2: None->Bulletproof (hack: = hidden ability; R.O.W.E. Shell Armor)
+    [SPECIES_FENNEKIN] = { .abilities[1] = ABILITY_MAGICIAN }, // Slot 2: None->Magician (hack: = hidden ability; R.O.W.E. Magic Guard)
+    [SPECIES_BRAIXEN] = { .abilities[1] = ABILITY_MAGICIAN }, // Slot 2: None->Magician (hack: = hidden ability; R.O.W.E. Magic Guard)
+    [SPECIES_DELPHOX] = { .abilities[1] = ABILITY_MAGICIAN }, // Slot 2: None->Magician (hack: = hidden ability; R.O.W.E. Magic Guard)
     [SPECIES_FROAKIE] = { .abilities[1] = ABILITY_PROTEAN }, // Slot 2: None->Protean
     [SPECIES_FROGADIER] = { .abilities[1] = ABILITY_PROTEAN }, // Slot 2: None->Protean
     [SPECIES_GRENINJA] = { .baseAttack = 100, .abilities[1] = ABILITY_PROTEAN }, // Atk 95->100, Slot 2: None->Protean
@@ -540,8 +549,19 @@ const struct SpeciesInfoOverride gCustomSpeciesInfo[NUM_SPECIES + 1] =
     [SPECIES_SILVALLY_DRAGON] = { .baseHP = 100, .baseAttack = 100, .baseDefense = 100, .baseSpeed = 100, .baseSpAttack = 100, .baseSpDefense = 100 }, // HP 95->100, Atk 95->100, Def 95->100, Spe 95->100, SpA 95->100, SpD 95->100
     [SPECIES_SILVALLY_DARK] = { .baseHP = 100, .baseAttack = 100, .baseDefense = 100, .baseSpeed = 100, .baseSpAttack = 100, .baseSpDefense = 100 }, // HP 95->100, Atk 95->100, Def 95->100, Spe 95->100, SpA 95->100, SpD 95->100
     [SPECIES_SILVALLY_FAIRY] = { .baseHP = 100, .baseAttack = 100, .baseDefense = 100, .baseSpeed = 100, .baseSpAttack = 100, .baseSpDefense = 100 }, // HP 95->100, Atk 95->100, Def 95->100, Spe 95->100, SpA 95->100, SpD 95->100
+    [SPECIES_SPRIGATITO] = { .abilities[1] = ABILITY_PROTEAN }, // Slot 2: None->Protean (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_FLORAGATO] = { .abilities[1] = ABILITY_PROTEAN }, // Slot 2: None->Protean (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_MEOWSCARADA] = { .abilities[1] = ABILITY_PROTEAN }, // Slot 2: None->Protean (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_FUECOCO] = { .abilities[1] = ABILITY_UNAWARE }, // Slot 2: None->Unaware (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_CROCALOR] = { .abilities[1] = ABILITY_UNAWARE }, // Slot 2: None->Unaware (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_SKELEDIRGE] = { .abilities[1] = ABILITY_UNAWARE }, // Slot 2: None->Unaware (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_QUAXLY] = { .abilities[1] = ABILITY_MOXIE }, // Slot 2: None->Moxie (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_QUAXWELL] = { .abilities[1] = ABILITY_MOXIE }, // Slot 2: None->Moxie (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_QUAQUAVAL] = { .abilities[1] = ABILITY_MOXIE }, // Slot 2: None->Moxie (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
     [SPECIES_TOGEDEMARU] = { .abilities[2] = ABILITY_ELECTRIC_SURGE }, // Hidden: Sturdy->Electric Surge
     [SPECIES_ZERAORA] = { .abilities[1] = ABILITY_IRON_FIST }, // Slot 2: None->Iron Fist
+    [SPECIES_GROOKEY] = { .abilities[1] = ABILITY_GRASSY_SURGE }, // Slot 2: None->Grassy Surge (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
+    [SPECIES_THWACKEY] = { .abilities[1] = ABILITY_GRASSY_SURGE }, // Slot 2: None->Grassy Surge (this hack's own edit, not from R.O.W.E.: starter slot 2 = hidden ability)
     [SPECIES_RILLABOOM] = { .abilities[1] = ABILITY_GRASSY_SURGE }, // Slot 2: None->Grassy Surge
     [SPECIES_SCORBUNNY] = { .abilities[1] = ABILITY_LIBERO }, // Slot 2: None->Libero
     [SPECIES_RABOOT] = { .abilities[1] = ABILITY_LIBERO }, // Slot 2: None->Libero
