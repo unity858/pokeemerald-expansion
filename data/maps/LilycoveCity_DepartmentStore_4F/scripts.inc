@@ -29,11 +29,10 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_THUNDER
 	.2byte ITEM_TM_BLIZZARD
 	.2byte ITEM_TM_HYPER_BEAM
-	.2byte ITEM_TM_EMBARGO
 	.2byte ITEM_TM_PAYBACK
+	.2byte ITEM_TM_GIGA_IMPACT
 	.2byte ITEM_TM_GYRO_BALL
 	.2byte ITEM_TM_SWORDS_DANCE
-	.2byte ITEM_TM_BULLDOZE
 	.2byte ITEM_TM_THROAT_CHOP
 	.2byte ITEM_TM_X_SCISSOR
 	.2byte ITEM_TM_DRAGON_TAIL
@@ -49,7 +48,6 @@ LilycoveCity_DepartmentStore_4F_Pokemart_AttackTMs:
 	.2byte ITEM_TM_POLLEN_PUFF
 	.2byte ITEM_TM_NASTY_PLOT
 	.2byte ITEM_TM_BUG_BUZZ
-	.2byte ITEM_TM_DRAGON_DANCE
 	.2byte ITEM_TM_TRI_ATTACK
 	pokemartlistend
 
