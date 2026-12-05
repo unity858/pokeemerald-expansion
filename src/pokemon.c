@@ -3280,6 +3280,28 @@ enum Ability GetSpeciesAbility(enum Species species, u8 slot)
     return gSpeciesInfo[species].abilities[slot];
 }
 
+// Ability description. gAbilitiesInfo holds the Vanilla text; abilities that
+// behave differently in Custom data mode get their Custom text here.
+const u8 *GetAbilityDescription(enum Ability ability)
+{
+    if (IsCustomDataMode())
+    {
+        switch (ability)
+        {
+        // Custom mode adds a 1.2x boost above 1/3 HP (battle_util.c); 1.5x at low HP as in Vanilla.
+        case ABILITY_OVERGROW:
+            return COMPOUND_STRING("Ups Grass moves, more at low HP.");
+        case ABILITY_BLAZE:
+            return COMPOUND_STRING("Ups Fire moves, more at low HP.");
+        case ABILITY_TORRENT:
+            return COMPOUND_STRING("Ups Water moves, more at low HP.");
+        default:
+            break;
+        }
+    }
+    return gAbilitiesInfo[ability].description;
+}
+
 // Base stat accessor with the Custom data mode override (custom_species_info.h).
 #define GET_SPECIES_BASE_STAT_WITH_CUSTOM(species, field)                                  \
 ({                                                                                         \
