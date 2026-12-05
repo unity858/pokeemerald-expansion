@@ -285,6 +285,8 @@ MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieTabitha::
 	turnobject LOCALID_SPACE_CENTER_2F_RICH_BOY, DIR_NORTH
 	call MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayer
 	fadescreen FADE_FROM_BLACK
+	msgbox MossdeepCity_SpaceCenter_2F_Text_StevenTakeThisTM, MSGBOX_DEFAULT
+	call MossdeepCity_SpaceCenter_2F_EventScript_StevenGiveTM
 	msgbox MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -304,6 +306,15 @@ MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieTabitha::
 	releaseall
 #endif
 	end
+
+@ Hack: Steven gives TM91 Flash Cannon right after the multi battle. If the bag
+@ is full, he gives it at his house with TM121 Dive (MossdeepCity_StevensHouse).
+MossdeepCity_SpaceCenter_2F_EventScript_StevenGiveTM::
+	giveitem ITEM_TM_FLASH_CANNON
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_STEVEN_SPACE_CENTER_TM
+	msgbox MossdeepCity_SpaceCenter_2F_Text_StevenExplainFlashCannon, MSGBOX_DEFAULT
+	return
 
 MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayer::
 	switch VAR_FACING
@@ -479,11 +490,23 @@ MossdeepCity_SpaceCenter_2F_Text_MaxieWeWillGiveUp:
 	.string "There appear to be more important\n"
 	.string "matters that I must examine…$"
 
-MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome:
+MossdeepCity_SpaceCenter_2F_Text_StevenTakeThisTM:
 	.string "STEVEN: Whew, that was too tense.\n"
 	.string "{PLAYER}{KUN}, thank you.\p"
-	.string "I have something to give you as\n"
-	.string "thanks for your support.\p"
+	.string "We make a good team, you and I.\n"
+	.string "Please, take this TM as a token of\l"
+	.string "my gratitude.$"
+
+MossdeepCity_SpaceCenter_2F_Text_StevenExplainFlashCannon:
+	.string "STEVEN: That TM contains FLASH\n"
+	.string "CANNON, a STEEL-type move.\p"
+	.string "It fires off a burst of light that\n"
+	.string "may lower the target's SP. DEF.\p"
+	.string "It's one of my favorites, you know.$"
+
+MossdeepCity_SpaceCenter_2F_Text_StevenThankYouComeSeeMeAtHome:
+	.string "STEVEN: I have something else to give\n"
+	.string "you for your support.\p"
 	.string "Please come see me at home\n"
 	.string "after this.\p"
 	.string "Oh, yes, I don't live in RUSTBORO CITY.\n"

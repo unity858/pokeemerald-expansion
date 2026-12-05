@@ -21,6 +21,24 @@ LilycoveCity_ContestHall_EventScript_Sailor::
 	msgbox LilycoveCity_ContestHall_Text_IsntThisPlaceHumongous, MSGBOX_NPC
 	end
 
+@ Hack: a wandering bard gives TM125 Alluring Voice once.
+LilycoveCity_ContestHall_EventScript_Bard::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_CONTEST_HALL_BARD_TM, LilycoveCity_ContestHall_EventScript_BardReceivedTM
+	msgbox LilycoveCity_ContestHall_Text_BardTakeThisTM, MSGBOX_DEFAULT
+	giveitem ITEM_TM_ALLURING_VOICE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_CONTEST_HALL_BARD_TM
+	msgbox LilycoveCity_ContestHall_Text_BardExplainAlluringVoice, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_ContestHall_EventScript_BardReceivedTM::
+	msgbox LilycoveCity_ContestHall_Text_BardExplainAlluringVoice, MSGBOX_DEFAULT
+	release
+	end
+
 LilycoveCity_ContestHall_EventScript_SmartContestMC::
 	lock
 	faceplayer
@@ -511,3 +529,18 @@ LilycoveCity_ContestHall_Text_SmartContestStage:
 	.string "SMARTNESS CONTEST STAGE\n"
 	.string "BE IMPRESSED BY SMART POKéMON!$"
 
+LilycoveCity_ContestHall_Text_BardTakeThisTM:
+	.string "Oh, the lights! The crowds! The cheers!\n"
+	.string "This hall makes my heart want to sing!\p"
+	.string "La-la-laaa… A song is meant to be\n"
+	.string "shared, you know.\p"
+	.string "So here, take this TM, and let your\n"
+	.string "POKéMON sing along with me!$"
+
+LilycoveCity_ContestHall_Text_BardExplainAlluringVoice:
+	.string "TM125 holds ALLURING VOICE.\p"
+	.string "It's a sweet FAIRY-type song. If the\n"
+	.string "foe's stats went up that turn, it\l"
+	.string "leaves the foe confused, too!\p"
+	.string "Sing it on stage, and the whole\n"
+	.string "audience will swoon. La-la-laaa…$"

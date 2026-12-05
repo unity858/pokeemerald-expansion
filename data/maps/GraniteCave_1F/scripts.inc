@@ -1,18 +1,22 @@
 GraniteCave_1F_MapScripts::
 	.byte 0
 
+@ Hack: the hiker gives TM31 Brick Break (he gave HM05 Flash in vanilla, then only
+@ advice). The flag keeps its vanilla name FLAG_RECEIVED_HM_FLASH.
 GraniteCave_1F_EventScript_Hiker::
 	lock
 	faceplayer
-	goto_if_set FLAG_RECEIVED_HM_FLASH, GraniteCave_1F_EventScript_ReceivedFlash
+	goto_if_set FLAG_RECEIVED_HM_FLASH, GraniteCave_1F_EventScript_ReceivedBrickBreak
 	msgbox GraniteCave_1F_Text_GetsDarkAheadHereYouGo, MSGBOX_DEFAULT
+	giveitem ITEM_TM_BRICK_BREAK
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_HM_FLASH
-	msgbox GraniteCave_1F_Text_ExplainFlash, MSGBOX_DEFAULT
+	msgbox GraniteCave_1F_Text_ExplainBrickBreak, MSGBOX_DEFAULT
 	release
 	end
 
-GraniteCave_1F_EventScript_ReceivedFlash::
-	msgbox GraniteCave_1F_Text_ExplainFlash, MSGBOX_DEFAULT
+GraniteCave_1F_EventScript_ReceivedBrickBreak::
+	msgbox GraniteCave_1F_Text_ExplainBrickBreak, MSGBOX_DEFAULT
 	release
 	end
 
@@ -26,13 +30,14 @@ GraniteCave_1F_Text_GetsDarkAheadHereYouGo:
 	.string "to be all right, but…\p"
 	.string "Well, for us HIKERS, helping out those\n"
 	.string "that we meet is our motto.\p"
-	.string "Let me pass on some advice to you.$"
+	.string "Here, take this TM with you.$"
 
-GraniteCave_1F_Text_ExplainFlash:
-	.string "If one of your POKéMON can learn\n"
-	.string "FLASH, have it use FLASH.\p"
-	.string "It lights up even the inky darkness\n"
-	.string "of caves.\p"
-	.string "But, to use it, you need the GYM BADGE\n"
-	.string "from DEWFORD's POKéMON GYM.$"
-
+GraniteCave_1F_Text_ExplainBrickBreak:
+	.string "TM31 contains BRICK BREAK.\p"
+	.string "This cave is full of ROCK-type\n"
+	.string "POKéMON like GEODUDE and ONIX.\p"
+	.string "A FIGHTING-type move like BRICK BREAK\n"
+	.string "works really well against them!\p"
+	.string "And if the dark gets to you, a POKéMON\n"
+	.string "that can learn FLASH can light it up.\l"
+	.string "You need DEWFORD's GYM BADGE, though.$"

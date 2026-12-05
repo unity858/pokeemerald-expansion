@@ -41,6 +41,7 @@ MossdeepCity_StevensHouse_EventScript_StevenGivesDive::
 	setflag FLAG_RECEIVED_HM_DIVE
 	setflag FLAG_OMIT_DIVE_FROM_STEVEN_LETTER
 	msgbox MossdeepCity_StevensHouse_Text_ExplainDive, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_STEVEN_SPACE_CENTER_TM, MossdeepCity_StevensHouse_EventScript_GiveFlashCannon
 	closemessage
 	delay 20
 	applymovement LOCALID_STEVENS_HOUSE_STEVEN, MossdeepCity_StevensHouse_Movement_StevenReturn
@@ -50,6 +51,14 @@ MossdeepCity_StevensHouse_EventScript_StevenGivesDive::
 	setvar VAR_STEVENS_HOUSE_STATE, 2
 	releaseall
 	end
+
+@ Hack: fallback for TM91 Flash Cannon if the bag was full at the Space Center.
+MossdeepCity_StevensHouse_EventScript_GiveFlashCannon::
+	msgbox MossdeepCity_StevensHouse_Text_DontForgetThisTM, MSGBOX_DEFAULT
+	giveitem ITEM_TM_FLASH_CANNON
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
+	setflag FLAG_RECEIVED_STEVEN_SPACE_CENTER_TM
+	return
 
 MossdeepCity_StevensHouse_Movement_StevenApproachPlayer:
 	walk_left
@@ -206,3 +215,6 @@ MossdeepCity_StevensHouse_Text_CollectionOfRareRocks:
 	.string "It's a collection of rare rocks and\n"
 	.string "stones assembled by STEVEN.$"
 
+MossdeepCity_StevensHouse_Text_DontForgetThisTM:
+	.string "Oh, and the TM I wanted to give you\n"
+	.string "at the SPACE CENTER. Here you go.$"
