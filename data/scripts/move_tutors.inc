@@ -5,10 +5,24 @@ SlateportCity_PokemonFanClub_EventScript_SwaggerTutor::
 
 @ Former overworld move tutors. Their moves are taught by the Move Nurse in every
 @ POKéMON CENTER now (extraTutors in src/data/pokemon/special_movesets.json), so each
-@ NPC only points there. Sleep Talk and Substitute are TM-only (noTutorMoves), so those
-@ two point to the TMs sold at the LILYCOVE DEPARTMENT STORE (4F) instead.
+@ NPC only points there. Substitute is TM-only (noTutorMoves), so that NPC points
+@ to the TM sold at the LILYCOVE DEPARTMENT STORE (4F) instead. The ex-Rollout tutor
+@ (Mauville) gives TM08 Bulk Up and the ex-Sleep Talk tutor (Fortree) gives TM85
+@ Dream Eater, once each.
 MauvilleCity_EventScript_RolloutTutor::
-	msgbox MoveTutor_Text_NurseTeachesRollout, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_MAUVILLE_BULK_UP_TM, MauvilleCity_EventScript_BulkUpGiven
+	msgbox MoveTutor_Text_BulkUpGive, MSGBOX_DEFAULT
+	giveitem ITEM_TM_BULK_UP
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_MAUVILLE_BULK_UP_TM
+	goto MauvilleCity_EventScript_BulkUpGiven
+	end
+
+MauvilleCity_EventScript_BulkUpGiven::
+	msgbox MoveTutor_Text_BulkUpGiven, MSGBOX_DEFAULT
+	release
 	end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor::
@@ -24,7 +38,19 @@ FallarborTown_Mart_EventScript_MetronomeTutor::
 	end
 
 FortreeCity_House2_EventScript_SleepTalkTutor::
-	msgbox MoveTutor_Text_SleepTalkTM, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_FORTREE_DREAM_EATER_TM, FortreeCity_House2_EventScript_DreamEaterGiven
+	msgbox MoveTutor_Text_DreamEaterGive, MSGBOX_DEFAULT
+	giveitem ITEM_TM_DREAM_EATER
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_RECEIVED_FORTREE_DREAM_EATER_TM
+	goto FortreeCity_House2_EventScript_DreamEaterGiven
+	end
+
+FortreeCity_House2_EventScript_DreamEaterGiven::
+	msgbox MoveTutor_Text_DreamEaterGiven, MSGBOX_DEFAULT
+	release
 	end
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor::

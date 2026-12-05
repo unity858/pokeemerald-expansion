@@ -2,7 +2,6 @@ MauvilleCity_GameCorner_MapScripts::
 	.byte 0
 
 	@ Game Corner prices
-	.set TM_SCORCHING_SANDS_COINS, 1500
 	.set TM_PSYCHIC_COINS, 3500
 	.set TM_FLAMETHROWER_COINS, 4000
 	.set TM_PSYSHOCK_COINS, 3500
@@ -236,41 +235,34 @@ MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize::
 MauvilleCity_GameCorner_EventScript_ChooseTMPrize::
 	multichoice 12, 0, MULTI_GAME_CORNER_TMS, FALSE
 	switch VAR_RESULT
-	case 0, MauvilleCity_GameCorner_EventScript_TMDoubleTeam
-	case 1, MauvilleCity_GameCorner_EventScript_TMPsychic
-	case 2, MauvilleCity_GameCorner_EventScript_TMFlamethrower
-	case 3, MauvilleCity_GameCorner_EventScript_TMPsyshock
-	case 4, MauvilleCity_GameCorner_EventScript_TMAuraSphere
-	case 5, MauvilleCity_GameCorner_EventScript_CancelTMSelect
+	case 0, MauvilleCity_GameCorner_EventScript_TMPsychic
+	case 1, MauvilleCity_GameCorner_EventScript_TMFlamethrower
+	case 2, MauvilleCity_GameCorner_EventScript_TMPsyshock
+	case 3, MauvilleCity_GameCorner_EventScript_TMAuraSphere
+	case 4, MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	goto MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	end
 
-MauvilleCity_GameCorner_EventScript_TMDoubleTeam::
-	setvar VAR_TEMP_1, 1
-	bufferitemname STR_VAR_1, ITEM_TM_SCORCHING_SANDS
-	setvar VAR_0x8004, ITEM_TM_SCORCHING_SANDS
-	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
-
 MauvilleCity_GameCorner_EventScript_TMPsychic::
-	setvar VAR_TEMP_1, 2
+	setvar VAR_TEMP_1, 1
 	bufferitemname STR_VAR_1, ITEM_TM_PSYCHIC
 	setvar VAR_0x8004, ITEM_TM_PSYCHIC
 	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
 
 MauvilleCity_GameCorner_EventScript_TMFlamethrower::
-	setvar VAR_TEMP_1, 3
+	setvar VAR_TEMP_1, 2
 	bufferitemname STR_VAR_1, ITEM_TM_FLAMETHROWER
 	setvar VAR_0x8004, ITEM_TM_FLAMETHROWER
 	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
 
 MauvilleCity_GameCorner_EventScript_TMPsyshock::
-	setvar VAR_TEMP_1, 4
+	setvar VAR_TEMP_1, 3
 	bufferitemname STR_VAR_1, ITEM_TM_PSYSHOCK
 	setvar VAR_0x8004, ITEM_TM_PSYSHOCK
 	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
 
 MauvilleCity_GameCorner_EventScript_TMAuraSphere::
-	setvar VAR_TEMP_1, 5
+	setvar VAR_TEMP_1, 4
 	bufferitemname STR_VAR_1, ITEM_TM_AURA_SPHERE
 	setvar VAR_0x8004, ITEM_TM_AURA_SPHERE
 	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
@@ -280,24 +272,10 @@ MauvilleCity_GameCorner_EventScript_ConfirmTMPrize::
 	msgbox MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	switch VAR_TEMP_1
-	case 1, MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam
-	case 2, MauvilleCity_GameCorner_EventScript_BuyTMPsychic
-	case 3, MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower
-	case 4, MauvilleCity_GameCorner_EventScript_BuyTMPsyshock
-	case 5, MauvilleCity_GameCorner_EventScript_BuyTMAuraSphere
-	end
-
-MauvilleCity_GameCorner_EventScript_BuyTMDoubleTeam::
-	checkcoins VAR_TEMP_2
-	goto_if_lt VAR_TEMP_2, TM_SCORCHING_SANDS_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForTM
-	checkitemspace ITEM_TM_SCORCHING_SANDS
-	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForTM
-	removecoins TM_SCORCHING_SANDS_COINS
-	additem ITEM_TM_SCORCHING_SANDS
-	updatecoinsbox
-	playse SE_SHOP
-	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
-	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseTMPrize
+	case 1, MauvilleCity_GameCorner_EventScript_BuyTMPsychic
+	case 2, MauvilleCity_GameCorner_EventScript_BuyTMFlamethrower
+	case 3, MauvilleCity_GameCorner_EventScript_BuyTMPsyshock
+	case 4, MauvilleCity_GameCorner_EventScript_BuyTMAuraSphere
 	end
 
 MauvilleCity_GameCorner_EventScript_BuyTMPsychic::

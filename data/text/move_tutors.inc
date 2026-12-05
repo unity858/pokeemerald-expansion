@@ -11,9 +11,24 @@ MoveTutor_Text_SwaggerTeach:
 	.string "That took the swagger out of my step.\n"
 	.string "I'll just praise my POKéMON now.$"
 
-MoveTutor_Text_NurseTeachesRollout:
-	.string "Did you know that the POKéMON\n"
-	.string "CENTER nurse teaches ROLLOUT?$"
+MoveTutor_Text_BulkUpGive:
+	.string "I used to love rolling around in the\n"
+	.string "grass. Rolling made me so happy!\p"
+	.string "But lately I've been building\n"
+	.string "muscle instead. Push-ups, squats,\l"
+	.string "the works!\p"
+	.string "When you BULK UP, your ATTACK and\n"
+	.string "DEFENSE both go up.\l"
+	.string "Ehehe, how great is that?\p"
+	.string "Come on, your POKéMON should bulk up\n"
+	.string "with me! Take this!$"
+
+MoveTutor_Text_BulkUpGiven:
+	.string "BULK UP raises a POKéMON's ATTACK\n"
+	.string "and DEFENSE at the same time.\p"
+	.string "Use it a few times and your POKéMON\n"
+	.string "will be as solid as me!\p"
+	.string "Ehehe, come on, let's work out!$"
 
 MoveTutor_Text_NurseTeachesFuryCutter:
 	.string "Did you know that the POKéMON\n"
@@ -35,10 +50,25 @@ MoveTutor_Text_NurseTeachesDoubleEdge:
 	.string "Did you know that the POKéMON\n"
 	.string "CENTER nurse teaches DOUBLE-EDGE?$"
 
-MoveTutor_Text_SleepTalkTM:
-	.string "Did you know that the LILYCOVE\n"
-	.string "DEPARTMENT STORE sells a TM\l"
-	.string "for SLEEP TALK?$"
+MoveTutor_Text_DreamEaterGive:
+	.string "Humph! My wife relies on HIDDEN\n"
+	.string "POWER to stay awake.\p"
+	.string "She should just take a nap like I do,\n"
+	.string "and have sweet dreams.\p"
+	.string "Speaking of dreams, some POKéMON\n"
+	.string "feed on the dreams of a sleeping\l"
+	.string "foe.\p"
+	.string "That move is DREAM EATER.\n"
+	.string "Here, take this TM, child.$"
+
+MoveTutor_Text_DreamEaterGiven:
+	.string "DREAM EATER only works on a\n"
+	.string "sleeping target, but it restores HP\l"
+	.string "as it hits.\p"
+	.string "Put the foe to sleep first.\p"
+	.string "I've never once gotten my wife's\n"
+	.string "coin trick right. Maybe I'll get it\l"
+	.string "right in my dreams…$"
 
 MoveTutor_Text_SubstituteTM:
 	.string "Did you know that they sell a TM\n"

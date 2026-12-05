@@ -72,8 +72,8 @@
 #define FLAG_RECEIVED_MR_STONE_TM 0x32 // TM73 Thunder Wave given by Mr. Stone with the Letter and PokeNav
 #define FLAG_RECEIVED_STEVEN_SPACE_CENTER_TM 0x33 // TM91 Flash Cannon given by Steven after the Space Center multi battle
 #define FLAG_RECEIVED_CONTEST_HALL_BARD_TM 0x34 // TM125 Alluring Voice given by the bard in the Lilycove Contest Hall
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
+#define FLAG_RECEIVED_MAUVILLE_BULK_UP_TM 0x35 // TM08 Bulk Up given by the ex-Rollout tutor in Mauville City
+#define FLAG_RECEIVED_FORTREE_DREAM_EATER_TM 0x36 // TM85 Dream Eater given by the ex-Sleep Talk tutor in Fortree House 2
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
@@ -1234,8 +1234,8 @@
 #define FLAG_ITEM_SCORCHED_SLAB_B2F_TM_STONE_EDGE                   0x49C
 #define FLAG_ITEM_NEW_MAUVILLE_INSIDE_TM_CHARGE_BEAM                0x49D
 #define FLAG_ITEM_SCORCHED_SLAB_B1F_TM_MYSTICAL_FIRE                0x49E
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
+#define FLAG_ITEM_TWO_ISLAND_CAPE_BRINK_TM_BRAVE_BIRD               0x49F
+#define FLAG_ITEM_GRANITE_CAVE_STEVENS_ROOM_TM_DAZZLING_GLEAM       0x4A0
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
 #define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
