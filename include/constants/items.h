@@ -1105,12 +1105,14 @@ enum __attribute__((packed)) Item
     ITEM_TM130 = 934, // Weather Ball
     ITEM_TM131 = 935, // Terrain Pulse
     ITEM_TM132 = 936, // Throat Chop
+    ITEM_TM133 = 937, // Psychic Fangs
+    ITEM_TM134 = 938, // Scale Shot
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 
     // After ITEMS_COUNT so these aliases don't affect it; they come after
-    // every ITEM_TMxx they refer to (including TM101+ and TM121-TM132 above).
+    // every ITEM_TMxx they refer to (including TM101+ and TM121-TM134 above).
     /* Expands to:
      *   ITEM_TM_FOCUS_PUNCH = ITEM_TM01,
      *   ... */
