@@ -483,7 +483,8 @@
     "ScorchedSlab_B3F",
     "OathWoods",
     "MeteorFalls_2F",
-    "NorthwestTaiga"
+    "NorthwestTaiga",
+    "GraniteCave_DiancieRoom"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",

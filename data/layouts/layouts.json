@@ -9505,6 +9505,17 @@
       "border_filepath": "data/layouts/DewfordTown_Dojo/border.bin",
       "blockdata_filepath": "data/layouts/DewfordTown_Dojo/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GRANITE_CAVE_DIANCIE_ROOM",
+      "name": "GraniteCave_DiancieRoom_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/GraniteCave_DiancieRoom/border.bin",
+      "blockdata_filepath": "data/layouts/GraniteCave_DiancieRoom/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
